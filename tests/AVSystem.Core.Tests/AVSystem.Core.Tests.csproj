@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\AVSystem.Core\AVSystem.Core.csproj" />
+    <ProjectReference Include="..\..\src\AVSystem.Infrastructure\AVSystem.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

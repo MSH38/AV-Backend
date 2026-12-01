@@ -5,8 +5,122 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:AVSystem.Desktop"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Technite · Event Operations" Height="820" Width="1360" MinWidth="1100" MinHeight="680" Background="#F7F8FA" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <SolidColorBrush x:Key="SidebarBrush" Color="#282B3C" />
+        <SolidColorBrush x:Key="SidebarMutedBrush" Color="#A9ACBB" />
+        <SolidColorBrush x:Key="SidebarAccentBrush" Color="#414557" />
+        <SolidColorBrush x:Key="LogoOrangeBrush" Color="#E7792D" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#287A83" />
+        <SolidColorBrush x:Key="ForegroundBrush" Color="#343846" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#747A8A" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#E3E5EA" />
+        <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource SidebarMutedBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="13,9" />
+            <Setter Property="Margin" Value="12,2" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource SidebarAccentBrush}" />
+                    <Setter Property="Foreground" Value="#F3F4F7" />
+                </Trigger>
+                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource LogoOrangeBrush}" />
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="BorderBrush" Value="{StaticResource LogoOrangeBrush}" />
+                    <Setter Property="BorderThickness" Value="3,0,0,0" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Resources>
     <Grid>
-
+        <Grid.ColumnDefinitions><ColumnDefinition Width="226" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <Border Height="80" Padding="23,0" Background="{StaticResource SidebarBrush}">
+                        <Image Source="Assets/Techine-Logo.png" Width="170" Stretch="Uniform" HorizontalAlignment="Left" />
+                    </Border>
+                    <Border Margin="15,0,15,18" Padding="12" Background="#333749" BorderBrush="{StaticResource SidebarAccentBrush}" BorderThickness="1" CornerRadius="6">
+                        <StackPanel>
+                            <TextBlock Text="CURRENT SETUP" Foreground="{StaticResource SidebarMutedBrush}" FontSize="9" FontWeight="Bold" />
+                            <TextBlock Text="Grand Ballroom" Foreground="#F4F5F7" FontSize="11" FontWeight="SemiBold" Margin="0,7,0,0" />
+                            <TextBlock Text="{Binding CurrentEventText}" Foreground="{StaticResource SidebarMutedBrush}" FontSize="9" Margin="0,5,0,0" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0"><Ellipse Width="6" Height="6" Fill="#4DAF79" VerticalAlignment="Center" /><TextBlock Text="  {Binding ConnectionText}" Foreground="{StaticResource SidebarMutedBrush}" FontSize="9" /></StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" Background="#333749" CornerRadius="6" Padding="12" Margin="14,14,14,20">
+                    <StackPanel>
+                        <TextBlock Text="TECHNITE v1.0.0" Foreground="{StaticResource SidebarMutedBrush}" FontSize="9" FontWeight="SemiBold" />
+                        <TextBlock Text="Mohamed Ali · Operator" Foreground="#F3F4F7" FontSize="10" Margin="0,7,0,0" />
+                        <TextBlock Text="Local operation ready" Foreground="#72C394" FontSize="9" Margin="0,5,0,0" />
+                    </StackPanel>
+                </Border>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="WORKSPACE" Foreground="{StaticResource SidebarMutedBrush}" FontSize="9" FontWeight="Bold" Margin="24,8,0,6" />
+                        <ItemsControl ItemsSource="{Binding NavigationItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Title}" Style="{StaticResource NavButton}" Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Key}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="66" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="30,0">
+                <DockPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Workspace" Foreground="{StaticResource MutedBrush}" FontSize="12" />
+                        <TextBlock Text="›" Foreground="{StaticResource MutedBrush}" FontSize="16" Margin="10,-2" />
+                        <TextBlock Text="{Binding CurrentPageTitle}" Foreground="{StaticResource ForegroundBrush}" FontSize="12" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="No event selected" Foreground="{StaticResource ForegroundBrush}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,22,0" />
+                        <TextBlock Text="Grand Ballroom" Foreground="{StaticResource MutedBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,22,0" />
+                        <Border Width="1" Height="22" Background="{StaticResource BorderBrush}" Margin="0,0,18,0" />
+                        <TextBlock Text="●  Offline" Foreground="#3E936A" FontSize="10" VerticalAlignment="Center" Margin="0,0,18,0" />
+                        <Border Width="28" Height="28" Background="#EEF0F4" CornerRadius="14"><TextBlock Text="MA" Foreground="{StaticResource ForegroundBrush}" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="30,28,30,24">
+                    <DockPanel Margin="0,0,0,22">
+                        <StackPanel DockPanel.Dock="Left"><TextBlock Text="{Binding CurrentPageTitle}" Foreground="{StaticResource ForegroundBrush}" FontSize="24" FontWeight="SemiBold" /><TextBlock Text="{Binding CurrentPageDescription}" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,7,0,0" /></StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Text="↻  Last sync 10:02:18" Foreground="{StaticResource MutedBrush}" FontSize="10" VerticalAlignment="Center" Margin="0,0,14,0" /><Button Content="Readiness check" Background="White" Foreground="{StaticResource ForegroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="14,8" FontSize="12" Margin="0,0,8,0" /><Button Content="Open live control" Style="{StaticResource ActionButton}" Command="{Binding NavigateCommand}" CommandParameter="live-control" /></StackPanel>
+                    </DockPanel>
+                    <Border Background="#EFF8F8" BorderBrush="#C8E4E5" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,20"><StackPanel Orientation="Horizontal"><TextBlock Text="◉" Foreground="{StaticResource PrimaryBrush}" FontSize="14" Margin="0,0,10,0" /><TextBlock Text="Offline mode · Synchronized presentations remain available. Transfers will resume when the connection returns." Foreground="#3B6E73" FontSize="11" VerticalAlignment="Center" /></StackPanel></Border>
+                    <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="18" Margin="0,0,0,18"><DockPanel><Button DockPanel.Dock="Right" Content="Event details  ›" Background="White" Foreground="{StaticResource ForegroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="14,8" FontSize="12" Command="{Binding NavigateCommand}" CommandParameter="events" /><StackPanel><StackPanel Orientation="Horizontal"><TextBlock Text="Event workspace" Foreground="{StaticResource ForegroundBrush}" FontSize="17" FontWeight="SemiBold" /><Border Background="#E8F5EE" CornerRadius="4" Padding="7,3" Margin="12,0,0,0"><TextBlock Text="PREPARATION" Foreground="#3E936A" FontSize="9" FontWeight="Bold" /></Border></StackPanel><StackPanel Orientation="Horizontal" Margin="0,12,0,0"><TextBlock Text="⌖  Venue not selected" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,0,18,0" /><TextBlock Text="▣  Event date pending" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,0,18,0" /><TextBlock Text="▤  Grand Ballroom" Foreground="{StaticResource MutedBrush}" FontSize="10" /></StackPanel></StackPanel></DockPanel></Border>
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,6,0"><StackPanel><TextBlock Text="EVENT PACKAGE" Foreground="{StaticResource MutedBrush}" FontSize="9" FontWeight="Bold" /><TextBlock Text="Not created" Foreground="{StaticResource ForegroundBrush}" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0" /><TextBlock Text="SQLite and local folders will be created after event selection." Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,8,0,0" /></StackPanel></Border>
+                        <Border Grid.Column="1" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="6,0"><StackPanel><TextBlock Text="SYNCHRONIZATION" Foreground="{StaticResource MutedBrush}" FontSize="9" FontWeight="Bold" /><TextBlock Text="{Binding SynchronizationText}" Foreground="{StaticResource ForegroundBrush}" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0" /><TextBlock Text="Downloads are verified before becoming available." Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,8,0,0" /></StackPanel></Border>
+                        <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16" Margin="6,0,0,0"><StackPanel><TextBlock Text="LOCAL CONTROL" Foreground="{StaticResource MutedBrush}" FontSize="9" FontWeight="Bold" /><TextBlock Text="Ready" Foreground="#3E936A" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0" /><TextBlock Text="The desktop shell can operate without the cloud once an event is prepared." Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap" Margin="0,8,0,0" /></StackPanel></Border>
+                    </Grid>
+                    <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="18" Margin="0,0,0,0"><StackPanel><TextBlock Text="Desktop foundation" Foreground="{StaticResource ForegroundBrush}" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="The application shell is now connected to the MVVM navigation layer. Event synchronization, presentation playback, timers, OBS, and live controls will be added in the next phases." Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,9,0,0" /><Button Content="Select an event" Style="{StaticResource ActionButton}" HorizontalAlignment="Left" Margin="0,18,0,0" Command="{Binding NavigateCommand}" CommandParameter="events" /></StackPanel></Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
     </Grid>
 </Window>

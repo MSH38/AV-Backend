@@ -1,7 +1,21 @@
-
-node_modules/
-
+# Visual Studio
 .vs/
-**/bin/
-**/obj/
+.vscode/
+*.user
+*.suo
 
+# .NET build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Test results
+TestResults/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
