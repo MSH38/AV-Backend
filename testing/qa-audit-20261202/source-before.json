@@ -1,0 +1,218 @@
+﻿[
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\AvOperator\\OperatorContracts.cs",
+        "sha256":  "3838C17FBE769E7D51AD77F62DC1876A3D512EF66AD1822E669FF6EF34D1CD16"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\AvOperator\\OperatorRules.cs",
+        "sha256":  "0B346A27142990AD5E4B4B3EC3D994C985D7895E08F94DD23D0C3A3BEF494B10"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\AvOperator\\OperatorWorkspace.cs",
+        "sha256":  "60A593D9AD643EF35753D4BBC724BF4CCE6E85C3A4A3AF959AC6985022A0641F"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\AVSystem.Core.csproj",
+        "sha256":  "E151F959964EB450A5B86B72765E3F9C505645FA9516EAE485743D2B43911C8E"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\Class1.cs",
+        "sha256":  "48C9C0E9292C37A36D248A5C4EB41F22D7327F2B14A0A11B7633DBA36C28A540"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\Domain\\CloudEntities.cs",
+        "sha256":  "E48D060FC60016766D4B7C357D0B7133CED8F4B1E545A02583D807CC3C5C872E"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Core\\Domain\\LocalEntities.cs",
+        "sha256":  "BC1067D3233B61E55E822532CBDB6C5BF8B9771423A5A26896840779A5A24328"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\App.xaml",
+        "sha256":  "06BBB05F56E73995523F715BC2A7031EA8C058D81D8A4C74DE15CC8F4BC4DA6B"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\App.xaml.cs",
+        "sha256":  "EB44FC68D9C741A1C5473220A4989591AFB19B89BB72C41F529420780F5EF403"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\AssemblyInfo.cs",
+        "sha256":  "3FAC2AF92385F676E9A941BEFD23FE38F0A5FA6167D4A3A88F07E730C5595CA3"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-400.ttf",
+        "sha256":  "8A2CB2D7889CC4AF6BE3088C533ED07964C25B560AE9627B3C9BD6B93B123D00"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-500.ttf",
+        "sha256":  "5A149D6DD87DB8BBEA67D87F556B155FAFFB74ACBB9CB0C6B889606E010EC1A2"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-550.ttf",
+        "sha256":  "E4DDDEF6514877486CFB55671F9473EE0D20908BA5E2C155DE65FC4199095ABF"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-600.ttf",
+        "sha256":  "C6A272F0604DFF77F2AC5322CE1211412DFEF9C212019E0735A6D192542DEE7F"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-650.ttf",
+        "sha256":  "EC5775E5982EF8C3472C5750C7D2CD2AE0D9F7D857E72DEC60EED474240F7E68"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-700.ttf",
+        "sha256":  "66F9BAEC89141A8F076D160C02197C2C28A978EFC93F1C8BF18D75A593484AB9"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-750.ttf",
+        "sha256":  "1838F6D1D98572AF6058C54A7438452D5D2F315C6F862967C557C86124150B4E"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-800.ttf",
+        "sha256":  "2C006BA5A8E8BC22CAA1323E679AFB7D0DD3C0597343CCA75E64BE9A6FD1A2EE"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\Manrope-variable.ttf",
+        "sha256":  "3AE11C49DB0455A3CC33E37D380F20FDB8C7F8B41DC07625C177E3D87A9D6AE6"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Fonts\\OFL.txt",
+        "sha256":  "58172E0C0FAC2CDA8A37B348164BB55E44B0E69051E557E92B1D3F6910141F7B"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\LovableIcons.json",
+        "sha256":  "17BFEE92B21956301D99343F1E3ACB48ACAADA28D2FD64F85970C826959AD0A4"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\LovableLogo.png",
+        "sha256":  "10C12BAD21D30270AD34637FEFB57D2D89AE9754CF04F2B409D2172AE75D33FD"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\LovableSymbol.png",
+        "sha256":  "7BBB42E33EF7B23EE5E0B79DE81828A244046F77CE8CCA3DB1EBBD0873ADF9E8"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Lucide-LICENSE.txt",
+        "sha256":  "668DCC52803480E0A026B31140A4CAE668772663CD764E5991D252EEF03F98DB"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Techine-Logo.png",
+        "sha256":  "F36F190FA2BF9321B9CE2A05C52132E7DC2CEA0320CDB5D26F70D085BD636A43"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Technite-Dark-Logo.png",
+        "sha256":  "F36C7324F6BA841DF3E4C25B6A1644684C80F0BEB93D8FD581EDF13E85CB9DB4"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Assets\\Technite-Logo.png",
+        "sha256":  "F36C7324F6BA841DF3E4C25B6A1644684C80F0BEB93D8FD581EDF13E85CB9DB4"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\AVSystem.Desktop.csproj",
+        "sha256":  "E8DC6BD5E45EA5EFCCDACA7787A12EDDD5070B60BFA7AC9E4552E9BD5796F9D1"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\LovableShell.cs",
+        "sha256":  "BA1E4BC542F0FC867A4E03BC288459FCD870578D6BCD7E9773AEEBCEC4D1A523"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\MainWindow.xaml",
+        "sha256":  "F9B7B2BF00A69558B7E9D6573E94B18C815A23C27CC388C1BD131B53AE466844"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\MainWindow.xaml.cs",
+        "sha256":  "5BB4C3F567496F508FA7872EF63C349C694EA2EB94582D08503A7873A03F6FD1"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\ViewModels\\AvOperatorViewModel.cs",
+        "sha256":  "317312A40FF39503F8980671122629A38BB5A9D0E40E5203DBD7017AEC41E5C3"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\ViewModels\\ShellViewModel.cs",
+        "sha256":  "9AB81939CECDC85CBAAC6C3F5FA5CF82509CB44A54285F13E0F8B6280EA2C472"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\Views\\AvOperatorView.cs",
+        "sha256":  "D7B407BB417FE297D009648B1B914A01F6B0130ABB9F9D7A1D62904523B2B7BB"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\AvOperator\\UnavailableAvOperatorServices.cs",
+        "sha256":  "7CAC62A2B6CA82FB3107B2A63E61307838595BB540E7DB52E1859780298063EE"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\AVSystem.Infrastructure.csproj",
+        "sha256":  "FEE93B42C02080E0EF5749EF9F57528E32933E7FD788C85132C7210B2E76E0E9"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Class1.cs",
+        "sha256":  "DBCEF01AAEB5BFFE611D643C5A52671C0C0320DC7BAF2117FAE2AC9333CCA706"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Cloud\\CloudDbContext.cs",
+        "sha256":  "81199ED83657FFBEA0FADC0071C19DAD5EF56A4F1D582C6DE5295311F4B65376"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Cloud\\CloudDbContextFactory.cs",
+        "sha256":  "E600467AB9E728387BB52D774599E9F4D907A13C6F4FE0F3A92D000BCB11C7E4"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Cloud\\Migrations\\20261130094850_InitialCloudSchema.cs",
+        "sha256":  "D72A9DF4FE301733E03A5BE7A82F349E380EBD2200B93B72BCAFFD167D3AF5D7"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Cloud\\Migrations\\20261130094850_InitialCloudSchema.Designer.cs",
+        "sha256":  "74C0EAF81EFDCE03E46565B9BFD97860FCE2F4ACE46B98130F0D755404B18A6F"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Cloud\\Migrations\\CloudDbContextModelSnapshot.cs",
+        "sha256":  "5DD928604DACAC7639866031FD084E5BE015230F7369741148190E896A072ECF"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs",
+        "sha256":  "4AD5AFBC0B760E0D840ACBAF47476916CEA3C2B794007B15976A8F383348A994"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\EventPackageLayout.cs",
+        "sha256":  "C358F341700430EE4FD4546070298983FA6B5BAFE117FA41D8ACB85BC34FA3C7"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\EventPackageService.cs",
+        "sha256":  "719E0A050942E173AC042D9A90A583EFE0B163D879D7CFA4A61B573E76D7A89C"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\LocalDbContext.cs",
+        "sha256":  "F421248E5A14D8644AF7F4A846A84E724F83501F00621640A3878DAC829F23A5"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\LocalDbContextFactory.cs",
+        "sha256":  "7760E42BBDD885FAE81305FA147ED8B6665796AFCC518BBCB5E84AA938A8251B"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\Migrations\\20261130143911_InitialLocalEventPackage.cs",
+        "sha256":  "B987D90646A630D0463F9C6BC72805BC4E174E406B1BE61286D915B0E6C1188A"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\Migrations\\20261130143911_InitialLocalEventPackage.Designer.cs",
+        "sha256":  "36364F3517CE851C0E11FD1AA59D66E779C560CA8F0A902A5ED63555BED60C04"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\Migrations\\LocalDbContextModelSnapshot.cs",
+        "sha256":  "817C6611DFCD2CA75DBF52AB4627B72B241CDBE3CE769515584AB6BEF8407A7D"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\tests\\AVSystem.Core.Tests\\AvOperatorTests.cs",
+        "sha256":  "24F41BD4D4C70CC0C75BD1B3A631CA2907F45DAF8672712187DF6112C5B198A1"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\tests\\AVSystem.Core.Tests\\AVSystem.Core.Tests.csproj",
+        "sha256":  "DBA2EC3F1FD6FCF84A9DD1A92BC797F1786A46C37F4C1BC6FD51C089DC2F0767"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\tests\\AVSystem.Core.Tests\\LocalEventPackageTests.cs",
+        "sha256":  "CA0DD8251382FDA0CD0B47E7579A67FB97F32ADE44A7147A270521BEA6D87965"
+    },
+    {
+        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\tests\\AVSystem.Core.Tests\\UnitTest1.cs",
+        "sha256":  "A51EC67A4F0CBB20A2524D915FC7D6FB78EF82EC48009C76AAF3D7F2DD25B022"
+    }
+]

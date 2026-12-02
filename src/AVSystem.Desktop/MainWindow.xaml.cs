@@ -19,6 +19,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new AVSystem.Desktop.ViewModels.ShellViewModel();
+        var services = new AVSystem.Infrastructure.AvOperator.UnavailableAvOperatorServices();
+        DataContext = new AVSystem.Desktop.ViewModels.ShellViewModel(
+            new AVSystem.Desktop.ViewModels.AvOperatorViewModel(services));
     }
 }

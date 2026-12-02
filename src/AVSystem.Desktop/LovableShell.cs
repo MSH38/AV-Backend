@@ -232,8 +232,9 @@ public sealed class LovableShell : Grid
         var top = V(brand);
         if (!Small)
         {
-            var head = Between(H(8, I("building2", 14, SideText), T(hall, 11, SideText, 700)), I("chevrons-up-down", 12, SideText));
-            var body = V(head, Space(T(vm!.CurrentEventText, 9, SideMuted), 8), Space(H(4, new Ellipse { Width = 6, Height = 6, Fill = B(Success) }, T(online ? "Local network connected" : "Offline · local files available", 9, SideMuted)), 8));
+            var operatorPage = vm!.CurrentPageKey == "av-operator";
+            var head = Between(H(8, I("building2", 14, SideText), T(operatorPage ? "No hall authorized" : hall, 11, SideText, 700)), I("chevrons-up-down", 12, SideText));
+            var body = V(head, Space(T(operatorPage ? "Assignments unavailable" : vm.CurrentEventText, 9, SideMuted), 8), Space(H(4, new Ellipse { Width = 6, Height = 6, Fill = B(operatorPage ? Warning : Success) }, T(operatorPage ? "Identity service unavailable" : online ? "Local network connected" : "Offline · local files available", 9, SideMuted)), 8));
             top.Children.Add(new Border { Child = body, Margin = new(15, 0, 15, 18), Padding = new(12), BorderThickness = new(1), BorderBrush = B(SideAccent), Background = B("#1C2030"), CornerRadius = new(6) });
         }
         DockPanel.SetDock(top, Dock.Top); dock.Children.Add(top);
@@ -241,19 +242,21 @@ public sealed class LovableShell : Grid
         AutomationProperties.SetName(collapse, collapsed ? "Expand sidebar" : "Collapse sidebar");
         collapse.Content = I(collapsed ? "chevron-right" : "chevron-left", 16, SideMuted);
         bottom.Children.Add(Space(Between(Small ? new Border() : T("TECHNITE v1.0.0", 9, SideMuted), collapse), 0, 0, 16));
-        var profile = Small ? H(0, Avatar("MA")) : H(8, Avatar("MA"), V(T("Mohamed Ali", 11, SideText, 700), Space(T("Media Server Operator", 9, SideMuted), 4)));
+        var operatorWorkspace = vm!.CurrentPageKey == "av-operator";
+        var profile = Small ? H(0, Avatar(operatorWorkspace ? "?" : "MA")) : H(8, Avatar(operatorWorkspace ? "?" : "MA"), V(T(operatorWorkspace ? "Not authenticated" : "Mohamed Ali", 11, SideText, 700), Space(T(operatorWorkspace ? "No operator role loaded" : "Media Server Operator", 9, SideMuted), 4)));
         var profileButton = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator\nLocal operator session · No authentication connected"), kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
+        if (operatorWorkspace) profileButton.IsEnabled = false;
         AutomationProperties.SetName(profileButton, "Operator profile"); bottom.Children.Add(profileButton);
         var foot = new Border { Child = bottom, Margin = new(14), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(SideAccent), Padding = new(0, 16, 0, 0) };
         DockPanel.SetDock(foot, Dock.Bottom); dock.Children.Add(foot);
-        var items = V(); string[] names = ["layout-dashboard", "calendar-days", "radio", "list-ordered", "files", "users", "monitor", "refresh-cw", "shield-check", "tv", "timer", "archive-restore", "scroll-text", "user-cog", "settings"];
+        var items = V(); string[] names = ["layout-dashboard", "calendar-days", "radio", "list-ordered", "files", "users", "monitor", "refresh-cw", "shield-check", "tv", "timer", "archive-restore", "scroll-text", "user-cog", "settings", "files"];
         for (int n = 0; n < vm!.NavigationItems.Count; n++)
         {
             var item = vm.NavigationItems[n];
             if (item.HasGroup && !Small) items.Children.Add(new Border { Padding = new(24, 8, 0, 8), Child = new TrackingLabel(item.Group!, Font(700), B(SideMuted)) });
             var row = new Grid { Height = 38 };
             row.Children.Add(new Border { Width = Small ? 17 : double.NaN, Margin = new(Small ? 0 : 13, 0, 0, 0), HorizontalAlignment = Small ? HorizontalAlignment.Center : HorizontalAlignment.Left, Child = Small ? I(names[n], 17, item.IsActive ? SideText : SideMuted) : H(11, I(names[n], 17, item.IsActive ? SideText : SideMuted), T(item.Title, 12, item.IsActive ? SideText : SideMuted, 550)) });
-            if (!Small && item.HasBadge) { var badge = new Border { Background = B(Live), CornerRadius = new(4), Padding = new(6, 1, 6, 1), Child = T(item.Badge!, 10, "#FFFFFF"), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 13, 0) }; row.Children.Add(badge); }
+            if (!Small && item.HasBadge && !operatorWorkspace) { var badge = new Border { Background = B(Live), CornerRadius = new(4), Padding = new(6, 1, 6, 1), Child = T(item.Badge!, 10, "#FFFFFF"), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 13, 0) }; row.Children.Add(badge); }
             if (item.IsActive) row.Children.Add(new Border { Width = 3, HorizontalAlignment = HorizontalAlignment.Left, Background = B(Primary), CornerRadius = new(3, 0, 0, 3) });
             var b = Btn(item.Title, click: () => Nav(item.Key), kind: "ghost"); b.Content = row; b.Height = 38; b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Margin = new(12, 2, 12, 0); b.Background = B(item.IsActive ? SideAccent : "#00FFFFFF");
             // ContentPresenter must stretch to allow badges to align against the far edge.
@@ -266,6 +269,9 @@ public sealed class LovableShell : Grid
     }
     private UIElement BuildNavbar()
     {
+        if (vm!.CurrentPageKey == "av-operator")
+            return new Border { Height = 66, Background = Brushes.White, BorderBrush = B(Line), BorderThickness = new(0, 0, 0, 1), Padding = new(30, 0, 30, 0),
+                Child = Between(H(10, T("Workspace", 13, Muted), I("chevron-right", 12), T("AV Operator", 13, Fg, 600)), T("Not authenticated · Services unavailable", 12, Muted)) };
         var crumbs = H(10, T("Workspace", 13, Muted), I("chevron-right", 12), T(vm!.CurrentPageTitle, 13, Fg, 600));
         var controls = H(Narrow ? 10 : 20);
         var eventButton = Btn(vm.CurrentEventText, "chevron-right", () => Nav("events"), "ghost", 13); var eventLabel = T(vm.CurrentEventText, 13, Fg, 600); eventLabel.MaxWidth = Small ? 165 : 195; eventLabel.TextTrimming = TextTrimming.CharacterEllipsis; eventButton.Content = H(3, eventLabel, I("chevron-down", 12, Fg)); eventButton.Width = Small ? 180 : 210;
@@ -319,6 +325,7 @@ public sealed class LovableShell : Grid
 
     private StackPanel BuildOverview()
     {
+        if (vm!.CurrentPageKey == "av-operator") return new AVSystem.Desktop.Views.AvOperatorView(vm.AvOperator);
         var title = V(T(vm!.CurrentPageKey == "overview" ? "Control Room Overview" : vm.CurrentPageTitle, Mobile ? 21 : 25, Fg, 800, Mobile ? 28.35 : 33.75), Space(T(vm.CurrentPageDescription, 12, Muted), 5));
         if (vm.CurrentPageKey != "overview") return V(title);
         var actions = H(8); if (!Narrow) actions.Children.Add(Space(H(6, I("refresh-cw", 12), T("Last sync 10:02:18", 10, Muted)), right: 8)); actions.Children.Add(Btn("Readiness check", "shield-check", () => Nav("readiness"))); actions.Children.Add(Space(Btn("Open live control", "radio", () => Nav("live-control"), "primary"), left: 8));

@@ -1,0 +1,149 @@
+﻿[
+    {
+        "id":  "NAV-1",
+        "test":  "Navigate to Overview and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Overview and capture native state",
+        "utc":  "2026-12-02T14:22:09.5218561Z"
+    },
+    {
+        "id":  "NAV-2",
+        "test":  "Navigate to Events and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Events and capture native state",
+        "utc":  "2026-12-02T14:22:09.9745456Z"
+    },
+    {
+        "id":  "NAV-3",
+        "test":  "Navigate to Live Control and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Live Control and capture native state",
+        "utc":  "2026-12-02T14:22:10.4069496Z"
+    },
+    {
+        "id":  "NAV-4",
+        "test":  "Navigate to Agenda and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Agenda and capture native state",
+        "utc":  "2026-12-02T14:22:10.8212973Z"
+    },
+    {
+        "id":  "NAV-5",
+        "test":  "Navigate to Presentations and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Presentations and capture native state",
+        "utc":  "2026-12-02T14:22:11.2403369Z"
+    },
+    {
+        "id":  "NAV-6",
+        "test":  "Navigate to Speakers and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Speakers and capture native state",
+        "utc":  "2026-12-02T14:22:11.6557801Z"
+    },
+    {
+        "id":  "NAV-7",
+        "test":  "Navigate to Devices and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Devices and capture native state",
+        "utc":  "2026-12-02T14:22:12.0867715Z"
+    },
+    {
+        "id":  "NAV-8",
+        "test":  "Navigate to Synchronization and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Synchronization and capture native state",
+        "utc":  "2026-12-02T14:22:12.4331794Z"
+    },
+    {
+        "id":  "NAV-9",
+        "test":  "Navigate to Readiness and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Readiness and capture native state",
+        "utc":  "2026-12-02T14:22:12.7878205Z"
+    },
+    {
+        "id":  "NAV-10",
+        "test":  "Navigate to OBS \u0026 Outputs and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to OBS \u0026 Outputs and capture native state",
+        "utc":  "2026-12-02T14:22:13.1573951Z"
+    },
+    {
+        "id":  "NAV-11",
+        "test":  "Navigate to Timers \u0026 Cues and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Timers \u0026 Cues and capture native state",
+        "utc":  "2026-12-02T14:22:13.5142639Z"
+    },
+    {
+        "id":  "NAV-12",
+        "test":  "Navigate to Recovery and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Recovery and capture native state",
+        "utc":  "2026-12-02T14:22:13.9400841Z"
+    },
+    {
+        "id":  "NAV-13",
+        "test":  "Navigate to Audit Log and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Audit Log and capture native state",
+        "utc":  "2026-12-02T14:22:14.2957238Z"
+    },
+    {
+        "id":  "NAV-14",
+        "test":  "Navigate to Users \u0026 Roles and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Users \u0026 Roles and capture native state",
+        "utc":  "2026-12-02T14:22:14.6798495Z"
+    },
+    {
+        "id":  "NAV-15",
+        "test":  "Navigate to Settings and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to Settings and capture native state",
+        "utc":  "2026-12-02T14:22:15.1029563Z"
+    },
+    {
+        "id":  "NAV-16",
+        "test":  "Navigate to AV Operator and capture native state",
+        "assertion":  "FAIL",
+        "detail":  "Button not found: Navigate to AV Operator and capture native state",
+        "utc":  "2026-12-02T14:22:15.4947168Z"
+    },
+    {
+        "id":  "TAB-Event and hall selection",
+        "test":  "Capture AV Operator Event and hall selection",
+        "assertion":  "FAIL",
+        "detail":  "Tab not found: Capture AV Operator Event and hall selection",
+        "utc":  "2026-12-02T14:22:15.9408756Z"
+    },
+    {
+        "id":  "TAB-Presentations",
+        "test":  "Capture AV Operator Presentations",
+        "assertion":  "FAIL",
+        "detail":  "Tab not found: Capture AV Operator Presentations",
+        "utc":  "2026-12-02T14:22:16.4239441Z"
+    },
+    {
+        "id":  "TAB-Upload and transfer",
+        "test":  "Capture AV Operator Upload and transfer",
+        "assertion":  "FAIL",
+        "detail":  "Tab not found: Capture AV Operator Upload and transfer",
+        "utc":  "2026-12-02T14:22:16.9428386Z"
+    },
+    {
+        "id":  "TAB-Podium readiness",
+        "test":  "Capture AV Operator Podium readiness",
+        "assertion":  "FAIL",
+        "detail":  "Tab not found: Capture AV Operator Podium readiness",
+        "utc":  "2026-12-02T14:22:17.2681824Z"
+    },
+    {
+        "id":  "TAB-Upload and transfer history",
+        "test":  "Capture AV Operator Upload and transfer history",
+        "assertion":  "FAIL",
+        "detail":  "Tab not found: Capture AV Operator Upload and transfer history",
+        "utc":  "2026-12-02T14:22:17.7541877Z"
+    }
+]

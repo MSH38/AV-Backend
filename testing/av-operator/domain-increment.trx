@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="97cd0a06-6459-4114-a6a2-e2750b59a659" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-02 14:44:57" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T14:44:57.8087358+02:00" queuing="2026-12-02T14:44:57.8087365+02:00" start="2026-12-02T14:44:51.5532093+02:00" finish="2026-12-02T14:44:57.9335007+02:00" />
+  <TestSettings name="default" id="49da6b81-d87a-4246-b7e7-5213c53531d0">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-02_14_44_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b458c57e-a3b3-4378-b235-6ee64e7cfcca" testId="47035511-9ac7-0851-4d5e-42549bfcdd69" testName="AVSystem.Core.Tests.AvOperatorTests.Workspace_filters_and_hides_previous_data_after_provider_failure" computerName="DESKTOP-T92CH15" duration="00:00:00.0016957" startTime="2026-12-02T14:44:57.8558146+02:00" endTime="2026-12-02T14:44:57.8558151+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b458c57e-a3b3-4378-b235-6ee64e7cfcca" />
+    <UnitTestResult executionId="35c2a419-3469-42ab-9f02-6df45dd8efbc" testId="62eb2f3c-6f8e-d21a-66fa-76f4befbdf93" testName="AVSystem.Core.Tests.AvOperatorTests.Search_and_missing_filter_apply_to_talks_not_speakers" computerName="DESKTOP-T92CH15" duration="00:00:00.0007937" startTime="2026-12-02T14:44:57.7853299+02:00" endTime="2026-12-02T14:44:57.7853300+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35c2a419-3469-42ab-9f02-6df45dd8efbc" />
+    <UnitTestResult executionId="ac088812-1a36-43a1-b208-6f50005f12a0" testId="b9ab18c2-15f0-fc07-8b85-b93c9190e643" testName="AVSystem.Core.Tests.AvOperatorTests.Two_operators_and_workstations_remain_scoped_to_their_grants" computerName="DESKTOP-T92CH15" duration="00:00:00.0007575" startTime="2026-12-02T14:44:57.7852871+02:00" endTime="2026-12-02T14:44:57.7852872+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac088812-1a36-43a1-b208-6f50005f12a0" />
+    <UnitTestResult executionId="8557105e-3dff-4ae3-aebc-f2213c98add2" testId="ad116aca-4477-dc67-e12f-b025bfda3a36" testName="AVSystem.Core.Tests.AvOperatorTests.Stored_verification_does_not_imply_current_playback_readiness(connection: Stale)" computerName="DESKTOP-T92CH15" duration="00:00:00.0002648" startTime="2026-12-02T14:44:57.7700549+02:00" endTime="2026-12-02T14:44:57.7700550+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8557105e-3dff-4ae3-aebc-f2213c98add2" />
+    <UnitTestResult executionId="a2987b70-7aeb-4108-90f6-49ca51df975f" testId="b3078595-5450-1ab2-7d84-adc48cce81a5" testName="AVSystem.Core.Tests.AvOperatorTests.Offline_LAN_transfer_interruption_and_retry_end_to_end" computerName="DESKTOP-T92CH15" duration="00:00:00.0010000" startTime="2026-12-02T14:44:57.7872816+02:00" endTime="2026-12-02T14:44:57.7872817+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2987b70-7aeb-4108-90f6-49ca51df975f">
+      <Output>
+        <ErrorInfo>
+          <Message>Blocked: secure LAN protocol, offline authorization and durable transfer journal require approval.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ea468385-e116-4906-956a-455e0463e2d6" testId="2967ffba-49c4-4207-fe85-bf5d0a11e224" testName="AVSystem.Core.Tests.AvOperatorTests.Provisional_and_authoritative_references_cannot_be_silently_equated" computerName="DESKTOP-T92CH15" duration="00:00:00.0006809" startTime="2026-12-02T14:44:57.7676328+02:00" endTime="2026-12-02T14:44:57.7676330+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea468385-e116-4906-956a-455e0463e2d6" />
+    <UnitTestResult executionId="57f6f00c-5661-4a4b-b831-c1beb8f7e0b0" testId="b6956b0c-8933-1cbf-796c-6e9abc8bb8b7" testName="AVSystem.Core.Tests.AvOperatorTests.One_workstation_can_view_multiple_authorized_halls" computerName="DESKTOP-T92CH15" duration="00:00:00.0023823" startTime="2026-12-02T14:44:57.7726232+02:00" endTime="2026-12-02T14:44:57.7726235+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57f6f00c-5661-4a4b-b831-c1beb8f7e0b0" />
+    <UnitTestResult executionId="3989952a-58e0-4df8-866c-73da1093ee8d" testId="e7161df7-9229-c0e7-cfd5-80cf724dee58" testName="AVSystem.Core.Tests.AvOperatorTests.Administration_does_not_implicitly_grant_upload_transfer_or_live_control" computerName="DESKTOP-T92CH15" duration="00:00:00.0071133" startTime="2026-12-02T14:44:57.7595134+02:00" endTime="2026-12-02T14:44:57.7595137+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3989952a-58e0-4df8-866c-73da1093ee8d" />
+    <UnitTestResult executionId="5b1c05d4-450c-45b7-bf55-4283b20f952d" testId="cdf495b3-fa32-d4ae-249e-1d403b7f2761" testName="AVSystem.Core.Tests.AvOperatorTests.Transfer_history_and_operator_attribution_survive_restart" computerName="DESKTOP-T92CH15" duration="00:00:00.0010000" startTime="2026-12-02T14:44:57.7867593+02:00" endTime="2026-12-02T14:44:57.7867596+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b1c05d4-450c-45b7-bf55-4283b20f952d">
+      <Output>
+        <ErrorInfo>
+          <Message>Blocked: attributed transfer/audit persistence and restart integration are not implemented.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a270b035-b55a-43ea-8806-8fb61b313c08" testId="3d3e663a-a274-f065-20a1-dc0e5794e9fd" testName="AVSystem.Core.Tests.AvOperatorTests.Unauthorized_cross_hall_event_or_target_transfer_is_denied" computerName="DESKTOP-T92CH15" duration="00:00:00.0003823" startTime="2026-12-02T14:44:57.8563070+02:00" endTime="2026-12-02T14:44:57.8563073+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a270b035-b55a-43ea-8806-8fb61b313c08" />
+    <UnitTestResult executionId="60dbff82-5e0c-4218-b0bf-8bac284c17ca" testId="de4f6855-c5c4-64e0-e2ed-e5555c645eea" testName="AVSystem.Core.Tests.AvOperatorTests.Verified_bytes_without_playback_evidence_are_not_playback_ready" computerName="DESKTOP-T92CH15" duration="00:00:00.2823692" startTime="2026-12-02T14:44:57.7528153+02:00" endTime="2026-12-02T14:44:57.7528377+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="60dbff82-5e0c-4218-b0bf-8bac284c17ca" />
+    <UnitTestResult executionId="8a083e1c-a795-4717-9100-e5cbd7a6f5b5" testId="f76ce8ad-549a-2786-1632-318be341039c" testName="AVSystem.Core.Tests.AvOperatorTests.Multiple_talks_and_days_for_the_same_speaker_are_not_collapsed" computerName="DESKTOP-T92CH15" duration="00:00:00.0003511" startTime="2026-12-02T14:44:57.8602220+02:00" endTime="2026-12-02T14:44:57.8602221+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a083e1c-a795-4717-9100-e5cbd7a6f5b5" />
+    <UnitTestResult executionId="bb42e051-9c05-4e18-8574-403bae4dfdbf" testId="3ed73477-5886-7d21-9611-8808fd73ce4b" testName="AVSystem.Core.Tests.AvOperatorTests.Stored_verification_does_not_imply_current_playback_readiness(connection: Offline)" computerName="DESKTOP-T92CH15" duration="00:00:00.0019876" startTime="2026-12-02T14:44:57.7697326+02:00" endTime="2026-12-02T14:44:57.7697328+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb42e051-9c05-4e18-8574-403bae4dfdbf" />
+    <UnitTestResult executionId="ce03c046-6596-48b5-9c3f-c35a86e81f79" testId="decb095c-f4dc-970c-3ed0-f7fc921476b0" testName="AVSystem.Core.Tests.AvOperatorTests.Cloud_upload_then_independent_podium_verification_end_to_end" computerName="DESKTOP-T92CH15" duration="00:00:00.0010000" startTime="2026-12-02T14:44:57.8601149+02:00" endTime="2026-12-02T14:44:57.8601151+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce03c046-6596-48b5-9c3f-c35a86e81f79">
+      <Output>
+        <ErrorInfo>
+          <Message>Blocked: Cloud upload, identity, R2 and independent podium receiver contracts are not implemented.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4b83c9d9-705a-4e4f-848a-9c4541a7e939" testId="6c442f0a-7a3d-c56e-ced2-3fe9d4992ee3" testName="AVSystem.Core.Tests.AvOperatorTests.Cloud_acceptance_is_not_podium_verification" computerName="DESKTOP-T92CH15" duration="00:00:00.0028785" startTime="2026-12-02T14:44:57.7625046+02:00" endTime="2026-12-02T14:44:57.7625049+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b83c9d9-705a-4e4f-848a-9c4541a7e939" />
+    <UnitTestResult executionId="78bdba18-57f6-4571-8794-5daa0ea16310" testId="73d73d06-56e4-744e-47e2-3d41a99e9473" testName="AVSystem.Core.Tests.AvOperatorTests.Stored_verification_does_not_imply_current_playback_readiness(connection: Unknown)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000140" startTime="2026-12-02T14:44:57.7701113+02:00" endTime="2026-12-02T14:44:57.7701114+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78bdba18-57f6-4571-8794-5daa0ea16310" />
+    <UnitTestResult executionId="825a84c2-7fd7-4f70-abb5-a689ed9620a6" testId="4e5c2a90-335c-5ad0-9751-45ce7efdbab4" testName="AVSystem.Core.Tests.AvOperatorTests.Verification_is_specific_to_device_version_hash_size_and_timestamp" computerName="DESKTOP-T92CH15" duration="00:00:00.0005292" startTime="2026-12-02T14:44:57.7852291+02:00" endTime="2026-12-02T14:44:57.7852291+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="825a84c2-7fd7-4f70-abb5-a689ed9620a6" />
+    <UnitTestResult executionId="ab7c9048-a860-42bf-af9b-fffcd95131c8" testId="56673f41-1121-34cd-dad9-d74fb27fa77c" testName="AVSystem.Core.Tests.AvOperatorTests.New_immutable_version_does_not_change_the_selected_or_live_version" computerName="DESKTOP-T92CH15" duration="00:00:00.0042341" startTime="2026-12-02T14:44:57.7668528+02:00" endTime="2026-12-02T14:44:57.7668532+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab7c9048-a860-42bf-af9b-fffcd95131c8" />
+    <UnitTestResult executionId="c405f4ab-ed5b-41e1-8006-a15afdb5e9ef" testId="59d9ad00-1329-5fdb-e2c8-eb5d9802bb06" testName="AVSystem.Core.Tests.AvOperatorTests.Reconnection_reconciles_provisional_versions_without_overwrite" computerName="DESKTOP-T92CH15" duration="00:00:00.0010000" startTime="2026-12-02T14:44:57.8567561+02:00" endTime="2026-12-02T14:44:57.8567563+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c405f4ab-ed5b-41e1-8006-a15afdb5e9ef">
+      <Output>
+        <ErrorInfo>
+          <Message>Blocked: provisional identity mapping and reconciliation persistence require approved contracts.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f4fe20ed-e133-449f-8cb5-616fd31cd73b" testId="18957884-dd8f-ffbd-7342-011778cda574" testName="AVSystem.Core.Tests.AvOperatorTests.Unavailable_provider_never_invents_assignments_history_or_transfer_success" computerName="DESKTOP-T92CH15" duration="00:00:00.0786599" startTime="2026-12-02T14:44:57.8540040+02:00" endTime="2026-12-02T14:44:57.8540045+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4fe20ed-e133-449f-8cb5-616fd31cd73b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Verification_is_specific_to_device_version_hash_size_and_timestamp" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="4e5c2a90-335c-5ad0-9751-45ce7efdbab4">
+      <Execution id="825a84c2-7fd7-4f70-abb5-a689ed9620a6" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Verification_is_specific_to_device_version_hash_size_and_timestamp" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Administration_does_not_implicitly_grant_upload_transfer_or_live_control" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="e7161df7-9229-c0e7-cfd5-80cf724dee58">
+      <Execution id="3989952a-58e0-4df8-866c-73da1093ee8d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Administration_does_not_implicitly_grant_upload_transfer_or_live_control" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Offline_LAN_transfer_interruption_and_retry_end_to_end" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="b3078595-5450-1ab2-7d84-adc48cce81a5">
+      <Execution id="a2987b70-7aeb-4108-90f6-49ca51df975f" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Offline_LAN_transfer_interruption_and_retry_end_to_end" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Search_and_missing_filter_apply_to_talks_not_speakers" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="62eb2f3c-6f8e-d21a-66fa-76f4befbdf93">
+      <Execution id="35c2a419-3469-42ab-9f02-6df45dd8efbc" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Search_and_missing_filter_apply_to_talks_not_speakers" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.New_immutable_version_does_not_change_the_selected_or_live_version" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="56673f41-1121-34cd-dad9-d74fb27fa77c">
+      <Execution id="ab7c9048-a860-42bf-af9b-fffcd95131c8" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="New_immutable_version_does_not_change_the_selected_or_live_version" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.One_workstation_can_view_multiple_authorized_halls" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="b6956b0c-8933-1cbf-796c-6e9abc8bb8b7">
+      <Execution id="57f6f00c-5661-4a4b-b831-c1beb8f7e0b0" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="One_workstation_can_view_multiple_authorized_halls" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Stored_verification_does_not_imply_current_playback_readiness(connection: Stale)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="ad116aca-4477-dc67-e12f-b025bfda3a36">
+      <Execution id="8557105e-3dff-4ae3-aebc-f2213c98add2" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Stored_verification_does_not_imply_current_playback_readiness" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Cloud_acceptance_is_not_podium_verification" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="6c442f0a-7a3d-c56e-ced2-3fe9d4992ee3">
+      <Execution id="4b83c9d9-705a-4e4f-848a-9c4541a7e939" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Cloud_acceptance_is_not_podium_verification" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Transfer_history_and_operator_attribution_survive_restart" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="cdf495b3-fa32-d4ae-249e-1d403b7f2761">
+      <Execution id="5b1c05d4-450c-45b7-bf55-4283b20f952d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Transfer_history_and_operator_attribution_survive_restart" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Unavailable_provider_never_invents_assignments_history_or_transfer_success" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="18957884-dd8f-ffbd-7342-011778cda574">
+      <Execution id="f4fe20ed-e133-449f-8cb5-616fd31cd73b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Unavailable_provider_never_invents_assignments_history_or_transfer_success" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Stored_verification_does_not_imply_current_playback_readiness(connection: Unknown)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="73d73d06-56e4-744e-47e2-3d41a99e9473">
+      <Execution id="78bdba18-57f6-4571-8794-5daa0ea16310" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Stored_verification_does_not_imply_current_playback_readiness" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Unauthorized_cross_hall_event_or_target_transfer_is_denied" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="3d3e663a-a274-f065-20a1-dc0e5794e9fd">
+      <Execution id="a270b035-b55a-43ea-8806-8fb61b313c08" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Unauthorized_cross_hall_event_or_target_transfer_is_denied" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Verified_bytes_without_playback_evidence_are_not_playback_ready" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="de4f6855-c5c4-64e0-e2ed-e5555c645eea">
+      <Execution id="60dbff82-5e0c-4218-b0bf-8bac284c17ca" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Verified_bytes_without_playback_evidence_are_not_playback_ready" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Provisional_and_authoritative_references_cannot_be_silently_equated" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="2967ffba-49c4-4207-fe85-bf5d0a11e224">
+      <Execution id="ea468385-e116-4906-956a-455e0463e2d6" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Provisional_and_authoritative_references_cannot_be_silently_equated" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Multiple_talks_and_days_for_the_same_speaker_are_not_collapsed" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="f76ce8ad-549a-2786-1632-318be341039c">
+      <Execution id="8a083e1c-a795-4717-9100-e5cbd7a6f5b5" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Multiple_talks_and_days_for_the_same_speaker_are_not_collapsed" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Workspace_filters_and_hides_previous_data_after_provider_failure" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="47035511-9ac7-0851-4d5e-42549bfcdd69">
+      <Execution id="b458c57e-a3b3-4378-b235-6ee64e7cfcca" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Workspace_filters_and_hides_previous_data_after_provider_failure" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Stored_verification_does_not_imply_current_playback_readiness(connection: Offline)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="3ed73477-5886-7d21-9611-8808fd73ce4b">
+      <Execution id="bb42e051-9c05-4e18-8574-403bae4dfdbf" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Stored_verification_does_not_imply_current_playback_readiness" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Reconnection_reconciles_provisional_versions_without_overwrite" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="59d9ad00-1329-5fdb-e2c8-eb5d9802bb06">
+      <Execution id="c405f4ab-ed5b-41e1-8006-a15afdb5e9ef" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Reconnection_reconciles_provisional_versions_without_overwrite" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Two_operators_and_workstations_remain_scoped_to_their_grants" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="b9ab18c2-15f0-fc07-8b85-b93c9190e643">
+      <Execution id="ac088812-1a36-43a1-b208-6f50005f12a0" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Two_operators_and_workstations_remain_scoped_to_their_grants" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AvOperatorTests.Cloud_upload_then_independent_podium_verification_end_to_end" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\debug\net8.0\avsystem.core.tests.dll" id="decb095c-f4dc-970c-3ed0-f7fc921476b0">
+      <Execution id="ce03c046-6596-48b5-9c3f-c35a86e81f79" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Debug\net8.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AvOperatorTests" name="Cloud_upload_then_independent_podium_verification_end_to_end" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="47035511-9ac7-0851-4d5e-42549bfcdd69" executionId="b458c57e-a3b3-4378-b235-6ee64e7cfcca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62eb2f3c-6f8e-d21a-66fa-76f4befbdf93" executionId="35c2a419-3469-42ab-9f02-6df45dd8efbc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9ab18c2-15f0-fc07-8b85-b93c9190e643" executionId="ac088812-1a36-43a1-b208-6f50005f12a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad116aca-4477-dc67-e12f-b025bfda3a36" executionId="8557105e-3dff-4ae3-aebc-f2213c98add2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3078595-5450-1ab2-7d84-adc48cce81a5" executionId="a2987b70-7aeb-4108-90f6-49ca51df975f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2967ffba-49c4-4207-fe85-bf5d0a11e224" executionId="ea468385-e116-4906-956a-455e0463e2d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6956b0c-8933-1cbf-796c-6e9abc8bb8b7" executionId="57f6f00c-5661-4a4b-b831-c1beb8f7e0b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7161df7-9229-c0e7-cfd5-80cf724dee58" executionId="3989952a-58e0-4df8-866c-73da1093ee8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cdf495b3-fa32-d4ae-249e-1d403b7f2761" executionId="5b1c05d4-450c-45b7-bf55-4283b20f952d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d3e663a-a274-f065-20a1-dc0e5794e9fd" executionId="a270b035-b55a-43ea-8806-8fb61b313c08" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de4f6855-c5c4-64e0-e2ed-e5555c645eea" executionId="60dbff82-5e0c-4218-b0bf-8bac284c17ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f76ce8ad-549a-2786-1632-318be341039c" executionId="8a083e1c-a795-4717-9100-e5cbd7a6f5b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ed73477-5886-7d21-9611-8808fd73ce4b" executionId="bb42e051-9c05-4e18-8574-403bae4dfdbf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="decb095c-f4dc-970c-3ed0-f7fc921476b0" executionId="ce03c046-6596-48b5-9c3f-c35a86e81f79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c442f0a-7a3d-c56e-ced2-3fe9d4992ee3" executionId="4b83c9d9-705a-4e4f-848a-9c4541a7e939" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73d73d06-56e4-744e-47e2-3d41a99e9473" executionId="78bdba18-57f6-4571-8794-5daa0ea16310" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e5c2a90-335c-5ad0-9751-45ce7efdbab4" executionId="825a84c2-7fd7-4f70-abb5-a689ed9620a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56673f41-1121-34cd-dad9-d74fb27fa77c" executionId="ab7c9048-a860-42bf-af9b-fffcd95131c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59d9ad00-1329-5fdb-e2c8-eb5d9802bb06" executionId="c405f4ab-ed5b-41e1-8006-a15afdb5e9ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18957884-dd8f-ffbd-7342-011778cda574" executionId="f4fe20ed-e133-449f-8cb5-616fd31cd73b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="20" executed="16" passed="16" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:01.27]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.35]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.35]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.72]       Blocked: attributed transfer/audit persistence and restart integration are not implemented.&#xD;
+[xUnit.net 00:00:01.72]       Blocked: secure LAN protocol, offline authorization and durable transfer journal require approval.&#xD;
+[xUnit.net 00:00:01.79]       Blocked: provisional identity mapping and reconciliation persistence require approved contracts.&#xD;
+Test 'AVSystem.Core.Tests.AvOperatorTests.Transfer_history_and_operator_attribution_survive_restart' was skipped in the test run.&#xD;
+Test 'AVSystem.Core.Tests.AvOperatorTests.Offline_LAN_transfer_interruption_and_retry_end_to_end' was skipped in the test run.&#xD;
+Test 'AVSystem.Core.Tests.AvOperatorTests.Reconnection_reconciles_provisional_versions_without_overwrite' was skipped in the test run.&#xD;
+[xUnit.net 00:00:01.80]       Blocked: Cloud upload, identity, R2 and independent podium receiver contracts are not implemented.&#xD;
+[xUnit.net 00:00:01.80]   Finished:    AVSystem.Core.Tests&#xD;
+Test 'AVSystem.Core.Tests.AvOperatorTests.Cloud_upload_then_independent_podium_verification_end_to_end' was skipped in the test run.&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Warning" timestamp="2026-12-02T14:44:57.8170431+02:00">
+        <Text>[xUnit.net 00:00:01.72]     AVSystem.Core.Tests.AvOperatorTests.Transfer_history_and_operator_attribution_survive_restart [SKIP]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Warning" timestamp="2026-12-02T14:44:57.8174272+02:00">
+        <Text>[xUnit.net 00:00:01.72]     AVSystem.Core.Tests.AvOperatorTests.Offline_LAN_transfer_interruption_and_retry_end_to_end [SKIP]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Warning" timestamp="2026-12-02T14:44:57.8569028+02:00">
+        <Text>[xUnit.net 00:00:01.79]     AVSystem.Core.Tests.AvOperatorTests.Reconnection_reconciles_provisional_versions_without_overwrite [SKIP]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Warning" timestamp="2026-12-02T14:44:57.8647132+02:00">
+        <Text>[xUnit.net 00:00:01.80]     AVSystem.Core.Tests.AvOperatorTests.Cloud_upload_then_independent_podium_verification_end_to_end [SKIP]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -1,10 +1,16 @@
 # Technite AV System — Selected Technology and Architecture
 
+## Approved decision authority and implementation hold
+
+The [architecture decision register](Architecture-Decisions.md) records explicitly approved DEC-001 (Laravel owns the AV Cloud API and production PostgreSQL schema/migrations; .NET owns WPF and local SQLite), DEC-002 (Talk 0..N Presentations, each Presentation belongs to one Talk initially and can have multiple immutable Versions, explicit default selection), and DEC-003 (implementation hold). DEC-001/002 are approved designs, not implemented changes.
+
+These decisions supersede conflicting historical recommendations below, including conditional Laravel ownership and unqualified EF Core cloud migration ownership. Existing migrations and databases must not be modified. No source/API/schema/WPF implementation may resume until manual testing is completed and the project owner explicitly authorizes it. Use the [manual testing checklist](Manual-Testing-Checklist.md) for current-functionality review.
+
 ## Decisions
 
 - Cloud database: PostgreSQL.
 - Local database: one SQLite database per event package, named with the event name and year.
-- ORM and migrations: Entity Framework Core 8.
+- Cloud production schema/migrations: Laravel only (DEC-001). Local SQLite ORM/migrations: Entity Framework Core 8. Existing EF Core cloud artifacts remain unchanged historical prototypes/references.
 - Presentation binaries: Cloudflare R2 plus the local event package; never stored in PostgreSQL or SQLite.
 - Identity: external company identity subject; this application does not store passwords.
 - IDs: internal UUID primary keys and unique external IDs from the company API.
@@ -33,7 +39,7 @@ metadata            presentation binaries
     EventName-YYYY/Files/
 ```
 
-The backend project in this repository owns the domain model, persistence contracts, and migrations. The external web developer owns the API endpoints and authentication integration. The desktop application receives authenticated event metadata and R2 access information, then stores the selected event locally for offline operation.
+Under DEC-001, Laravel owns the AV Cloud API and production PostgreSQL schema/migrations; .NET owns native WPF and local SQLite persistence/migrations. This repository contains domain/persistence prototypes, not a second production PostgreSQL migration authority. Authenticated event metadata, R2 access and offline synchronization describe the intended architecture, not currently connected desktop functionality. Implementation remains on hold under DEC-003.
 
 ## Local event package
 

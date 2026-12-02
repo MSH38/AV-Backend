@@ -27,8 +27,9 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     private string _currentPageDescription = "Your live event, devices, and operations — at a glance.";
     private string _currentPageKey = "overview";
 
-    public ShellViewModel()
+    public ShellViewModel(AvOperatorViewModel avOperator)
     {
+        AvOperator = avOperator;
         NavigateCommand = new RelayCommand(parameter => SelectPage(parameter?.ToString()));
         NavigationItems =
         [
@@ -46,13 +47,15 @@ public sealed class ShellViewModel : INotifyPropertyChanged
             new("Recovery", "recovery", ArchiveRestoreIcon),
             new("Audit Log", "audit", ScrollTextIcon, "ADMINISTRATION"),
             new("Users & Roles", "users", UserCogIcon),
-            new("Settings", "settings", SettingsIcon)
+            new("Settings", "settings", SettingsIcon),
+            new("AV Operator", "av-operator", FilesIcon, "AV OPERATOR")
         ];
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
     public ObservableCollection<NavigationItem> NavigationItems { get; }
     public ICommand NavigateCommand { get; }
+    public AvOperatorViewModel AvOperator { get; }
     public string CurrentPageTitle { get => _currentPageTitle; private set => SetField(ref _currentPageTitle, value); }
     public string CurrentPageDescription { get => _currentPageDescription; private set => SetField(ref _currentPageDescription, value); }
     public string CurrentPageKey { get => _currentPageKey; private set => SetField(ref _currentPageKey, value); }
@@ -85,6 +88,7 @@ public sealed class ShellViewModel : INotifyPropertyChanged
             "audit" => "Local audit events waiting for cloud submission will appear here.",
             "users" => "Users, roles, and permissions will appear here.",
             "settings" => "Desktop application and event settings will appear here.",
+            "av-operator" => "Authorized talk-specific uploads, transfers and podium verification.",
             _ => "This workspace is not available yet."
         };
     }

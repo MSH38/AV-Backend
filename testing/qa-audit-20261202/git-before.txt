@@ -1,0 +1,14 @@
+ M Docs/Database-and-Architecture.md
+ M src/AVSystem.Desktop/LovableShell.cs
+ M src/AVSystem.Desktop/MainWindow.xaml.cs
+ M src/AVSystem.Desktop/ViewModels/ShellViewModel.cs
+?? Docs/AV-Operator-Module.md
+?? Docs/Architecture-Decisions.md
+?? Docs/Manual-Testing-Checklist.md
+?? src/AVSystem.Core/AvOperator/
+?? src/AVSystem.Desktop/ViewModels/AvOperatorViewModel.cs
+?? src/AVSystem.Desktop/Views/
+?? src/AVSystem.Infrastructure/AvOperator/
+?? testing/av-operator/
+?? testing/qa-audit-20261202/
+?? tests/AVSystem.Core.Tests/AvOperatorTests.cs

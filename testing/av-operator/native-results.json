@@ -1,0 +1,64 @@
+﻿{
+    "executable":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\AvOperatorFinal\\AVSystem.Desktop.exe",
+    "processId":  32560,
+    "startedUtc":  "2026-12-02T12:52:12.4967563Z",
+    "dllModifiedUtc":  "2026-12-02T12:51:55.5572196Z",
+    "dllSha256":  "AA3D01C2E6B48025ADE1539778781800E797EF79A0285073E205ED01A86B883A",
+    "checks":  [
+                   {
+                       "test":  "Overview remains accessible",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "AV Operator navigation opens real workspace",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Module context never claims a demo event or authenticated operator",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Unauthorized assignment selectors are disabled",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Screen opens: Presentations",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Screen opens: Upload and transfer",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Screen opens: Podium readiness",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Screen opens: Upload and transfer history",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Screen opens: Event and hall selection",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Refresh retains honest unavailable state",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   },
+                   {
+                       "test":  "Events placeholder and Overview navigation still work",
+                       "passed":  true,
+                       "details":  "Native UI assertion passed"
+                   }
+               ]
+}

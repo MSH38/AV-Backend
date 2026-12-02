@@ -1,0 +1,30 @@
+﻿{
+    "utc":  "2026-12-02T14:22:01.3740641Z",
+    "processId":  28252,
+    "executable":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Desktop.exe",
+    "startedUtc":  "2026-12-02T14:19:33.3323001Z",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "dpi":  144,
+    "loadedAssemblies":  [
+                             {
+                                 "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Desktop.exe",
+                                 "sha256":  "ABCDD09375CE9CD91F4036B0C4D9C5F37D839815887D79965EC62F2E7ACED09B",
+                                 "modifiedUtc":  "2026-12-02T14:18:35.4933869Z"
+                             },
+                             {
+                                 "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Desktop.dll",
+                                 "sha256":  "AA3D01C2E6B48025ADE1539778781800E797EF79A0285073E205ED01A86B883A",
+                                 "modifiedUtc":  "2026-12-02T14:18:35.4683915Z"
+                             },
+                             {
+                                 "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Infrastructure.dll",
+                                 "sha256":  "6964202C17B67F4EDA04E5A24921237AEEFCE5F29C66369A0B9E771DD31A5492",
+                                 "modifiedUtc":  "2026-12-02T14:18:25.7592976Z"
+                             },
+                             {
+                                 "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Core.dll",
+                                 "sha256":  "0BE4D563E163016C9D1C571E5C17ADC2EDFB6C70AE3011916C732B58C45C5AFF",
+                                 "modifiedUtc":  "2026-12-02T14:18:21.1308039Z"
+                             }
+                         ]
+}
