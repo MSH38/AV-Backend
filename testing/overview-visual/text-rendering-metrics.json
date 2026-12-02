@@ -1,0 +1,13 @@
+{
+  "reference": "testing/overview-visual/reference-1360x820.png",
+  "implementation": "testing/overview-visual/wpf-text-after.png",
+  "width": 1360,
+  "height": 820,
+  "changedPixels": 145870,
+  "totalPixels": 1115200,
+  "differencePercent": 13.080164992826399,
+  "meanAbsoluteChannelError": 5.214302367288378,
+  "threshold": 0,
+  "masking": "none",
+  "formula": "100 * count(any RGB channel differs) / (width * height)"
+}

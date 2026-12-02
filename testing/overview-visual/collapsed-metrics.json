@@ -1,0 +1,13 @@
+{
+  "reference": "testing\\overview-visual\\reference-collapsed.png",
+  "implementation": "testing\\overview-visual\\wpf-collapsed.png",
+  "width": 1360,
+  "height": 820,
+  "changedPixels": 127303,
+  "totalPixels": 1115200,
+  "differencePercent": 11.415261836441895,
+  "meanAbsoluteChannelError": 4.175884445241511,
+  "threshold": 0,
+  "masking": "none",
+  "formula": "100 * count(any RGB channel differs) / (width * height)"
+}

@@ -1,0 +1,284 @@
+{
+  "width": 1360,
+  "height": 820,
+  "dpr": 1,
+  "zoom": 1,
+  "timer": "12:34",
+  "font": "Manrope, sans-serif",
+  "overflow": false,
+  "elements": {
+    ".sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 226,
+      "height": 820,
+      "top": 0,
+      "right": 226,
+      "bottom": 820,
+      "left": 0
+    },
+    ".brand": {
+      "x": 0,
+      "y": 0,
+      "width": 226,
+      "height": 80,
+      "top": 0,
+      "right": 226,
+      "bottom": 80,
+      "left": 0
+    },
+    ".setup-box": {
+      "x": 15,
+      "y": 98,
+      "width": 196,
+      "height": 85.5,
+      "top": 98,
+      "right": 211,
+      "bottom": 183.5,
+      "left": 15
+    },
+    ".topbar": {
+      "x": 226,
+      "y": 0,
+      "width": 1119,
+      "height": 66,
+      "top": 0,
+      "right": 1345,
+      "bottom": 66,
+      "left": 226
+    },
+    ".page-heading": {
+      "x": 256,
+      "y": 86,
+      "width": 1059,
+      "height": 56.75,
+      "top": 86,
+      "right": 1315,
+      "bottom": 142.75,
+      "left": 256
+    },
+    ".event-strip": {
+      "x": 256,
+      "y": 159.75,
+      "width": 1059,
+      "height": 81.5,
+      "top": 159.75,
+      "right": 1315,
+      "bottom": 241.25,
+      "left": 256
+    },
+    ".summary-grid": {
+      "x": 256,
+      "y": 256.25,
+      "width": 1059,
+      "height": 87.84375,
+      "top": 256.25,
+      "right": 1315,
+      "bottom": 344.09375,
+      "left": 256
+    },
+    ".control-grid": {
+      "x": 256,
+      "y": 359.09375,
+      "width": 1059,
+      "height": 392.5,
+      "top": 359.09375,
+      "right": 1315,
+      "bottom": 751.59375,
+      "left": 256
+    },
+    ".live-panel": {
+      "x": 256,
+      "y": 359.09375,
+      "width": 634.578125,
+      "height": 284.5,
+      "top": 359.09375,
+      "right": 890.578125,
+      "bottom": 643.59375,
+      "left": 256
+    },
+    ".next-card": {
+      "x": 256,
+      "y": 656.59375,
+      "width": 634.578125,
+      "height": 95,
+      "top": 656.59375,
+      "right": 890.578125,
+      "bottom": 751.59375,
+      "left": 256
+    },
+    ".timer-panel": {
+      "x": 905.578125,
+      "y": 359.09375,
+      "width": 409.421875,
+      "height": 269,
+      "top": 359.09375,
+      "right": 1315,
+      "bottom": 628.09375,
+      "left": 905.578125
+    },
+    ".lower-grid": {
+      "x": 256,
+      "y": 766.59375,
+      "width": 1059,
+      "height": 265,
+      "top": 766.59375,
+      "right": 1315,
+      "bottom": 1031.59375,
+      "left": 256
+    },
+    ".bottom-grid": {
+      "x": 256,
+      "y": 1046.59375,
+      "width": 1059,
+      "height": 227,
+      "top": 1046.59375,
+      "right": 1315,
+      "bottom": 1273.59375,
+      "left": 256
+    },
+    ".app-footer": {
+      "x": 256,
+      "y": 1273.59375,
+      "width": 1059,
+      "height": 33.5,
+      "top": 1273.59375,
+      "right": 1315,
+      "bottom": 1307.09375,
+      "left": 256
+    }
+  },
+  "browserErrors": [],
+  "navbar": [
+    {
+      "tag": "DIV",
+      "name": "WorkspaceOverview",
+      "rect": {
+        "x": 256,
+        "y": 22.75,
+        "width": 408.75,
+        "height": 19.5,
+        "top": 22.75,
+        "right": 664.75,
+        "bottom": 42.25,
+        "left": 256
+      }
+    },
+    {
+      "tag": "SELECT",
+      "name": "Current event",
+      "rect": {
+        "x": 684.75,
+        "y": 22.5,
+        "width": 210,
+        "height": 20,
+        "top": 22.5,
+        "right": 894.75,
+        "bottom": 42.5,
+        "left": 684.75
+      }
+    },
+    {
+      "tag": "SPAN",
+      "name": "",
+      "rect": {
+        "x": 914.75,
+        "y": 20.5,
+        "width": 1,
+        "height": 24,
+        "top": 20.5,
+        "right": 915.75,
+        "bottom": 44.5,
+        "left": 914.75
+      }
+    },
+    {
+      "tag": "SELECT",
+      "name": "Hall setup",
+      "rect": {
+        "x": 935.75,
+        "y": 23,
+        "width": 108,
+        "height": 19,
+        "top": 23,
+        "right": 1043.75,
+        "bottom": 42,
+        "left": 935.75
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "name": "Online",
+      "rect": {
+        "x": 1063.75,
+        "y": 16.5,
+        "width": 62.25,
+        "height": 32,
+        "top": 16.5,
+        "right": 1126,
+        "bottom": 48.5,
+        "left": 1063.75
+      }
+    },
+    {
+      "tag": "SPAN",
+      "name": "",
+      "rect": {
+        "x": 1146,
+        "y": 20.5,
+        "width": 1,
+        "height": 24,
+        "top": 20.5,
+        "right": 1147,
+        "bottom": 44.5,
+        "left": 1146
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "name": "Notifications",
+      "rect": {
+        "x": 1167,
+        "y": 14.5,
+        "width": 36,
+        "height": 36,
+        "top": 14.5,
+        "right": 1203,
+        "bottom": 50.5,
+        "left": 1167
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "name": "Help",
+      "rect": {
+        "x": 1223,
+        "y": 14.5,
+        "width": 36,
+        "height": 36,
+        "top": 14.5,
+        "right": 1259,
+        "bottom": 50.5,
+        "left": 1223
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "name": "User profile",
+      "rect": {
+        "x": 1279,
+        "y": 14.5,
+        "width": 36,
+        "height": 36,
+        "top": 14.5,
+        "right": 1315,
+        "bottom": 50.5,
+        "left": 1279
+      }
+    }
+  ],
+  "hydration": [
+    "__reactFiber$wfrzp9ziqm",
+    "__reactProps$wfrzp9ziqm"
+  ]
+}

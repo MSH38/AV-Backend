@@ -1,0 +1,13 @@
+{
+  "reference": "testing\\overview-visual\\reference-480.png",
+  "implementation": "testing\\overview-visual\\wpf-480.png",
+  "width": 480,
+  "height": 820,
+  "changedPixels": 58525,
+  "totalPixels": 393600,
+  "differencePercent": 14.86915650406504,
+  "meanAbsoluteChannelError": 4.482971714092141,
+  "threshold": 0,
+  "masking": "none",
+  "formula": "100 * count(any RGB channel differs) / (width * height)"
+}

@@ -1,0 +1,156 @@
+{
+  "width": 960,
+  "height": 820,
+  "dpr": 1,
+  "zoom": 1,
+  "timer": "12:34",
+  "font": "Manrope, sans-serif",
+  "overflow": false,
+  "elements": {
+    ".sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 72,
+      "height": 820,
+      "top": 0,
+      "right": 72,
+      "bottom": 820,
+      "left": 0
+    },
+    ".brand": {
+      "x": 0,
+      "y": 0,
+      "width": 72,
+      "height": 80,
+      "top": 0,
+      "right": 72,
+      "bottom": 80,
+      "left": 0
+    },
+    ".setup-box": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    ".topbar": {
+      "x": 72,
+      "y": 0,
+      "width": 873,
+      "height": 66,
+      "top": 0,
+      "right": 945,
+      "bottom": 66,
+      "left": 72
+    },
+    ".page-heading": {
+      "x": 94,
+      "y": 88,
+      "width": 829,
+      "height": 56.75,
+      "top": 88,
+      "right": 923,
+      "bottom": 144.75,
+      "left": 94
+    },
+    ".event-strip": {
+      "x": 94,
+      "y": 167.75,
+      "width": 829,
+      "height": 89.5,
+      "top": 167.75,
+      "right": 923,
+      "bottom": 257.25,
+      "left": 94
+    },
+    ".summary-grid": {
+      "x": 94,
+      "y": 277.25,
+      "width": 829,
+      "height": 85.796875,
+      "top": 277.25,
+      "right": 923,
+      "bottom": 363.046875,
+      "left": 94
+    },
+    ".control-grid": {
+      "x": 94,
+      "y": 383.046875,
+      "width": 829,
+      "height": 457,
+      "top": 383.046875,
+      "right": 923,
+      "bottom": 840.046875,
+      "left": 94
+    },
+    ".live-panel": {
+      "x": 94,
+      "y": 383.046875,
+      "width": 492.953125,
+      "height": 336,
+      "top": 383.046875,
+      "right": 586.953125,
+      "bottom": 719.046875,
+      "left": 94
+    },
+    ".next-card": {
+      "x": 94,
+      "y": 737.046875,
+      "width": 492.953125,
+      "height": 103,
+      "top": 737.046875,
+      "right": 586.953125,
+      "bottom": 840.046875,
+      "left": 94
+    },
+    ".timer-panel": {
+      "x": 604.953125,
+      "y": 383.046875,
+      "width": 318.03125,
+      "height": 277,
+      "top": 383.046875,
+      "right": 922.984375,
+      "bottom": 660.046875,
+      "left": 604.953125
+    },
+    ".lower-grid": {
+      "x": 94,
+      "y": 858.046875,
+      "width": 829,
+      "height": 586.5,
+      "top": 858.046875,
+      "right": 923,
+      "bottom": 1444.546875,
+      "left": 94
+    },
+    ".bottom-grid": {
+      "x": 94,
+      "y": 1462.546875,
+      "width": 829,
+      "height": 235,
+      "top": 1462.546875,
+      "right": 923,
+      "bottom": 1697.546875,
+      "left": 94
+    },
+    ".app-footer": {
+      "x": 94,
+      "y": 1697.546875,
+      "width": 829,
+      "height": 33.5,
+      "top": 1697.546875,
+      "right": 923,
+      "bottom": 1731.046875,
+      "left": 94
+    }
+  },
+  "browserErrors": [],
+  "hydration": [
+    "__reactFiber$441j42w3kb9",
+    "__reactProps$441j42w3kb9"
+  ]
+}

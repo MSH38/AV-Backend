@@ -1,0 +1,47 @@
+﻿[
+    {
+        "test":  "Overview startup",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Events navigation and Overview return",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Sidebar collapses and expands",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Readiness shortcut and return",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Local network status UI toggles and restores",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Timer increment/decrement preserves initial value",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Help opens and closes",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "Notifications opens and closes",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    },
+    {
+        "test":  "User profile opens and closes",
+        "passed":  true,
+        "details":  "UI Automation assertion passed"
+    }
+]

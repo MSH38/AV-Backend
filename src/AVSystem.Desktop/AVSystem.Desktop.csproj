@@ -6,7 +6,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\Techine-Logo.png" />
+    <Resource Include="Assets\Technite-Dark-Logo.png" />
+    <Resource Include="Assets\LovableLogo.png" />
+    <Resource Include="Assets\LovableSymbol.png" />
+    <Resource Include="Assets\LovableIcons.json" />
+    <Resource Include="Assets\Fonts\Manrope-*.ttf" />
   </ItemGroup>
 
   <PropertyGroup>

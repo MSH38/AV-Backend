@@ -1,0 +1,13 @@
+{
+  "reference": "testing\\overview-visual\\reference-bottom.png",
+  "implementation": "testing\\overview-visual\\wpf-bottom-final.png",
+  "width": 1360,
+  "height": 820,
+  "changedPixels": 135940,
+  "totalPixels": 1115200,
+  "differencePercent": 12.18974175035868,
+  "meanAbsoluteChannelError": 3.4636675035868008,
+  "threshold": 0,
+  "masking": "none",
+  "formula": "100 * count(any RGB channel differs) / (width * height)"
+}

@@ -1,0 +1,448 @@
+using System.Globalization;
+using System.Text.Json;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+using System.Xml.Linq;
+using AVSystem.Desktop.ViewModels;
+
+namespace AVSystem.Desktop;
+
+/// <summary>Native WPF translation of Forntend-lovable's shell.tsx, overview.tsx and styles.css.
+/// All dimensions are CSS pixels / 96-DPI WPF DIPs. Domain and persistence stay in their existing layers.</summary>
+public sealed class LovableShell : Grid
+{
+    private const string Bg = "#F5F7F9", Fg = "#1B212F", Muted = "#69727F", Primary = "#005B66", Accent = "#DAF3F4",
+        Line = "#DCE1E6", Sidebar = "#131626", SideText = "#EAEFF4", SideMuted = "#8D96A5", SideAccent = "#2C3243",
+        Success = "#007049", SuccessSoft = "#E0F7EB", Warning = "#A36F00", WarningSoft = "#FFF5D8", Live = "#D3501F", LiveSoft = "#FFEEE0", Timer = "#181E2A";
+    private static readonly Dictionary<string, string> Icons = LoadIcons();
+    private bool collapsed, online = true, rebuilding;
+    private int seconds = 754;
+    private bool paused;
+    private string hall = "Grand Ballroom";
+    private double lastWidth, lastHeight;
+    private ShellViewModel? vm;
+    private ScrollViewer? workspace;
+    private bool Compact => ActualHeight <= 950 && ActualWidth > 1000;
+    private bool Narrow => ActualWidth <= 1250;
+    private bool Mobile => ActualWidth <= 720;
+    private bool Small => collapsed || ActualWidth <= 1000;
+    private double Pad => Mobile ? 12 : ActualWidth >= 1600 ? 40 : Narrow ? 22 : 30;
+    private double Gap => Compact ? 15 : 18;
+    private double BodyPad => Mobile ? 15 : ActualWidth >= 1600 ? 23 : 20;
+
+    public LovableShell()
+    {
+        Background = B(Bg);
+        Resources.Add(typeof(Button), ButtonStyle());
+        Resources.Add(typeof(ScrollBar), ScrollbarStyle());
+        Resources.Add(SystemParameters.VerticalScrollBarWidthKey, 15.0);
+        Loaded += (_, _) => Rebuild();
+        DataContextChanged += (_, e) =>
+        {
+            if (vm != null) vm.PropertyChanged -= PageChanged;
+            vm = e.NewValue as ShellViewModel;
+            if (vm != null) vm.PropertyChanged += PageChanged;
+            Rebuild();
+        };
+        SizeChanged += (_, _) => { if (Math.Abs(lastWidth - ActualWidth) > .5 || Math.Abs(lastHeight - ActualHeight) > .5) Rebuild(); };
+    }
+    private void PageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    { if (e.PropertyName is nameof(ShellViewModel.CurrentPageKey) or nameof(ShellViewModel.CurrentPageTitle) or nameof(ShellViewModel.CurrentPageDescription)) Rebuild(); }
+    private void Nav(string key) => vm?.NavigateCommand.Execute(key);
+    private static SolidColorBrush B(string hex) => (SolidColorBrush)new BrushConverter().ConvertFromString(hex)!;
+    private static FontFamily Font(int weight) => new(new Uri("pack://application:,,,/"), $"./Assets/Fonts/#Manrope {weight}");
+    private static TextBlock T(string text, double size = 13, string color = Fg, int weight = 400, double? line = null)
+    {
+        var t = new TextBlock
+        {
+            Text = text,
+            FontFamily = Font(weight),
+            FontSize = size,
+            Foreground = B(color),
+            LineHeight = line ?? size * 1.5,
+            LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextWrapping = TextWrapping.NoWrap
+        };
+        return t;
+    }
+    private static StackPanel V(params UIElement[] children) { var p = new StackPanel(); foreach (var c in children) p.Children.Add(c); return p; }
+    private static StackPanel H(double gap, params UIElement[] children)
+    { var p = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center }; for (var i = 0; i < children.Length; i++) { if (i > 0 && children[i] is FrameworkElement f) f.Margin = new Thickness(gap, 0, 0, 0); p.Children.Add(children[i]); } return p; }
+    private static Border Wrap(double gap, params UIElement[] children)
+    { var panel = new WrapPanel { Orientation = Orientation.Horizontal }; foreach (FrameworkElement child in children) { child.Margin = new(0, 0, gap, gap); panel.Children.Add(child); } return new Border { Child = panel, Margin = new(0, 0, -gap, -gap) }; }
+    private static Border Space(UIElement child, double top = 0, double right = 0, double bottom = 0, double left = 0) => new() { Child = child, Margin = new Thickness(left, top, right, bottom) };
+    private static Border Rule(string color = Line) => new() { Height = 1, Background = B(color) };
+    private static Grid Between(UIElement left, UIElement right)
+    { var g = new Grid(); g.ColumnDefinitions.Add(new() { Width = new GridLength(1, GridUnitType.Star) }); g.ColumnDefinitions.Add(new() { Width = GridLength.Auto }); g.Children.Add(left); Grid.SetColumn(right, 1); g.Children.Add(right); return g; }
+    private static Grid Spread(params UIElement[] children)
+    { var g = new Grid(); for (int i = 0; i < children.Length; i++) { if (i > 0) g.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) }); g.ColumnDefinitions.Add(new() { Width = GridLength.Auto }); Grid.SetColumn(children[i], i * 2); g.Children.Add(children[i]); } return g; }
+    private static Grid Columns(double[] ratios, double gap, params UIElement[] children)
+    {
+        var g = new Grid(); for (var i = 0; i < ratios.Length; i++) { if (i > 0) g.ColumnDefinitions.Add(new() { Width = new GridLength(gap) }); g.ColumnDefinitions.Add(new() { Width = new GridLength(ratios[i], GridUnitType.Star) }); }
+        for (var i = 0; i < children.Length; i++) { Grid.SetColumn(children[i], i * 2); g.Children.Add(children[i]); }
+        return g;
+    }
+    private static FrameworkElement Avatar(string initials, double size = 48, int weight = 750, string? color = null, string? bg = null, double? fontSize = null)
+    { var text = T(initials, fontSize ?? 17, color ?? Primary, weight); text.HorizontalAlignment = HorizontalAlignment.Center; text.RenderTransform = null; return new Border { Width = size, Height = size, CornerRadius = new(size / 2), Background = B(bg ?? Accent), Child = text, VerticalAlignment = VerticalAlignment.Center }; }
+    private static Border Pill(string text, string tone = "success", bool dot = true)
+    {
+        var (fg, bg) = tone switch { "live" => (Live, LiveSoft), "warning" => (Warning, WarningSoft), "teal" => (Primary, Accent), "critical" => ("#D03739", "#FFECE9"), _ => (Success, SuccessSoft) };
+        var content = H(5); if (dot) content.Children.Add(new Ellipse { Width = 5, Height = 5, Fill = B(fg), VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 5, 0) });
+        content.Children.Add(T(text, 10, fg, 650, 16));
+        return new Border { Background = B(bg), CornerRadius = new(4), Padding = new(7, 3, 7, 3), Child = content, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
+    }
+    private static Style ButtonStyle()
+    {
+        var style = new Style(typeof(Button)); style.Setters.Add(new Setter(Button.CursorProperty, Cursors.Hand));
+        var border = new FrameworkElementFactory(typeof(Border)); border.Name = "surface"; border.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+        border.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(Border.BorderBrushProperty, new System.Windows.Data.Binding("BorderBrush") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(Border.BorderThicknessProperty, new System.Windows.Data.Binding("BorderThickness") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        border.SetBinding(Border.PaddingProperty, new System.Windows.Data.Binding("Padding") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        var content = new FrameworkElementFactory(typeof(ContentPresenter)); content.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+        content.SetBinding(FrameworkElement.HorizontalAlignmentProperty, new System.Windows.Data.Binding("HorizontalContentAlignment") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent }); border.AppendChild(content);
+        var layers = new FrameworkElementFactory(typeof(Grid));
+        var shadow = new FrameworkElementFactory(typeof(Border)); shadow.Name = "shadow"; shadow.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+        shadow.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = System.Windows.Data.RelativeSource.TemplatedParent });
+        shadow.SetValue(EffectProperty, new DropShadowEffect { Color = Colors.Black, Opacity = .10, BlurRadius = 3, ShadowDepth = 1, Direction = 270 });
+        shadow.SetValue(VisibilityProperty, Visibility.Collapsed); layers.AppendChild(shadow); layers.AppendChild(border);
+        var template = new ControlTemplate(typeof(Button)) { VisualTree = layers };
+        var shadowTrigger = new Trigger { Property = TagProperty, Value = "shadow" }; shadowTrigger.Setters.Add(new Setter(VisibilityProperty, Visibility.Visible, "shadow")); template.Triggers.Add(shadowTrigger);
+        var disabled = new Trigger { Property = IsEnabledProperty, Value = false }; disabled.Setters.Add(new Setter(OpacityProperty, .5, "surface")); template.Triggers.Add(disabled);
+        style.Setters.Add(new Setter(Button.TemplateProperty, template)); return style;
+    }
+    private static Style ScrollbarStyle() =>
+        (Style)System.Windows.Markup.XamlReader.Parse("""
+        <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="{x:Type ScrollBar}">
+          <Style.Resources>
+            <ControlTemplate x:Key="Page" TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+          </Style.Resources>
+          <Setter Property="Width" Value="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}"/>
+          <Setter Property="MinWidth" Value="0"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ScrollBar">
+                <DockPanel Background="#F1F1F1">
+                  <RepeatButton DockPanel.Dock="Top" Height="16" Command="{x:Static ScrollBar.LineUpCommand}">
+                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Path Data="M0,4 L6,4 3,0 Z" Fill="#888888" Width="6" Height="4" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></ControlTemplate></RepeatButton.Template>
+                  </RepeatButton>
+                  <RepeatButton DockPanel.Dock="Bottom" Height="16" Command="{x:Static ScrollBar.LineDownCommand}">
+                    <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Path Data="M0,0 L6,0 3,4 Z" Fill="#888888" Width="6" Height="4" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></ControlTemplate></RepeatButton.Template>
+                  </RepeatButton>
+                  <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+                    <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" Template="{StaticResource Page}"/></Track.DecreaseRepeatButton>
+                    <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#8B8B8B" CornerRadius="5" Margin="3,2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+                    <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageDownCommand}" Template="{StaticResource Page}"/></Track.IncreaseRepeatButton>
+                  </Track>
+                </DockPanel>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+        """);
+    private static Button Btn(string text, string? icon = null, Action? click = null, string kind = "outline", double size = 12)
+    {
+        string color = kind is "primary" or "live" ? "#FFFFFF" : kind == "link" ? Primary : Fg;
+        var content = H(8); if (icon != null) content.Children.Add(I(icon, 16, color)); if (text.Length > 0) { var t = T(text, size, color, 500); if (icon != null) t.Margin = new(8, 0, 0, 0); content.Children.Add(t); }
+        var b = new Button
+        {
+            Content = content,
+            Height = 32,
+            Padding = new(12, 0, 12, 0),
+            BorderThickness = new(kind == "outline" ? 1 : 0),
+            BorderBrush = B(Line),
+            Background = B(kind switch { "primary" => Primary, "live" => Live, "outline" => Bg, _ => "#00FFFFFF" }),
+            VerticalAlignment = VerticalAlignment.Center,
+            HorizontalContentAlignment = HorizontalAlignment.Center
+        };
+        if (kind is "link" or "ghost") { b.Padding = new(0); if (kind == "link") b.Height = double.NaN; }
+        else b.Tag = "shadow";
+        Brush? normalBackground = null; var normalText = new Dictionary<TextBlock, Brush>(); var normalPaths = new Dictionary<Path, Brush>();
+        b.MouseEnter += (_, _) =>
+        {
+            if (b.Tag as string is "nav" or "timer") return; normalBackground = b.Background;
+            if (kind == "link") { foreach (var t in Descendants<TextBlock>(b.Content as DependencyObject)) t.TextDecorations = TextDecorations.Underline; return; }
+            b.Background = B(kind == "primary" ? "#E6005B66" : kind == "live" ? "#E6D3501F" : Accent);
+            if (kind is "outline" or "ghost")
+            { foreach (var t in Descendants<TextBlock>(b.Content as DependencyObject)) { normalText[t] = t.Foreground; t.Foreground = B(Primary); } foreach (var path in Descendants<Path>(b.Content as DependencyObject)) { normalPaths[path] = path.Stroke; path.Stroke = B(Primary); } }
+        };
+        b.MouseLeave += (_, _) =>
+        {
+            if (b.Tag as string is "nav" or "timer") return; if (normalBackground != null) b.Background = normalBackground;
+            foreach (var t in Descendants<TextBlock>(b.Content as DependencyObject)) { t.TextDecorations = null; if (normalText.TryGetValue(t, out var original)) t.Foreground = original; }
+            foreach (var path in Descendants<Path>(b.Content as DependencyObject)) if (normalPaths.TryGetValue(path, out var original)) path.Stroke = original;
+            normalText.Clear(); normalPaths.Clear();
+        };
+        AutomationProperties.SetName(b, text.Length > 0 ? text : icon ?? "Button"); if (click != null) b.Click += (_, _) => click(); return b;
+    }
+    private static FrameworkElement I(string key, double size = 16, string color = Muted)
+    {
+        if (key == "chevron-down") { var down = I("chevron-right", size, color); down.RenderTransformOrigin = new(.5, .5); down.RenderTransform = new RotateTransform(90); return down; }
+        var canvas = new Canvas { Width = 24, Height = 24 };
+        if (Icons.TryGetValue("lucide-" + key, out var svg))
+            foreach (var e in XElement.Parse(svg).Elements())
+            {
+                double A(string a) => double.Parse(e.Attribute(a)?.Value ?? "0", CultureInfo.InvariantCulture);
+                Geometry? geometry = e.Name.LocalName switch
+                {
+                    "path" => Geometry.Parse(e.Attribute("d")!.Value),
+                    "circle" => new EllipseGeometry(new(A("cx"), A("cy")), A("r"), A("r")),
+                    "rect" => new RectangleGeometry(new(A("x"), A("y"), A("width"), A("height")), A("rx"), A("rx")),
+                    "line" => new LineGeometry(new(A("x1"), A("y1")), new(A("x2"), A("y2"))),
+                    _ => null
+                };
+                if (geometry != null) canvas.Children.Add(new Path { Data = geometry, Stroke = B(color), StrokeThickness = 2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round });
+            }
+        return new Viewbox { Width = size, Height = size, Child = canvas, Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center };
+    }
+    private static Dictionary<string, string> LoadIcons()
+    { using var s = Application.GetResourceStream(new Uri("Assets/LovableIcons.json", UriKind.Relative))!.Stream; return JsonSerializer.Deserialize<Dictionary<string, string>>(s)!; }
+
+    private void Rebuild()
+    {
+        if (rebuilding || ActualWidth < 100 || vm == null) return; rebuilding = true;
+        try
+        {
+            lastWidth = ActualWidth; lastHeight = ActualHeight; var oldOffset = workspace?.VerticalOffset ?? 0;
+            Children.Clear(); ColumnDefinitions.Clear(); ColumnDefinitions.Add(new() { Width = new(Small ? 72 : Narrow ? 205 : 226) }); ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
+            Children.Add(BuildSidebar());
+            var content = V(BuildNavbar());
+            if (!online) content.Children.Add(new Border { Background = B(WarningSoft), Padding = new(22, 12, 22, 12), Child = H(10, I("wifi", 16, Warning), T("Offline mode · Synchronized presentations remain available. Transfers are queued until reconnection.", 12, Warning)) });
+            var main = BuildOverview(); main.Margin = new(Pad, Compact ? 20 : Mobile ? 18 : ActualWidth >= 1600 ? 30 : Narrow ? 22 : 26, Pad, 20); main.MaxWidth = 1800 - 2 * Pad; content.Children.Add(main);
+            workspace = new ScrollViewer { Content = content, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, CanContentScroll = false };
+            Grid.SetColumn(workspace, 1); Children.Add(workspace); workspace.ScrollToVerticalOffset(oldOffset);
+        }
+        finally { rebuilding = false; }
+    }
+    private UIElement BuildSidebar()
+    {
+        var dock = new DockPanel();
+        var logo = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/Assets/" + (Small ? "LovableSymbol.png" : "LovableLogo.png"))), Height = Small ? 46 : 78, Width = Small ? 32 : double.NaN, Stretch = Stretch.Uniform };
+        RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
+        var brand = new Border { Background = Brushes.White, Height = 80, Padding = new(Small ? 0 : 15, 0, Small ? 0 : 15, 0), Margin = new(0, 0, 0, 18), Child = logo };
+        var top = V(brand);
+        if (!Small)
+        {
+            var head = Between(H(8, I("building2", 14, SideText), T(hall, 11, SideText, 700)), I("chevrons-up-down", 12, SideText));
+            var body = V(head, Space(T(vm!.CurrentEventText, 9, SideMuted), 8), Space(H(4, new Ellipse { Width = 6, Height = 6, Fill = B(Success) }, T(online ? "Local network connected" : "Offline · local files available", 9, SideMuted)), 8));
+            top.Children.Add(new Border { Child = body, Margin = new(15, 0, 15, 18), Padding = new(12), BorderThickness = new(1), BorderBrush = B(SideAccent), Background = B("#1C2030"), CornerRadius = new(6) });
+        }
+        DockPanel.SetDock(top, Dock.Top); dock.Children.Add(top);
+        var bottom = V(); var collapse = Btn("", collapsed ? "chevron-right" : "chevron-left", () => { collapsed = !collapsed; Rebuild(); }, "ghost"); collapse.Width = 24; collapse.Height = 24;
+        AutomationProperties.SetName(collapse, collapsed ? "Expand sidebar" : "Collapse sidebar");
+        collapse.Content = I(collapsed ? "chevron-right" : "chevron-left", 16, SideMuted);
+        bottom.Children.Add(Space(Between(Small ? new Border() : T("TECHNITE v1.0.0", 9, SideMuted), collapse), 0, 0, 16));
+        var profile = Small ? H(0, Avatar("MA")) : H(8, Avatar("MA"), V(T("Mohamed Ali", 11, SideText, 700), Space(T("Media Server Operator", 9, SideMuted), 4)));
+        var profileButton = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator\nLocal operator session · No authentication connected"), kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
+        AutomationProperties.SetName(profileButton, "Operator profile"); bottom.Children.Add(profileButton);
+        var foot = new Border { Child = bottom, Margin = new(14), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(SideAccent), Padding = new(0, 16, 0, 0) };
+        DockPanel.SetDock(foot, Dock.Bottom); dock.Children.Add(foot);
+        var items = V(); string[] names = ["layout-dashboard", "calendar-days", "radio", "list-ordered", "files", "users", "monitor", "refresh-cw", "shield-check", "tv", "timer", "archive-restore", "scroll-text", "user-cog", "settings"];
+        for (int n = 0; n < vm!.NavigationItems.Count; n++)
+        {
+            var item = vm.NavigationItems[n];
+            if (item.HasGroup && !Small) items.Children.Add(new Border { Padding = new(24, 8, 0, 8), Child = new TrackingLabel(item.Group!, Font(700), B(SideMuted)) });
+            var row = new Grid { Height = 38 };
+            row.Children.Add(new Border { Width = Small ? 17 : double.NaN, Margin = new(Small ? 0 : 13, 0, 0, 0), HorizontalAlignment = Small ? HorizontalAlignment.Center : HorizontalAlignment.Left, Child = Small ? I(names[n], 17, item.IsActive ? SideText : SideMuted) : H(11, I(names[n], 17, item.IsActive ? SideText : SideMuted), T(item.Title, 12, item.IsActive ? SideText : SideMuted, 550)) });
+            if (!Small && item.HasBadge) { var badge = new Border { Background = B(Live), CornerRadius = new(4), Padding = new(6, 1, 6, 1), Child = T(item.Badge!, 10, "#FFFFFF"), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 13, 0) }; row.Children.Add(badge); }
+            if (item.IsActive) row.Children.Add(new Border { Width = 3, HorizontalAlignment = HorizontalAlignment.Left, Background = B(Primary), CornerRadius = new(3, 0, 0, 3) });
+            var b = Btn(item.Title, click: () => Nav(item.Key), kind: "ghost"); b.Content = row; b.Height = 38; b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Margin = new(12, 2, 12, 0); b.Background = B(item.IsActive ? SideAccent : "#00FFFFFF");
+            // ContentPresenter must stretch to allow badges to align against the far edge.
+            b.Width = Small ? 38 : Narrow ? 171 : 192; b.ToolTip = item.Title; b.Tag = "nav";
+            b.MouseEnter += (_, _) => { b.Background = B(SideAccent); foreach (var t in Descendants<TextBlock>(row)) if (t.Text == item.Title) t.Foreground = B(SideText); foreach (var path in Descendants<Path>(row)) path.Stroke = B(SideText); };
+            b.MouseLeave += (_, _) => { b.Background = B(item.IsActive ? SideAccent : "#00FFFFFF"); foreach (var t in Descendants<TextBlock>(row)) if (t.Text == item.Title) t.Foreground = B(item.IsActive ? SideText : SideMuted); foreach (var path in Descendants<Path>(row)) path.Stroke = B(item.IsActive ? SideText : SideMuted); }; items.Children.Add(b);
+        }
+        var navScroll = new ScrollViewer { Content = items, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled }; navScroll.Resources[SystemParameters.VerticalScrollBarWidthKey] = 10.0; dock.Children.Add(navScroll);
+        return new Border { Background = B(Sidebar), Child = dock };
+    }
+    private UIElement BuildNavbar()
+    {
+        var crumbs = H(10, T("Workspace", 13, Muted), I("chevron-right", 12), T(vm!.CurrentPageTitle, 13, Fg, 600));
+        var controls = H(Narrow ? 10 : 20);
+        var eventButton = Btn(vm.CurrentEventText, "chevron-right", () => Nav("events"), "ghost", 13); var eventLabel = T(vm.CurrentEventText, 13, Fg, 600); eventLabel.MaxWidth = Small ? 165 : 195; eventLabel.TextTrimming = TextTrimming.CharacterEllipsis; eventButton.Content = H(3, eventLabel, I("chevron-down", 12, Fg)); eventButton.Width = Small ? 180 : 210;
+        if (Mobile) { eventButton.Content = H(3, new TextBlock { Text = vm.CurrentEventText, FontFamily = Font(600), FontSize = 10, MaxWidth = 100, TextTrimming = TextTrimming.CharacterEllipsis }, I("chevron-down", 12, Fg)); eventButton.Width = 115; }
+        controls.Children.Add(eventButton); if (!Mobile) controls.Children.Add(Divider());
+        var hallButton = Btn(hall, click: () => ShowHallMenu(), kind: "ghost"); hallButton.Content = H(3, T(hall, 12, Fg, 600), I("chevron-down", 12, Fg)); hallButton.Width = 108;
+        if (!Mobile) controls.Children.Add(hallButton);
+        var network = Btn(online ? "Online" : "Offline", "wifi", () => { online = !online; Rebuild(); }, "ghost", 10); network.Width = 62.25; network.Content = Mobile ? I("wifi", 16, Success) : H(8, I("wifi", 16, Success), T(online ? "Online" : "Offline", 10, Success, 500)); controls.Children.Add(network); if (!Mobile) controls.Children.Add(Divider());
+        var bell = Btn("", "bell", () => Dialog("Notification center", "2 agenda changes awaiting review\nReview official changes before applying them locally.\n\nPresentation checksum mismatch\nOmar El-Sayed · AV Control Laptop"), "ghost"); bell.Width = 36; bell.Height = 36; AutomationProperties.SetName(bell, "Notifications");
+        var bellContent = new Grid(); bellContent.Children.Add(I("bell", 16, Fg)); bellContent.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = B(Live), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new(12, -3, -1, 0) }); bell.Content = bellContent; controls.Children.Add(bell);
+        var help = Btn("", "circle-question-mark", () => Dialog("Technite operations help", "Operator support\n\nOperations desk: Mohamed Ali\nHall: " + hall + "\nApplication: Technite AV Operations 1.0.0\nEnvironment: Simulated devices · local prototype"), "ghost"); help.Width = 36; help.Height = 36; AutomationProperties.SetName(help, "Help"); controls.Children.Add(help);
+        var user = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator"), kind: "ghost"); user.Width = Mobile ? 30 : 36; user.Height = 36; user.Content = new OverflowAvatar { Width = Mobile ? 30 : 36, Height = 36 }; AutomationProperties.SetName(user, "User profile"); controls.Children.Add(user);
+        for (var i = 1; i < controls.Children.Count; i++) ((FrameworkElement)controls.Children[i]).Margin = new(Mobile ? 1 : Narrow ? 10 : 20, 0, 0, 0);
+        if (Mobile) foreach (var button in controls.Children.OfType<Button>()) if (button != eventButton) button.Width = 30;
+        if (Mobile) controls.HorizontalAlignment = HorizontalAlignment.Left;
+        return new Border { Height = 66, Background = Brushes.White, BorderBrush = B(Line), BorderThickness = new(0, 0, 0, 1), Padding = new(Mobile ? 12 : Narrow ? 22 : 30, 0, Mobile ? 12 : Narrow ? 22 : 30, 0), Child = Mobile ? controls : Between(crumbs, controls) };
+    }
+    private static Border Divider() => new() { Width = 1, Height = 24, Background = B(Line), VerticalAlignment = VerticalAlignment.Center };
+    private void ShowHallMenu()
+    { var menu = new ContextMenu(); foreach (var name in new[] { "Grand Ballroom", "Hall B", "Hall C" }) { var item = new MenuItem { Header = name }; item.Click += (_, _) => { hall = name; Rebuild(); }; menu.Items.Add(item); } menu.IsOpen = true; }
+    private void Dialog(string title, string description)
+    {
+        // Radix's portal is a client-area overlay, not a separate OS window.
+        var overlay = new Grid { Background = B("#991B212F"), Focusable = true }; Grid.SetColumnSpan(overlay, 2); Panel.SetZIndex(overlay, 50);
+        var oldFocus = Keyboard.FocusedElement;
+        void Close() { Children.Remove(overlay); if (oldFocus != null) Keyboard.Focus(oldFocus); }
+        var close = Btn("", click: Close, kind: "ghost"); close.Width = 16; close.Height = 16; close.HorizontalAlignment = HorizontalAlignment.Right; close.VerticalAlignment = VerticalAlignment.Top; close.Margin = new(0, 16, 16, 0); AutomationProperties.SetName(close, "Close");
+        var cross = new Canvas { Width = 24, Height = 24 }; cross.Children.Add(new Path { Data = Geometry.Parse("M18,6 L6,18 M6,6 L18,18"), Stroke = B(Fg), StrokeThickness = 2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round }); close.Content = new Viewbox { Width = 16, Height = 16, Child = cross }; close.Opacity = .7;
+        var details = T(description, 14, Muted); details.TextWrapping = TextWrapping.Wrap;
+        var content = V(T(title, 18, Fg, 600, 18), Space(details, 16)); content.Margin = new(24);
+        var surface = new Grid(); surface.Children.Add(content); surface.Children.Add(close);
+        var dialog = new Border { Background = B(Bg), BorderBrush = B(Line), BorderThickness = new(1), CornerRadius = new(8), Width = Math.Min(512, ActualWidth), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Child = surface };
+        AutomationProperties.SetName(dialog, title); overlay.Children.Add(dialog); Children.Add(overlay); close.Focus(); KeyboardNavigation.SetTabNavigation(overlay, KeyboardNavigationMode.Cycle);
+        overlay.PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
+        overlay.MouseDown += (_, e) => { if (ReferenceEquals(e.OriginalSource, overlay)) Close(); };
+    }
+    private Border Card(UIElement child, double radius = 8, string bg = "#FFFFFF", Thickness? border = null, string color = Line)
+    {
+        var layers = new Grid();
+        layers.Children.Add(new Border { Background = B(bg), CornerRadius = new(radius), Effect = new DropShadowEffect { Color = (Color)ColorConverter.ConvertFromString("#12161F"), Opacity = .025, BlurRadius = 5, ShadowDepth = 2, Direction = 270 }, IsHitTestVisible = false });
+        layers.Children.Add(new Border { Child = child, Background = B(bg), BorderBrush = B(color), BorderThickness = border ?? new Thickness(1), CornerRadius = new(radius) });
+        return new Border { Child = layers, VerticalAlignment = VerticalAlignment.Stretch };
+    }
+    private UIElement PanelHeading(string title, string icon, UIElement action, bool timer = false, bool live = false)
+    {
+        var p = Between(H(8, I(icon, 16, timer ? SideMuted : live ? Live : title == "Active alerts" ? Warning : Muted), T(title, Mobile ? 12 : 13, timer ? SideText : Fg, 750)), action);
+        return new Border { Child = p, Padding = new(Mobile ? 12 : Compact ? 16 : 19, Mobile ? 12 : Compact ? 13 : 17, Mobile ? 12 : Compact ? 16 : 19, live ? 10 : Mobile ? 12 : Compact ? 13 : 17), BorderBrush = B(timer ? SideAccent : Line), BorderThickness = new(0, 0, 0, live ? 0 : 1) };
+    }
+    private Button Link(string text, string key)
+    { var b = Btn(text, click: () => Nav(key), kind: "link", size: 10); b.Content = H(4, T(text, 10, Primary, 600), I("chevron-right", 12, Primary)); return b; }
+
+    private StackPanel BuildOverview()
+    {
+        var title = V(T(vm!.CurrentPageKey == "overview" ? "Control Room Overview" : vm.CurrentPageTitle, Mobile ? 21 : 25, Fg, 800, Mobile ? 28.35 : 33.75), Space(T(vm.CurrentPageDescription, 12, Muted), 5));
+        if (vm.CurrentPageKey != "overview") return V(title);
+        var actions = H(8); if (!Narrow) actions.Children.Add(Space(H(6, I("refresh-cw", 12), T("Last sync 10:02:18", 10, Muted)), right: 8)); actions.Children.Add(Btn("Readiness check", "shield-check", () => Nav("readiness"))); actions.Children.Add(Space(Btn("Open live control", "radio", () => Nav("live-control"), "primary"), left: 8));
+        var p = V(Space(Mobile ? V(title, Space(actions, 15)) : Between(title, actions), bottom: Compact ? 17 : 23));
+        var meta = H(16, H(5, I("map-pin", 12), T("The Nile Ritz-Carlton, Cairo", 11, Muted)), H(5, I("calendar-days", 12), T("26 Nov 2026", 11, Muted)), H(5, I("monitor", 12), T(hall, 11, Muted)), H(5, I("hash", 12), T("EVT-2026-042", 11, Muted)));
+        var details = Btn("Event details", click: () => Nav("events"), kind: "ghost"); details.Content = H(8, T("Event details", 12, Fg, 500), I("chevron-right", 16, Fg)); details.Padding = new(12, 0, 12, 0);
+        var eventHead = H(12, T(vm.CurrentEventText, Mobile ? 16 : 18, Fg, 800), Pill("LIVE", "live"));
+        UIElement eventContent;
+        if (Mobile) { var spans = meta.Children.Cast<UIElement>().ToArray(); meta.Children.Clear(); eventContent = V(eventHead, Space(Wrap(16, spans), 8), Space(details, 16)); details.HorizontalAlignment = HorizontalAlignment.Left; }
+        else eventContent = Between(V(eventHead, Space(meta, 8)), details);
+        var strip = Card(new Border { Child = eventContent, Padding = Mobile ? new(15) : Compact ? new(18, 14, 18, 14) : new(20, 18, 20, 18) }, 6, border: new(3, 1, 1, 1));
+        // Only the left event border is primary, exactly as in .event-strip.
+        strip.BorderBrush = B(Line); var eventWrapper = new Grid(); eventWrapper.Children.Add(strip); eventWrapper.Children.Add(new Border { Width = 3, Background = B(Primary), HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new(5, 0, 0, 5) });
+        p.Children.Add(Space(eventWrapper, bottom: Compact ? 15 : 20));
+        var stats = new[] { ("monitor", online ? "3 / 3" : "0 / 3", "Devices connected", online ? "All devices on local network" : "Local files remain available", false), ("files", "3 / 5", "Presentations available", "2 files require attention", true), ("refresh-cw", "60%", "Synchronization", "2 transfers pending", false), ("shield-check", "6 / 9", "Readiness checks", "1 critical issues to resolve", true) };
+        var statCards = stats.Select(s => { var icon = new Border { Width = Mobile ? 23 : Narrow ? 31 : 38, Height = Mobile ? 28 : Narrow ? 31 : 38, CornerRadius = new(6), Background = B(s.Item5 ? WarningSoft : Accent), Child = I(s.Item1, Mobile ? 16 : 20, s.Item5 ? Warning : Primary), VerticalAlignment = VerticalAlignment.Center }; var label = T(s.Item3, 11, Muted); label.TextWrapping = TextWrapping.Wrap; var detail = T(s.Item4, 10, Muted); detail.TextWrapping = TextWrapping.Wrap; var texts = V(label, T(s.Item2, Narrow ? 18 : 21, Fg, 800, (Narrow ? 18 : 21) * 1.35), Space(detail, 2)); var grid = new Grid(); grid.ColumnDefinitions.Add(new() { Width = GridLength.Auto }); grid.ColumnDefinitions.Add(new() { Width = new(Mobile ? 7 : Narrow ? 9 : 13) }); grid.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) }); grid.Children.Add(icon); Grid.SetColumn(texts, 2); grid.Children.Add(texts); return (UIElement)Card(new Border { Padding = new(Mobile ? 10 : Narrow ? 12 : 18, Mobile ? 12 : Compact ? 12 : Narrow ? 13 : 16, Mobile ? 10 : Narrow ? 12 : 18, Mobile ? 12 : Compact ? 12 : Narrow ? 13 : 16), Child = grid }); }).ToArray();
+        p.Children.Add(Space(Mobile ? V(Columns([1, 1], 9, statCards[0], statCards[1]), Space(Columns([1, 1], 9, statCards[2], statCards[3]), 9)) : Columns([1, 1, 1, 1], 15, statCards), bottom: Compact ? 15 : 20));
+        var live = BuildLive(); var next = BuildNext(); var left = V(live, Space(next, Compact ? 13 : 18));
+        var timer = V(BuildTimer(), Space(Between(H(6, I("monitor", 14), T("Target: Podium Screen", 10, Muted)), Link("Timer settings", "timers")), 16, 0, 0, 4));
+        p.Children.Add(Space(Mobile ? V(left, Space(timer, 18)) : Columns([ActualWidth >= 1600 ? 1.7 : 1.55, 1], Gap, left, timer), bottom: Gap));
+        var device = BuildDevices(); var obs = BuildObs(); var outputs = BuildOutputs();
+        p.Children.Add(Space(Mobile ? V(device, Space(obs, 18), Space(outputs, 18)) : ActualWidth <= 1000 ? V(Columns([1, 1], 12, device, obs), Space(outputs, 12)) : Columns([1.1, .95, .95], Narrow ? 12 : 18, device, obs, outputs), bottom: Compact ? 15 : 18));
+        p.Children.Add(Mobile ? V(BuildAlerts(), Space(BuildActivity(), 18)) : Columns([1, 1], 18, BuildAlerts(), BuildActivity()));
+        var footerItems = new UIElement[] { H(8, new Ellipse { Width = 6, Height = 6, Fill = B(Success) }, T("Local operation ready · " + hall, 9, Muted)), T("Last synchronized 10:02:18 · All times EET (UTC+2)", 9, Muted), T("Technite AV Operations · Prototype", 9, Muted) };
+        UIElement footer = Mobile ? Wrap(12, footerItems) : Spread(footerItems);
+        p.Children.Add(Space(footer, 20));
+        return p;
+    }
+    private Border BuildLive()
+    {
+        var ident = H(13, Avatar("AH", Compact ? 40 : 48, fontSize: Compact ? 14 : 17), V(T("Dr. Ahmed Hassan", Mobile ? 15 : Compact ? 16 : 18, Fg, 800), Space(T("Chief Innovation Officer · Nile Technologies", 11, Muted), 3)));
+        var info = H(10, Pill("PPTX · v3", "teal", false), H(4, I("circle-check", 12, Success), T("Checksum verified", 10, Muted)), T("Session 01 · Opening keynotes", 10, Muted));
+        var facts = Columns([1, 1, 1], Mobile ? 8 : 0, V(T("Started at", 10, Muted), Space(T("10:00:00 EET", Mobile ? 10 : 12, Fg, 700), 5)), V(T("Scheduled duration", 10, Muted), Space(T("20 minutes", Mobile ? 10 : 12, Fg, 700), 5)), V(T("Live device", 10, Muted), Space(H(4, I("laptop", 12), T("Podium Laptop", Mobile ? 10 : 12, Fg, 700)), 5)));
+        var liveButton = Btn("Close presentation", "square", () => Dialog("Close live presentation?", "The active presentation will close on the podium. Confirm the speaker has finished before continuing."), "live");
+        var remote = Btn("Remote assist", "headset", () => Nav("live-control"), "ghost"); remote.Padding = new(12, 0, 12, 0);
+        var actions = Wrap(8, liveButton, Btn("Podium view", "external-link", () => Nav("live-control")), remote);
+        var body = V(ident, Space(T("The Future of Digital Transformation in Egypt", 14, Fg, 700), Compact ? 13 : 17, 0, 10), info,
+            Space(new Border { BorderThickness = new(0, 1, 0, 0), BorderBrush = B(Line), Padding = new(0, Compact ? 12 : 15, 0, 0), Child = facts }, Compact ? 15 : 20), Space(actions, Compact ? 14 : 20));
+        var card = Card(V(PanelHeading("On stage now", "radio", Pill("LIVE", "live"), live: true), new Border { Padding = new(BodyPad, Compact ? 0 : BodyPad, BodyPad, Compact ? 15 : BodyPad), Child = body }), border: new(1, 2, 1, 1));
+        // The CSS top border alone is live-colored; remaining sides retain the neutral token.
+        ((Grid)card.Child).Children.Add(new Border { Height = 2, Background = B(Live), VerticalAlignment = VerticalAlignment.Top, CornerRadius = new(8, 8, 0, 0), IsHitTestVisible = false });
+        return card;
+    }
+    private Border BuildNext()
+    {
+        var content = H(16, T("UP NEXT", 9, Muted, 700), Avatar("SM", 38, color: Muted, bg: "#EBF0F5", fontSize: 12), V(T("Sarah Mitchell", 12, Fg, 750), Space(T("Building Resilient, Future-Ready Organizations", 10, Muted), 4), Space(H(8, Pill("Prepared · v2", "teal"), H(4, I("circle-check", 12, Success), T("Podium synced", 9, Success))), 8)));
+        var agenda = Btn("", "chevron-right", () => Nav("agenda"), "ghost"); agenda.Width = 36; agenda.Height = 36; AutomationProperties.SetName(agenda, "View agenda");
+        var right = H(16, V(T("10:20", 12, Fg, 700), Space(T("25 min", 10, Muted), 4)), agenda);
+        if (!Mobile) return Card(new Border { Padding = Compact ? new(17, 13, 17, 13) : new(20, 17, 20, 17), Child = Between(content, right) }, 7);
+        var desc = T("Building Resilient, Future-Ready Organizations", 10, Muted); desc.TextWrapping = TextWrapping.Wrap;
+        var synced = T("Podium synced", 9, Success); synced.TextWrapping = TextWrapping.Wrap;
+        var status = Between(Pill("Prepared · v2", "teal"), H(4, I("circle-check", 12, Success), synced));
+        var info = V(T("Sarah Mitchell", 12, Fg, 750), Space(desc, 4), Space(status, 8));
+        var mobileGrid = new Grid(); for (int n = 0; n < 5; n++) { if (n > 0) mobileGrid.ColumnDefinitions.Add(new() { Width = new(10) }); mobileGrid.ColumnDefinitions.Add(new() { Width = n == 2 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto }); }
+        right.Children.Remove(agenda);
+        UIElement[] children = [T("UP NEXT", 9, Muted, 700), Avatar("SM", 38, color: Muted, bg: "#EBF0F5", fontSize: 12), info, right, agenda];
+        for (int n = 0; n < children.Length; n++) { ((FrameworkElement)children[n]).Margin = new(0); Grid.SetColumn(children[n], n * 2); mobileGrid.Children.Add(children[n]); }
+        return Card(new Border { Padding = new(20, 17, 20, 17), Child = mobileGrid }, 7);
+    }
+    private Border BuildTimer()
+    {
+        var digit = T($"{seconds / 60:00}:{seconds % 60:00}", ActualWidth >= 1600 ? 72 : 62, SideText, 750, (ActualWidth >= 1600 ? 72 : 62) * 1.25); digit.HorizontalAlignment = HorizontalAlignment.Center; Typography.SetNumeralAlignment(digit, FontNumeralAlignment.Tabular);
+        var label = T("REMAINING TIME", 10, SideMuted); label.HorizontalAlignment = HorizontalAlignment.Center;
+        var track = new Grid { Height = 5, Background = B(SideAccent) }; track.ColumnDefinitions.Add(new() { Width = new(Math.Max(0, 1200 - seconds), GridUnitType.Star) }); track.ColumnDefinitions.Add(new() { Width = new(Math.Max(0, seconds), GridUnitType.Star) }); track.Children.Add(new Border { Background = B(Primary) });
+        var controls = H(7, Btn("1 min", "minus", () => { seconds = Math.Max(0, seconds - 60); Rebuild(); }), Btn(paused ? "Resume" : "Pause", "pause", () => { paused = !paused; Rebuild(); }), Btn("1 min", "plus", () => { seconds += 60; Rebuild(); }), Btn("", "square", () => { paused = true; Rebuild(); }));
+        foreach (Button b in controls.Children) { b.Background = B(SideAccent); b.BorderBrush = B(SideAccent); b.Tag = "timer"; foreach (var text in Descendants<TextBlock>(b.Content as DependencyObject)) text.Foreground = B(SideText); if (b.Content is StackPanel s && s.Children.Count > 0 && s.Children[0] is Viewbox vb) { var name = b == controls.Children[0] ? "minus" : b == controls.Children[1] ? "pause" : b == controls.Children[2] ? "plus" : "square"; s.Children.RemoveAt(0); s.Children.Insert(0, I(name, 16, SideText)); } }
+        AutomationProperties.SetName(controls.Children[0], "Shorten timer by one minute"); AutomationProperties.SetName(controls.Children[1], "Pause timer"); AutomationProperties.SetName(controls.Children[2], "Extend timer by one minute"); AutomationProperties.SetName(controls.Children[3], "Stop live timer"); controls.HorizontalAlignment = HorizontalAlignment.Center;
+        var body = V(Space(digit, 4), label, Space(track, 17, 0, 8), Between(T($"Elapsed {(1200 - seconds) / 60:00}:{(1200 - seconds) % 60:00}", 9, SideMuted), T("Duration 20:00", 9, SideMuted)), Space(controls, 16));
+        return Card(V(PanelHeading("Live timer", "clock3", Pill(paused ? "Paused" : "Running", paused ? "warning" : "success"), timer: true), new Border { Padding = new(23, 12, 23, 18), Child = body }), bg: Timer, color: Timer);
+    }
+    private Border BuildDevices()
+    {
+        var p = V(PanelHeading("Device health", "monitor", Link("View all", "devices")));
+        string[] names = ["Media Server", "Podium Laptop", "AV Control Laptop"], hosts = ["TECHNITE-MS01", "TECHNITE-PD01", "TECHNITE-AV01"], seen = ["Just now", "2 seconds ago", "4 seconds ago"];
+        for (int i = 0; i < 3; i++) { var icon = I(i == 0 ? "monitor" : "laptop", 16); icon.VerticalAlignment = VerticalAlignment.Top; icon.Margin = new(0, 3, 0, 0); var status = Pill(online ? "Connected" : "Offline"); status.VerticalAlignment = VerticalAlignment.Top; var content = Between(H(10, icon, V(T(names[i], 11, Fg, 750), Space(T(hosts[i] + " · v1.0.0", 9, Muted), Compact ? 3 : 5), Space(T((i == 2 ? "Verifying 1 file" : "Verified local files") + " · " + seen[i], 9, i == 2 ? Warning : Success), Compact ? 3 : 5))), status); p.Children.Add(new Border { Padding = new(Compact ? 16 : 18, Compact ? 11 : 14, Compact ? 16 : 18, Compact ? 11 : 14), Child = content, BorderBrush = B(Line), BorderThickness = new(0, 0, 0, i < 2 ? 1 : 0) }); }
+        return Card(p);
+    }
+    private Border BuildObs()
+    {
+        var p = V(); string[] labels = ["OBS application", "Program scene", "Preview scene", "Last update"], values = ["Running", "Main Stage", "Speaker + Slides", "10:07:24"];
+        for (int i = 0; i < 4; i++) p.Children.Add(Space(Between(T(labels[i], 11, Muted), T(values[i], 11, i == 0 ? Success : Fg, 600)), i == 0 ? 0 : 12));
+        p.Children.Add(Space(new Border { Padding = new(0, 12, 0, 0), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(Line), Child = Between(T("Status monitoring only", 9, Muted), Link("Details", "outputs")) }, 20));
+        return Card(V(PanelHeading("OBS status", "radio", Pill("Connected")), new Border { Padding = new(BodyPad), Child = p }));
+    }
+    private Border BuildOutputs()
+    {
+        var p = V(); string[] names = ["Main Screen", "Chairperson Screen", "Podium Screen"];
+        for (int i = 0; i < 3; i++) p.Children.Add(new Border { Padding = new(0, 12, 0, 12), BorderBrush = B(Line), BorderThickness = new(0, 0, 0, i < 2 ? 1 : 0), Child = Between(H(7, I("monitor", 14), T(names[i], 11)), Pill(i == 1 ? "Unknown" : "Healthy", i == 1 ? "warning" : "success")) });
+        p.Children.Add(Space(T("Logical screen assignments · " + hall, 9, Muted), 20));
+        var more = Btn("", "ellipsis", () => Nav("outputs"), "ghost"); more.Width = 20; more.Height = 20; AutomationProperties.SetName(more, "Output details");
+        return Card(V(PanelHeading("Logical outputs", "tv", more), new Border { Padding = new(BodyPad), Child = p }));
+    }
+    private Border BuildAlerts()
+    {
+        var p = V(PanelHeading("Active alerts", "triangle-alert", Pill("2 attention required", "warning", false)));
+        string[] titles = ["Presentation synchronization failed", "New agenda changes detected"], details = ["Omar El-Sayed · Checksum mismatch on AV Control Laptop", "2 updates awaiting review · Official agenda snapshot"];
+        for (int i = 0; i < 2; i++) { int row = i; var icon = I(i == 0 ? "triangle-alert" : "calendar-days", 16, i == 0 ? "#D03739" : Warning); icon.VerticalAlignment = VerticalAlignment.Top; icon.Margin = new(0, 2, 0, 0); var time = T(i == 0 ? "10:05" : "10:03", 9, Muted); time.VerticalAlignment = VerticalAlignment.Top; var content = Between(H(11, icon, V(T(titles[i], 11, Fg, 750), Space(T(details[i], 10, Muted), 4))), time); var b = Btn(titles[i], click: () => Nav(row == 0 ? "synchronization" : "agenda"), kind: "ghost"); b.Content = content; b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Height = double.NaN; b.Padding = new(18, 13, 18, 13); p.Children.Add(b); if (i == 0) p.Children.Add(Rule()); }
+        return Card(p);
+    }
+    private Border BuildActivity()
+    {
+        var p = V(PanelHeading("Recent activity", "clock3", Link("View audit log", "audit")));
+        string[] descriptions = ["Mohamed Ali started presentation live · Dr. Ahmed Hassan · v3", "Mohamed Ali prepared next presentation · Sarah Mitchell · v2", "System synchronization completed · Podium Laptop · 24 files"], times = ["10:00:00", "09:58:42", "09:55:18"];
+        for (int i = 0; i < 3; i++) { var text = T("", 10, Fg, line: 16); var actor = i == 2 ? "System" : "Mohamed Ali"; text.Inlines.Add(new Run(actor) { FontFamily = Font(700) }); var rest = descriptions[i][actor.Length..]; var split = rest.IndexOf(" · ", StringComparison.Ordinal); text.Inlines.Add(new Run(split < 0 ? rest : rest[..split])); if (split >= 0) text.Inlines.Add(new Run(rest[split..]) { Foreground = B(Muted) }); var dot = new Ellipse { Width = 7, Height = 7, Fill = B(Primary), VerticalAlignment = VerticalAlignment.Top, Margin = new(0, 5, 0, 0) }; p.Children.Add(new Border { Padding = new(18, 12, 18, 12), Child = H(12, dot, V(text, T(times[i] + " · Media Server", 9, Muted, line: 19.5))) }); }
+        return Card(p);
+    }
+    private static IEnumerable<T> Descendants<T>(DependencyObject? root) where T : DependencyObject
+    { if (root == null) yield break; if (root is T value) yield return value; foreach (var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>()) foreach (var item in Descendants<T>(child)) yield return item; }
+
+    private sealed class TrackingLabel(string text, FontFamily family, Brush brush) : FrameworkElement
+    {
+        private FormattedText Letter(char c) => new(c.ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 9, brush, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        protected override Size MeasureOverride(Size availableSize) => new(text.Sum(c => Letter(c).WidthIncludingTrailingWhitespace) + 1.4 * Math.Max(0, text.Length - 1), 13.5);
+        protected override void OnRender(DrawingContext dc) { double x = 0; foreach (var c in text) { var t = Letter(c); dc.DrawText(t, new Point(x, (13.5 - t.Height) / 2)); x += t.WidthIncludingTrailingWhitespace + 1.4; } }
+    }
+    // CSS .avatar is 48px even inside the navbar's smaller icon button. Draw the same overflow
+    // without WPF's automatic layout clip on an oversized child control.
+    private sealed class OverflowAvatar : FrameworkElement
+    {
+        protected override void OnRender(DrawingContext dc)
+        {
+            var center = new Point(ActualWidth / 2, ActualHeight / 2); dc.DrawEllipse(B(Accent), null, center, 24, 24);
+            var text = new FormattedText("MA", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Font(750), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 17, B(Primary), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+            dc.DrawText(text, new Point(center.X - text.Width / 2, center.Y - text.Height / 2));
+        }
+    }
+}

@@ -1,0 +1,1748 @@
+﻿[
+    {
+        "name":  "",
+        "type":  "ControlType.Image",
+        "x":  -31983,
+        "y":  -31999,
+        "width":  192,
+        "height":  78,
+        "offscreen":  false
+    },
+    {
+        "name":  "Grand Ballroom",
+        "type":  "ControlType.Text",
+        "x":  -31950,
+        "y":  -31889,
+        "width":  82,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Egypt Innovation Summit 2026",
+        "type":  "ControlType.Text",
+        "x":  -31972,
+        "y":  -31864,
+        "width":  170,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Local network connected",
+        "type":  "ControlType.Text",
+        "x":  -31962,
+        "y":  -31843,
+        "width":  105,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "TECHNITE v1.0.0",
+        "type":  "ControlType.Text",
+        "x":  -31986,
+        "y":  -30957,
+        "width":  174,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Collapse sidebar",
+        "type":  "ControlType.Button",
+        "x":  -31812,
+        "y":  -30962,
+        "width":  24,
+        "height":  24,
+        "offscreen":  false
+    },
+    {
+        "name":  "Operator profile",
+        "type":  "ControlType.Button",
+        "x":  -31986,
+        "y":  -30922,
+        "width":  198,
+        "height":  48,
+        "offscreen":  false
+    },
+    {
+        "name":  "MA",
+        "type":  "ControlType.Text",
+        "x":  -31975,
+        "y":  -30911,
+        "width":  26,
+        "height":  26,
+        "offscreen":  false
+    },
+    {
+        "name":  "Mohamed Ali",
+        "type":  "ControlType.Text",
+        "x":  -31930,
+        "y":  -30922,
+        "width":  93,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Media Server Operator",
+        "type":  "ControlType.Text",
+        "x":  -31930,
+        "y":  -30901,
+        "width":  93,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "x":  -32000,
+        "y":  -31798,
+        "width":  226,
+        "height":  805,
+        "offscreen":  false
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31767,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31757,
+        "width":  52,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31727,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31717,
+        "width":  39,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31687,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31677,
+        "width":  68,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31647,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31637,
+        "width":  43,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31607,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31597,
+        "width":  81,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31567,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31557,
+        "width":  53,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31497,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31487,
+        "width":  45,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31457,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31447,
+        "width":  93,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "2",
+        "type":  "ControlType.Text",
+        "x":  -31816,
+        "y":  -31446,
+        "width":  6,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31417,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31407,
+        "width":  59,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "1",
+        "type":  "ControlType.Text",
+        "x":  -31814,
+        "y":  -31406,
+        "width":  4,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31377,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31367,
+        "width":  84,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31337,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31327,
+        "width":  81,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31297,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31287,
+        "width":  53,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31228,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31218,
+        "width":  54,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31188,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31178,
+        "width":  77,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Button",
+        "x":  -31983,
+        "y":  -31148,
+        "width":  192,
+        "height":  38,
+        "offscreen":  false
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Text",
+        "x":  -31942,
+        "y":  -31138,
+        "width":  48,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "x":  -31774,
+        "y":  -32000,
+        "width":  1550,
+        "height":  1140,
+        "offscreen":  false
+    },
+    {
+        "name":  "Workspace",
+        "type":  "ControlType.Text",
+        "x":  -31744,
+        "y":  -31977,
+        "width":  66,
+        "height":  19,
+        "offscreen":  false
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Text",
+        "x":  -31646,
+        "y":  -31977,
+        "width":  58,
+        "height":  19,
+        "offscreen":  false
+    },
+    {
+        "name":  "Egypt Innovation Summit 2026",
+        "type":  "ControlType.Button",
+        "x":  -30892,
+        "y":  -31983,
+        "width":  204,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Egypt Innovation Summit 2026",
+        "type":  "ControlType.Text",
+        "x":  -30892,
+        "y":  -31977,
+        "width":  189,
+        "height":  19,
+        "offscreen":  false
+    },
+    {
+        "name":  "Grand Ballroom",
+        "type":  "ControlType.Button",
+        "x":  -30647,
+        "y":  -31983,
+        "width":  103,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Grand Ballroom",
+        "type":  "ControlType.Text",
+        "x":  -30647,
+        "y":  -31976,
+        "width":  88,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Online",
+        "type":  "ControlType.Button",
+        "x":  -30524,
+        "y":  -31983,
+        "width":  54,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Online",
+        "type":  "ControlType.Text",
+        "x":  -30500,
+        "y":  -31975,
+        "width":  30,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Notifications",
+        "type":  "ControlType.Button",
+        "x":  -30429,
+        "y":  -31985,
+        "width":  36,
+        "height":  36,
+        "offscreen":  false
+    },
+    {
+        "name":  "Help",
+        "type":  "ControlType.Button",
+        "x":  -30373,
+        "y":  -31985,
+        "width":  36,
+        "height":  36,
+        "offscreen":  false
+    },
+    {
+        "name":  "User profile",
+        "type":  "ControlType.Button",
+        "x":  -30317,
+        "y":  -31991,
+        "width":  48,
+        "height":  48,
+        "offscreen":  false
+    },
+    {
+        "name":  "MA",
+        "type":  "ControlType.Text",
+        "x":  -30306,
+        "y":  -31980,
+        "width":  26,
+        "height":  25,
+        "offscreen":  false
+    },
+    {
+        "name":  "Control Room Overview",
+        "type":  "ControlType.Text",
+        "x":  -31734,
+        "y":  -31904,
+        "width":  1050,
+        "height":  34,
+        "offscreen":  false
+    },
+    {
+        "name":  "Your live event, devices, and operations — at a glance.",
+        "type":  "ControlType.Text",
+        "x":  -31734,
+        "y":  -31865,
+        "width":  1050,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Last sync 10:02:18",
+        "type":  "ControlType.Text",
+        "x":  -30666,
+        "y":  -31883,
+        "width":  84,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Readiness check",
+        "type":  "ControlType.Button",
+        "x":  -30574,
+        "y":  -31892,
+        "width":  144,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Readiness check",
+        "type":  "ControlType.Text",
+        "x":  -30537,
+        "y":  -31885,
+        "width":  94,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Open live control",
+        "type":  "ControlType.Button",
+        "x":  -30422,
+        "y":  -31892,
+        "width":  143,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Open live control",
+        "type":  "ControlType.Text",
+        "x":  -30386,
+        "y":  -31885,
+        "width":  95,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Egypt Innovation Summit 2026",
+        "type":  "ControlType.Text",
+        "x":  -31711,
+        "y":  -31805,
+        "width":  272,
+        "height":  27,
+        "offscreen":  false
+    },
+    {
+        "name":  "LIVE",
+        "type":  "ControlType.Text",
+        "x":  -31410,
+        "y":  -31800,
+        "width":  20,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "The Nile Ritz-Carlton, Cairo",
+        "type":  "ControlType.Text",
+        "x":  -31694,
+        "y":  -31770,
+        "width":  137,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "26 Nov 2026",
+        "type":  "ControlType.Text",
+        "x":  -31524,
+        "y":  -31770,
+        "width":  63,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Grand Ballroom",
+        "type":  "ControlType.Text",
+        "x":  -31428,
+        "y":  -31770,
+        "width":  77,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "EVT-2026-042",
+        "type":  "ControlType.Text",
+        "x":  -31318,
+        "y":  -31770,
+        "width":  74,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Event details",
+        "type":  "ControlType.Button",
+        "x":  -30421,
+        "y":  -31795,
+        "width":  121,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Event details",
+        "type":  "ControlType.Text",
+        "x":  -30409,
+        "y":  -31788,
+        "width":  73,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Devices connected",
+        "type":  "ControlType.Text",
+        "x":  -31664,
+        "y":  -31698,
+        "width":  264,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "3 / 3",
+        "type":  "ControlType.Text",
+        "x":  -31664,
+        "y":  -31681,
+        "width":  264,
+        "height":  28,
+        "offscreen":  false
+    },
+    {
+        "name":  "All devices on local network",
+        "type":  "ControlType.Text",
+        "x":  -31664,
+        "y":  -31651,
+        "width":  264,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Presentations available",
+        "type":  "ControlType.Text",
+        "x":  -31296,
+        "y":  -31698,
+        "width":  263,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "3 / 5",
+        "type":  "ControlType.Text",
+        "x":  -31296,
+        "y":  -31681,
+        "width":  263,
+        "height":  28,
+        "offscreen":  false
+    },
+    {
+        "name":  "2 files require attention",
+        "type":  "ControlType.Text",
+        "x":  -31296,
+        "y":  -31651,
+        "width":  263,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Text",
+        "x":  -30929,
+        "y":  -31698,
+        "width":  264,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "60%",
+        "type":  "ControlType.Text",
+        "x":  -30929,
+        "y":  -31681,
+        "width":  264,
+        "height":  28,
+        "offscreen":  false
+    },
+    {
+        "name":  "2 transfers pending",
+        "type":  "ControlType.Text",
+        "x":  -30929,
+        "y":  -31651,
+        "width":  264,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Readiness checks",
+        "type":  "ControlType.Text",
+        "x":  -30561,
+        "y":  -31698,
+        "width":  263,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "6 / 9",
+        "type":  "ControlType.Text",
+        "x":  -30561,
+        "y":  -31681,
+        "width":  263,
+        "height":  28,
+        "offscreen":  false
+    },
+    {
+        "name":  "1 critical issues to resolve",
+        "type":  "ControlType.Text",
+        "x":  -30561,
+        "y":  -31651,
+        "width":  263,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "On stage now",
+        "type":  "ControlType.Text",
+        "x":  -31690,
+        "y":  -31579,
+        "width":  86,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "LIVE",
+        "type":  "ControlType.Text",
+        "x":  -30876,
+        "y":  -31577,
+        "width":  20,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "AH",
+        "type":  "ControlType.Text",
+        "x":  -31701,
+        "y":  -31533,
+        "width":  24,
+        "height":  26,
+        "offscreen":  false
+    },
+    {
+        "name":  "Dr. Ahmed Hassan",
+        "type":  "ControlType.Text",
+        "x":  -31652,
+        "y":  -31544,
+        "width":  216,
+        "height":  27,
+        "offscreen":  false
+    },
+    {
+        "name":  "Chief Innovation Officer · Nile Technologies",
+        "type":  "ControlType.Text",
+        "x":  -31652,
+        "y":  -31514,
+        "width":  216,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "The Future of Digital Transformation in Egypt",
+        "type":  "ControlType.Text",
+        "x":  -31713,
+        "y":  -31479,
+        "width":  863,
+        "height":  21,
+        "offscreen":  false
+    },
+    {
+        "name":  "PPTX · v3",
+        "type":  "ControlType.Text",
+        "x":  -31706,
+        "y":  -31445,
+        "width":  43,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Checksum verified",
+        "type":  "ControlType.Text",
+        "x":  -31630,
+        "y":  -31444,
+        "width":  85,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Session 01 · Opening keynotes",
+        "type":  "ControlType.Text",
+        "x":  -31535,
+        "y":  -31444,
+        "width":  139,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Started at",
+        "type":  "ControlType.Text",
+        "x":  -31713,
+        "y":  -31390,
+        "width":  288,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "10:00:00 EET",
+        "type":  "ControlType.Text",
+        "x":  -31713,
+        "y":  -31370,
+        "width":  288,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Scheduled duration",
+        "type":  "ControlType.Text",
+        "x":  -31425,
+        "y":  -31390,
+        "width":  287,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "20 minutes",
+        "type":  "ControlType.Text",
+        "x":  -31425,
+        "y":  -31370,
+        "width":  287,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Live device",
+        "type":  "ControlType.Text",
+        "x":  -31138,
+        "y":  -31390,
+        "width":  288,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Podium Laptop",
+        "type":  "ControlType.Text",
+        "x":  -31122,
+        "y":  -31370,
+        "width":  87,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Close presentation",
+        "type":  "ControlType.Button",
+        "x":  -31713,
+        "y":  -31332,
+        "width":  156,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Close presentation",
+        "type":  "ControlType.Text",
+        "x":  -31677,
+        "y":  -31325,
+        "width":  108,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Podium view",
+        "type":  "ControlType.Button",
+        "x":  -31549,
+        "y":  -31332,
+        "width":  120,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Podium view",
+        "type":  "ControlType.Text",
+        "x":  -31512,
+        "y":  -31325,
+        "width":  70,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Remote assist",
+        "type":  "ControlType.Button",
+        "x":  -31421,
+        "y":  -31332,
+        "width":  104,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Remote assist",
+        "type":  "ControlType.Text",
+        "x":  -31397,
+        "y":  -31325,
+        "width":  80,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "UP NEXT",
+        "type":  "ControlType.Text",
+        "x":  -31713,
+        "y":  -31216,
+        "width":  37,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "SM",
+        "type":  "ControlType.Text",
+        "x":  -31650,
+        "y":  -31218,
+        "width":  19,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Sarah Mitchell",
+        "type":  "ControlType.Text",
+        "x":  -31606,
+        "y":  -31243,
+        "width":  214,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Building Resilient, Future-Ready Organizations",
+        "type":  "ControlType.Text",
+        "x":  -31606,
+        "y":  -31221,
+        "width":  214,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Prepared · v2",
+        "type":  "ControlType.Text",
+        "x":  -31589,
+        "y":  -31195,
+        "width":  62,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Podium synced",
+        "type":  "ControlType.Text",
+        "x":  -31496,
+        "y":  -31194,
+        "width":  63,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "10:20",
+        "type":  "ControlType.Text",
+        "x":  -30935,
+        "y":  -31228,
+        "width":  33,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "25 min",
+        "type":  "ControlType.Text",
+        "x":  -30935,
+        "y":  -31206,
+        "width":  33,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "View agenda",
+        "type":  "ControlType.Button",
+        "x":  -30886,
+        "y":  -31227,
+        "width":  36,
+        "height":  36,
+        "offscreen":  false
+    },
+    {
+        "name":  "Live timer",
+        "type":  "ControlType.Text",
+        "x":  -30767,
+        "y":  -31580,
+        "width":  62,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "Running",
+        "type":  "ControlType.Text",
+        "x":  -30346,
+        "y":  -31578,
+        "width":  40,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "12:34",
+        "type":  "ControlType.Text",
+        "x":  -30647,
+        "y":  -31525,
+        "width":  204,
+        "height":  90,
+        "offscreen":  false
+    },
+    {
+        "name":  "REMAINING TIME",
+        "type":  "ControlType.Text",
+        "x":  -30583,
+        "y":  -31435,
+        "width":  76,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Elapsed 07:26",
+        "type":  "ControlType.Text",
+        "x":  -30787,
+        "y":  -31390,
+        "width":  422,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Duration 20:00",
+        "type":  "ControlType.Text",
+        "x":  -30365,
+        "y":  -31390,
+        "width":  62,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Shorten timer by one minute",
+        "type":  "ControlType.Button",
+        "x":  -30697,
+        "y":  -31360,
+        "width":  78,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "1 min",
+        "type":  "ControlType.Text",
+        "x":  -30660,
+        "y":  -31353,
+        "width":  28,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Pause timer",
+        "type":  "ControlType.Button",
+        "x":  -30612,
+        "y":  -31360,
+        "width":  85,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Pause",
+        "type":  "ControlType.Text",
+        "x":  -30575,
+        "y":  -31353,
+        "width":  35,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Extend timer by one minute",
+        "type":  "ControlType.Button",
+        "x":  -30520,
+        "y":  -31360,
+        "width":  78,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "1 min",
+        "type":  "ControlType.Text",
+        "x":  -30483,
+        "y":  -31353,
+        "width":  28,
+        "height":  18,
+        "offscreen":  false
+    },
+    {
+        "name":  "Stop live timer",
+        "type":  "ControlType.Button",
+        "x":  -30435,
+        "y":  -31360,
+        "width":  42,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Target: Podium Screen",
+        "type":  "ControlType.Text",
+        "x":  -30787,
+        "y":  -31293,
+        "width":  104,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Timer settings",
+        "type":  "ControlType.Button",
+        "x":  -30364,
+        "y":  -31293,
+        "width":  85,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Timer settings",
+        "type":  "ControlType.Text",
+        "x":  -30364,
+        "y":  -31293,
+        "width":  69,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Device health",
+        "type":  "ControlType.Text",
+        "x":  -31690,
+        "y":  -31122,
+        "width":  87,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "View all",
+        "type":  "ControlType.Button",
+        "x":  -31285,
+        "y":  -31120,
+        "width":  51,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "View all",
+        "type":  "ControlType.Text",
+        "x":  -31285,
+        "y":  -31120,
+        "width":  35,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Media Server",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -31070,
+        "width":  115,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "TECHNITE-MS01 · v1.0.0",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -31049,
+        "width":  115,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Verified local files · Just now",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -31030,
+        "width":  115,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Connected",
+        "type":  "ControlType.Text",
+        "x":  -31293,
+        "y":  -31052,
+        "width":  53,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Podium Laptop",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -30988,
+        "width":  138,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "TECHNITE-PD01 · v1.0.0",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -30966,
+        "width":  138,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Verified local files · 2 seconds ago",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -30948,
+        "width":  138,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Connected",
+        "type":  "ControlType.Text",
+        "x":  -31293,
+        "y":  -30969,
+        "width":  53,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "AV Control Laptop",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -30905,
+        "width":  122,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "TECHNITE-AV01 · v1.0.0",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -30884,
+        "width":  122,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Verifying 1 file · 4 seconds ago",
+        "type":  "ControlType.Text",
+        "x":  -31689,
+        "y":  -30865,
+        "width":  122,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Connected",
+        "type":  "ControlType.Text",
+        "x":  -31293,
+        "y":  -30887,
+        "width":  53,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "OBS status",
+        "type":  "ControlType.Text",
+        "x":  -31152,
+        "y":  -31121,
+        "width":  71,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "Connected",
+        "type":  "ControlType.Text",
+        "x":  -30827,
+        "y":  -31119,
+        "width":  54,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "OBS application",
+        "type":  "ControlType.Text",
+        "x":  -31175,
+        "y":  -31062,
+        "width":  364,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Running",
+        "type":  "ControlType.Text",
+        "x":  -30811,
+        "y":  -31062,
+        "width":  44,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Program scene",
+        "type":  "ControlType.Text",
+        "x":  -31175,
+        "y":  -31033,
+        "width":  349,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Main Stage",
+        "type":  "ControlType.Text",
+        "x":  -30826,
+        "y":  -31033,
+        "width":  59,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Preview scene",
+        "type":  "ControlType.Text",
+        "x":  -31175,
+        "y":  -31005,
+        "width":  322,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Speaker + Slides",
+        "type":  "ControlType.Text",
+        "x":  -30853,
+        "y":  -31005,
+        "width":  86,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Last update",
+        "type":  "ControlType.Text",
+        "x":  -31175,
+        "y":  -30976,
+        "width":  363,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "10:07:24",
+        "type":  "ControlType.Text",
+        "x":  -30812,
+        "y":  -30976,
+        "width":  45,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Status monitoring only",
+        "type":  "ControlType.Text",
+        "x":  -31175,
+        "y":  -30926,
+        "width":  358,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Details",
+        "type":  "ControlType.Button",
+        "x":  -30817,
+        "y":  -30927,
+        "width":  50,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Details",
+        "type":  "ControlType.Text",
+        "x":  -30817,
+        "y":  -30927,
+        "width":  34,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Logical outputs",
+        "type":  "ControlType.Text",
+        "x":  -30684,
+        "y":  -31116,
+        "width":  99,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "ellipsis",
+        "type":  "ControlType.Button",
+        "x":  -30315,
+        "y":  -31122,
+        "width":  16,
+        "height":  32,
+        "offscreen":  false
+    },
+    {
+        "name":  "Main Screen",
+        "type":  "ControlType.Text",
+        "x":  -30686,
+        "y":  -31053,
+        "width":  62,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Healthy",
+        "type":  "ControlType.Text",
+        "x":  -30345,
+        "y":  -31053,
+        "width":  38,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Chairperson Screen",
+        "type":  "ControlType.Text",
+        "x":  -30686,
+        "y":  -31006,
+        "width":  100,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Unknown",
+        "type":  "ControlType.Text",
+        "x":  -30352,
+        "y":  -31006,
+        "width":  45,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Podium Screen",
+        "type":  "ControlType.Text",
+        "x":  -30686,
+        "y":  -30959,
+        "width":  76,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Healthy",
+        "type":  "ControlType.Text",
+        "x":  -30345,
+        "y":  -30959,
+        "width":  38,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Logical screen assignments · Grand Ballroom",
+        "type":  "ControlType.Text",
+        "x":  -30707,
+        "y":  -30908,
+        "width":  407,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Active alerts",
+        "type":  "ControlType.Text",
+        "x":  -31690,
+        "y":  -30800,
+        "width":  80,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "2 attention required",
+        "type":  "ControlType.Text",
+        "x":  -31138,
+        "y":  -30798,
+        "width":  96,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "Presentation synchronization failed",
+        "type":  "ControlType.Button",
+        "x":  -31733,
+        "y":  -30761,
+        "width":  717,
+        "height":  62,
+        "offscreen":  false
+    },
+    {
+        "name":  "Presentation synchronization failed",
+        "type":  "ControlType.Text",
+        "x":  -31507,
+        "y":  -30748,
+        "width":  269,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "Omar El-Sayed · Checksum mismatch on AV Control Laptop",
+        "type":  "ControlType.Text",
+        "x":  -31507,
+        "y":  -30727,
+        "width":  269,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "10:05",
+        "type":  "ControlType.Text",
+        "x":  -31238,
+        "y":  -30737,
+        "width":  22,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "New agenda changes detected",
+        "type":  "ControlType.Button",
+        "x":  -31733,
+        "y":  -30699,
+        "width":  717,
+        "height":  61,
+        "offscreen":  false
+    },
+    {
+        "name":  "New agenda changes detected",
+        "type":  "ControlType.Text",
+        "x":  -31492,
+        "y":  -30686,
+        "width":  239,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "2 updates awaiting review · Official agenda snapshot",
+        "type":  "ControlType.Text",
+        "x":  -31492,
+        "y":  -30666,
+        "width":  239,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "10:03",
+        "type":  "ControlType.Text",
+        "x":  -31253,
+        "y":  -30675,
+        "width":  22,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Recent activity",
+        "type":  "ControlType.Text",
+        "x":  -30953,
+        "y":  -30801,
+        "width":  96,
+        "height":  20,
+        "offscreen":  false
+    },
+    {
+        "name":  "View audit log",
+        "type":  "ControlType.Button",
+        "x":  -30381,
+        "y":  -30799,
+        "width":  82,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "View audit log",
+        "type":  "ControlType.Text",
+        "x":  -30381,
+        "y":  -30799,
+        "width":  66,
+        "height":  15,
+        "offscreen":  false
+    },
+    {
+        "name":  "Mohamed Ali started presentation live · Dr. Ahmed Hassan · v3",
+        "type":  "ControlType.Text",
+        "x":  -30959,
+        "y":  -30751,
+        "width":  280,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "10:00:00 · Media Server",
+        "type":  "ControlType.Text",
+        "x":  -30959,
+        "y":  -30735,
+        "width":  280,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Mohamed Ali prepared next presentation · Sarah Mitchell · v2",
+        "type":  "ControlType.Text",
+        "x":  -30959,
+        "y":  -30698,
+        "width":  276,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "09:58:42 · Media Server",
+        "type":  "ControlType.Text",
+        "x":  -30959,
+        "y":  -30682,
+        "width":  276,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "System synchronization completed · Podium Laptop · 24 files",
+        "type":  "ControlType.Text",
+        "x":  -30959,
+        "y":  -30644,
+        "width":  276,
+        "height":  16,
+        "offscreen":  false
+    },
+    {
+        "name":  "09:55:18 · Media Server",
+        "type":  "ControlType.Text",
+        "x":  -30959,
+        "y":  -30628,
+        "width":  276,
+        "height":  13,
+        "offscreen":  false
+    },
+    {
+        "name":  "Local operation ready · Grand Ballroom",
+        "type":  "ControlType.Text",
+        "x":  -31720,
+        "y":  -30582,
+        "width":  158,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Last synchronized 10:02:18 · All times EET (UTC+2)",
+        "type":  "ControlType.Text",
+        "x":  -30695,
+        "y":  -30582,
+        "width":  207,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "Technite AV Operations · Prototype",
+        "type":  "ControlType.Text",
+        "x":  -30423,
+        "y":  -30582,
+        "width":  144,
+        "height":  14,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "x":  -30239,
+        "y":  -32000,
+        "width":  15,
+        "height":  1140,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "x":  -30239,
+        "y":  -32000,
+        "width":  15,
+        "height":  17,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "x":  Infinity,
+        "y":  Infinity,
+        "width":  -Infinity,
+        "height":  -Infinity,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "x":  -30239,
+        "y":  -31114,
+        "width":  15,
+        "height":  237,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "x":  -30239,
+        "y":  -31983,
+        "width":  15,
+        "height":  869,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "x":  -30239,
+        "y":  -30877,
+        "width":  15,
+        "height":  17,
+        "offscreen":  false
+    }
+]

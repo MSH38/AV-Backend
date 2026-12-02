@@ -1,0 +1,13 @@
+{
+  "reference": "testing\\overview-visual\\reference-hover.png",
+  "implementation": "testing\\overview-visual\\wpf-hover.png",
+  "width": 1360,
+  "height": 820,
+  "changedPixels": 140867,
+  "totalPixels": 1115200,
+  "differencePercent": 12.631545911047345,
+  "meanAbsoluteChannelError": 2.9040121353419415,
+  "threshold": 0,
+  "masking": "none",
+  "formula": "100 * count(any RGB channel differs) / (width * height)"
+}
