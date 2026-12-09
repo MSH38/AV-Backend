@@ -1,0 +1,134 @@
+[
+    {
+        "File":  "Capture.ps1",
+        "SHA256":  "26397E20A853605C9EFF7354A50CFFC4A0879DD0A65BC475243B3C68801C9B40"
+    },
+    {
+        "File":  "catalog-tests.txt",
+        "SHA256":  "E029E43F2B3930D5E17AC4B5A8665A2972A275F069F723F36DB527C6F6B89059"
+    },
+    {
+        "File":  "catalog.trx",
+        "SHA256":  "FA6391C1C5AB61AA6132C5E0230590F5CA555294E6670246729EB75CF791482C"
+    },
+    {
+        "File":  "default-release-build.txt",
+        "SHA256":  "7D794B6C9B9967F34AE9BBB739CA76266DDBFFAFE48974DDA44BB6B2C18F0427"
+    },
+    {
+        "File":  "event1-capture-blocked.txt",
+        "SHA256":  "4BF8FC984DEB3D279E78E8DE8523C12B6931DD833EEE244F6F89B09B2C7762E2"
+    },
+    {
+        "File":  "event1-uia.json",
+        "SHA256":  "95B7EDBD61B9900DDBBF4B6F8DFE48350791B9D0256CA029933E302D67F79DD9"
+    },
+    {
+        "File":  "event2-capture-blocked.txt",
+        "SHA256":  "4BF8FC984DEB3D279E78E8DE8523C12B6931DD833EEE244F6F89B09B2C7762E2"
+    },
+    {
+        "File":  "event2-uia.json",
+        "SHA256":  "6008A406E6066B53CC4FF6352AEACA2084A309402486E3D38BE8DFC6E6DA4BE3"
+    },
+    {
+        "File":  "existing-input-changes.json",
+        "SHA256":  "D7A2E2D3C96046BA7C9CE10EFF41AB1C57AA566171EEA7BCEC8BBB38F768C445"
+    },
+    {
+        "File":  "final-capture-blocked.txt",
+        "SHA256":  "4BF8FC984DEB3D279E78E8DE8523C12B6931DD833EEE244F6F89B09B2C7762E2"
+    },
+    {
+        "File":  "final-uia.json",
+        "SHA256":  "DA9AACE2A986F6FD6FFEBF3A6F4717AB7318F2FB23F811E5BC7DE0915DC187C5"
+    },
+    {
+        "File":  "full-tests.txt",
+        "SHA256":  "888417912D144D52044C34DB74D9F2DB27FA293FC999B823D73A82EE1CB851D2"
+    },
+    {
+        "File":  "full.trx",
+        "SHA256":  "D24DF198513077447444C6A5E27149C9AACB0DA625F77C8AB1E0808F633E9629"
+    },
+    {
+        "File":  "gate-results.json",
+        "SHA256":  "9E68BE242DA406025E5B415462C4F8B51C95F644D7BE658C69C188B4B5A9D9E0"
+    },
+    {
+        "File":  "Gate-Test.ps1",
+        "SHA256":  "6537F40CEE6966F792216453482FAA06D74A0CBD95A5F87D2A5EB07A04005A69"
+    },
+    {
+        "File":  "initial-inventory.json",
+        "SHA256":  "8B7EA16D806AAD243A853743D6B0E6C69F38B26D91CB6FA56DBD60B3E4F50C2E"
+    },
+    {
+        "File":  "invalid-initial-capture.png",
+        "SHA256":  "70CF7C700AEA1F916DCA8BEE78B41D0AB3B1D299630460B3D3D84416D9B07394"
+    },
+    {
+        "File":  "invalid-printwindow-event1.png",
+        "SHA256":  "70CF7C700AEA1F916DCA8BEE78B41D0AB3B1D299630460B3D3D84416D9B07394"
+    },
+    {
+        "File":  "invalid-printwindow-event2.png",
+        "SHA256":  "70CF7C700AEA1F916DCA8BEE78B41D0AB3B1D299630460B3D3D84416D9B07394"
+    },
+    {
+        "File":  "invalid-printwindow-final.png",
+        "SHA256":  "70CF7C700AEA1F916DCA8BEE78B41D0AB3B1D299630460B3D3D84416D9B07394"
+    },
+    {
+        "File":  "invalid-printwindow-list.png",
+        "SHA256":  "70CF7C700AEA1F916DCA8BEE78B41D0AB3B1D299630460B3D3D84416D9B07394"
+    },
+    {
+        "File":  "invalid-printwindow-talk.png",
+        "SHA256":  "70CF7C700AEA1F916DCA8BEE78B41D0AB3B1D299630460B3D3D84416D9B07394"
+    },
+    {
+        "File":  "list-capture-blocked.txt",
+        "SHA256":  "4BF8FC984DEB3D279E78E8DE8523C12B6931DD833EEE244F6F89B09B2C7762E2"
+    },
+    {
+        "File":  "list-uia.json",
+        "SHA256":  "8B7EA16D806AAD243A853743D6B0E6C69F38B26D91CB6FA56DBD60B3E4F50C2E"
+    },
+    {
+        "File":  "missing-presentations-native.json",
+        "SHA256":  "05E9E5B0A8EF44FDF7FD0E41E9383D3B334BC326D6BEF83B7547849CE0AA6D3C"
+    },
+    {
+        "File":  "native-initial-results.json",
+        "SHA256":  "D469981C196B6B0891056D794F68DDA3C00DE1C0F7AC2A7016CFCC47129A0B8A"
+    },
+    {
+        "File":  "native-progress.json",
+        "SHA256":  "3BD203774C8F68100EA106F96F2C725F4BADEB716E6D9DA6C69192293C1031FD"
+    },
+    {
+        "File":  "native-results.json",
+        "SHA256":  "C5104D21018BBED95B82F772E2FA14C604B195EEE7104E85F7EC6F582245690B"
+    },
+    {
+        "File":  "Native-Test.ps1",
+        "SHA256":  "F6EB35A37AD4D5FDD9370B34C65596FD87A08B65942A74F7995F5885D89F3818"
+    },
+    {
+        "File":  "Report.txt",
+        "SHA256":  "783292511BEAE3356B24E0166CAB3BF624FC88000EBA39E6E33D23203A4F7636"
+    },
+    {
+        "File":  "talk-capture-blocked.txt",
+        "SHA256":  "4BF8FC984DEB3D279E78E8DE8523C12B6931DD833EEE244F6F89B09B2C7762E2"
+    },
+    {
+        "File":  "talk-uia.json",
+        "SHA256":  "354B3D3802FA72BB7E273949A94F587B3F02BACE1C6F14180F1C653D03960D16"
+    },
+    {
+        "File":  "test-summary.json",
+        "SHA256":  "0D657DBCFF72CA990703B7078E34A00D947CE7482B85037AB4AAD314B9DBB069"
+    }
+]

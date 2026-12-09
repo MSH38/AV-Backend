@@ -1,0 +1,23 @@
+﻿[
+    {
+        "id":  "P01",
+        "test":  "Restart resets simulated state",
+        "assertion":  "PASS",
+        "detail":  "Demo hall/connectivity/timer restored to code defaults.",
+        "utc":  "2026-12-02T15:08:25.9672763Z"
+    },
+    {
+        "id":  "P03",
+        "test":  "Selected path and route reset after restart",
+        "assertion":  "PASS",
+        "detail":  "File path and route were not persisted.",
+        "utc":  "2026-12-02T15:08:27.9139173Z"
+    },
+    {
+        "id":  "P02",
+        "test":  "Restart has no invented operational history",
+        "assertion":  "PASS",
+        "detail":  "No durable provider.",
+        "utc":  "2026-12-02T15:08:28.3511645Z"
+    }
+]

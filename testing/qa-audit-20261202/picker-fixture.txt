@@ -1,0 +1,2 @@
+Non-sensitive QA file-picker fixture. Not a real presentation.
+Selecting this file must not start validation, upload, playback or transfer.

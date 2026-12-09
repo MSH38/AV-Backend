@@ -1,0 +1,985 @@
+{
+  "scenario": "junction-destination",
+  "caseRoot": "C:\\Users\\Mahmoud Heikal\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-YhhYIm\\technite-independent-batch1-d53w0y5k.j3f\\junction-destination",
+  "day": 1,
+  "packageArg": "C:\\Users\\Mahmoud Heikal\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-YhhYIm\\technite-independent-batch1-d53w0y5k.j3f\\junction-destination\\package",
+  "passed": true,
+  "detail": "Expected IOException; observed IOException; unchanged=True",
+  "rejection": "System.IO.IOException: Package paths cannot traverse a junction, symbolic link or other reparse point.\r\n   at AVSystem.Infrastructure.Persistence.Local.DoctorFolderMoveService.RejectReparseTraversal(String path) in D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs:line 120\r\n   at AVSystem.Infrastructure.Persistence.Local.DoctorFolderMoveService.ResolvePackagePath(String root, String relativePath) in D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs:line 99\r\n   at AVSystem.Infrastructure.Persistence.Local.DoctorFolderMoveService.MoveAsync(LocalDbContext db, String packageRoot, Guid speakerFolderId, Int32 newDayNumber, CancellationToken cancellationToken) in D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs:line 27\r\n   at Program.\u003CMain\u003E$(String[] args) in D:\\Workshop\\AV-System\\AV-Backend\\testing\\safety-batch-1-independent-qa\\Probes\\Program.cs:line 105",
+  "before": {
+    "tables": {
+      "AgendaItems": [
+        [
+          "3F6256B1-FB4C-4607-952C-338BC4DE685A",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "C61D2443-73DD-437A-B261-13E29D4A9C27",
+          "qa-agenda",
+          2,
+          null,
+          "QA",
+          null,
+          0,
+          0,
+          0
+        ]
+      ],
+      "AuditEvents": [
+        [
+          "0F2DC00E-73C7-40C7-8826-909DBDAA0D60",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "fixture-only",
+          null,
+          null,
+          "seed",
+          null,
+          null,
+          "2026-12-03 12:41:41.6297027"
+        ]
+      ],
+      "Events": [
+        [
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "independent-event",
+          "QA fixture",
+          2026,
+          "package",
+          "current",
+          "0001-01-01 00:00:00"
+        ]
+      ],
+      "PresentationVersions": [
+        [
+          "706A7EE9-6D7E-40BA-B73C-C29364CAA4A4",
+          "B06AD2E6-2786-4CA1-8C30-3B2CBC670565",
+          "independent-version",
+          1,
+          "qa-only",
+          "Days/Day-02/Doctor-independent-independent-speaker/talk.bin",
+          "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+          1024,
+          3
+        ]
+      ],
+      "Presentations": [
+        [
+          "B06AD2E6-2786-4CA1-8C30-3B2CBC670565",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "C61D2443-73DD-437A-B261-13E29D4A9C27",
+          "independent-presentation",
+          "QA only",
+          null
+        ]
+      ],
+      "SpeakerFolders": [
+        [
+          "C61D2443-73DD-437A-B261-13E29D4A9C27",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "independent",
+          "Independent Speaker",
+          2,
+          "Days/Day-02/Doctor-independent-independent-speaker"
+        ]
+      ],
+      "SyncQueue": [
+        [
+          "F78F4795-20DB-4CAC-BDD0-3C0CF56C4A3D",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "fixture-only",
+          "QA",
+          "qa-only",
+          0,
+          0,
+          null,
+          null
+        ]
+      ]
+    },
+    "entries": {
+      "outside": "DIRECTORY",
+      "outside\\sentinel.bin": "B688AE49F99C57F1806FF9A71634DC8F40254F3A1423EB86EDC31E6A8F743BB4",
+      "package": "DIRECTORY",
+      "package\\Days": "DIRECTORY",
+      "package\\Days\\Day-01": "REPARSE:C:\\Users\\Mahmoud Heikal\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-YhhYIm\\technite-independent-batch1-d53w0y5k.j3f\\junction-destination\\outside",
+      "package\\Days\\Day-02": "DIRECTORY",
+      "package\\Days\\Day-02\\Doctor-independent-independent-speaker": "DIRECTORY",
+      "package\\Days\\Day-02\\Doctor-independent-independent-speaker\\talk.bin": "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+      "package\\qa.sqlite": "9EC60FC0B38870292BF40A62A97870EFDF29E260D4928C0FF80CE65BBC81FD06",
+      "package\\qa.sqlite-shm": "FD4C9FDA9CD3F9AE7C962B0DDF37232294D55580E1AA165AA06129B8549389EB",
+      "package\\qa.sqlite-wal": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "tracked": [
+      {
+        "Type": "AVSystem.Core.Domain.LocalAgendaItem",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "DayNumber",
+            "CurrentValue": 2,
+            "OriginalValue": 2,
+            "IsModified": false
+          },
+          {
+            "Name": "DurationMinutes",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          },
+          {
+            "Name": "ExternalAgendaItemId",
+            "CurrentValue": "qa-agenda",
+            "OriginalValue": "qa-agenda",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "3f6256b1-fb4c-4607-952c-338bc4de685a",
+            "OriginalValue": "3f6256b1-fb4c-4607-952c-338bc4de685a",
+            "IsModified": false
+          },
+          {
+            "Name": "IsSkipped",
+            "CurrentValue": false,
+            "OriginalValue": false,
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalSpeakerFolderId",
+            "CurrentValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "OriginalValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "IsModified": false
+          },
+          {
+            "Name": "ScheduledStartUtc",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Sequence",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          },
+          {
+            "Name": "SessionName",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Title",
+            "CurrentValue": "QA",
+            "OriginalValue": "QA",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalAuditEvent",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "Action",
+            "CurrentValue": "fixture-only",
+            "OriginalValue": "fixture-only",
+            "IsModified": false
+          },
+          {
+            "Name": "AfterJson",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "BeforeJson",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "0f2dc00e-73c7-40c7-8826-909dbdaa0d60",
+            "OriginalValue": "0f2dc00e-73c7-40c7-8826-909dbdaa0d60",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "OccurredAtUtc",
+            "CurrentValue": "2026-12-03T12:41:41.6297027Z",
+            "OriginalValue": "2026-12-03T12:41:41.6297027Z",
+            "IsModified": false
+          },
+          {
+            "Name": "Result",
+            "CurrentValue": "seed",
+            "OriginalValue": "seed",
+            "IsModified": false
+          },
+          {
+            "Name": "TargetId",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "TargetType",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalEvent",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "ActiveAgendaVersion",
+            "CurrentValue": "current",
+            "OriginalValue": "current",
+            "IsModified": false
+          },
+          {
+            "Name": "EventName",
+            "CurrentValue": "QA fixture",
+            "OriginalValue": "QA fixture",
+            "IsModified": false
+          },
+          {
+            "Name": "EventYear",
+            "CurrentValue": 2026,
+            "OriginalValue": 2026,
+            "IsModified": false
+          },
+          {
+            "Name": "ExternalEventId",
+            "CurrentValue": "independent-event",
+            "OriginalValue": "independent-event",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "LastSynchronizedAtUtc",
+            "CurrentValue": "0001-01-01T00:00:00",
+            "OriginalValue": "0001-01-01T00:00:00",
+            "IsModified": false
+          },
+          {
+            "Name": "PackageName",
+            "CurrentValue": "package",
+            "OriginalValue": "package",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalPresentation",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "DefaultVersionId",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "OriginalValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalSpeakerFolderId",
+            "CurrentValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "OriginalValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "IsModified": false
+          },
+          {
+            "Name": "StablePresentationId",
+            "CurrentValue": "independent-presentation",
+            "OriginalValue": "independent-presentation",
+            "IsModified": false
+          },
+          {
+            "Name": "Title",
+            "CurrentValue": "QA only",
+            "OriginalValue": "QA only",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalPresentationVersion",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "ChecksumSha256",
+            "CurrentValue": "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+            "OriginalValue": "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+            "IsModified": false
+          },
+          {
+            "Name": "FileSizeBytes",
+            "CurrentValue": 1024,
+            "OriginalValue": 1024,
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "706a7ee9-6d7e-40ba-b73c-c29364caa4a4",
+            "OriginalValue": "706a7ee9-6d7e-40ba-b73c-c29364caa4a4",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalPresentationId",
+            "CurrentValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "OriginalValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "IsModified": false
+          },
+          {
+            "Name": "R2ObjectKey",
+            "CurrentValue": "qa-only",
+            "OriginalValue": "qa-only",
+            "IsModified": false
+          },
+          {
+            "Name": "RelativePath",
+            "CurrentValue": "Days/Day-02/Doctor-independent-independent-speaker/talk.bin",
+            "OriginalValue": "Days/Day-02/Doctor-independent-independent-speaker/talk.bin",
+            "IsModified": false
+          },
+          {
+            "Name": "StableVersionId",
+            "CurrentValue": "independent-version",
+            "OriginalValue": "independent-version",
+            "IsModified": false
+          },
+          {
+            "Name": "State",
+            "CurrentValue": 3,
+            "OriginalValue": 3,
+            "IsModified": false
+          },
+          {
+            "Name": "VersionNumber",
+            "CurrentValue": 1,
+            "OriginalValue": 1,
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalSpeakerFolder",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "DayNumber",
+            "CurrentValue": 2,
+            "OriginalValue": 2,
+            "IsModified": false
+          },
+          {
+            "Name": "DisplayName",
+            "CurrentValue": "Independent Speaker",
+            "OriginalValue": "Independent Speaker",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "OriginalValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "RelativePath",
+            "CurrentValue": "Days/Day-02/Doctor-independent-independent-speaker",
+            "OriginalValue": "Days/Day-02/Doctor-independent-independent-speaker",
+            "IsModified": false
+          },
+          {
+            "Name": "StableSpeakerId",
+            "CurrentValue": "independent",
+            "OriginalValue": "independent",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalSyncQueueItem",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "AttemptCount",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          },
+          {
+            "Name": "EntityId",
+            "CurrentValue": "qa-only",
+            "OriginalValue": "qa-only",
+            "IsModified": false
+          },
+          {
+            "Name": "EntityType",
+            "CurrentValue": "QA",
+            "OriginalValue": "QA",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "f78f4795-20db-4cac-bdd0-3c0cf56c4a3d",
+            "OriginalValue": "f78f4795-20db-4cac-bdd0-3c0cf56c4a3d",
+            "IsModified": false
+          },
+          {
+            "Name": "LastError",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "NextAttemptAtUtc",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Operation",
+            "CurrentValue": "fixture-only",
+            "OriginalValue": "fixture-only",
+            "IsModified": false
+          },
+          {
+            "Name": "State",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "tables": {
+      "AgendaItems": [
+        [
+          "3F6256B1-FB4C-4607-952C-338BC4DE685A",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "C61D2443-73DD-437A-B261-13E29D4A9C27",
+          "qa-agenda",
+          2,
+          null,
+          "QA",
+          null,
+          0,
+          0,
+          0
+        ]
+      ],
+      "AuditEvents": [
+        [
+          "0F2DC00E-73C7-40C7-8826-909DBDAA0D60",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "fixture-only",
+          null,
+          null,
+          "seed",
+          null,
+          null,
+          "2026-12-03 12:41:41.6297027"
+        ]
+      ],
+      "Events": [
+        [
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "independent-event",
+          "QA fixture",
+          2026,
+          "package",
+          "current",
+          "0001-01-01 00:00:00"
+        ]
+      ],
+      "PresentationVersions": [
+        [
+          "706A7EE9-6D7E-40BA-B73C-C29364CAA4A4",
+          "B06AD2E6-2786-4CA1-8C30-3B2CBC670565",
+          "independent-version",
+          1,
+          "qa-only",
+          "Days/Day-02/Doctor-independent-independent-speaker/talk.bin",
+          "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+          1024,
+          3
+        ]
+      ],
+      "Presentations": [
+        [
+          "B06AD2E6-2786-4CA1-8C30-3B2CBC670565",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "C61D2443-73DD-437A-B261-13E29D4A9C27",
+          "independent-presentation",
+          "QA only",
+          null
+        ]
+      ],
+      "SpeakerFolders": [
+        [
+          "C61D2443-73DD-437A-B261-13E29D4A9C27",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "independent",
+          "Independent Speaker",
+          2,
+          "Days/Day-02/Doctor-independent-independent-speaker"
+        ]
+      ],
+      "SyncQueue": [
+        [
+          "F78F4795-20DB-4CAC-BDD0-3C0CF56C4A3D",
+          "2ECDD8D4-E403-4E37-B6EF-4038D4029239",
+          "fixture-only",
+          "QA",
+          "qa-only",
+          0,
+          0,
+          null,
+          null
+        ]
+      ]
+    },
+    "entries": {
+      "outside": "DIRECTORY",
+      "outside\\sentinel.bin": "B688AE49F99C57F1806FF9A71634DC8F40254F3A1423EB86EDC31E6A8F743BB4",
+      "package": "DIRECTORY",
+      "package\\Days": "DIRECTORY",
+      "package\\Days\\Day-01": "REPARSE:C:\\Users\\Mahmoud Heikal\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-YhhYIm\\technite-independent-batch1-d53w0y5k.j3f\\junction-destination\\outside",
+      "package\\Days\\Day-02": "DIRECTORY",
+      "package\\Days\\Day-02\\Doctor-independent-independent-speaker": "DIRECTORY",
+      "package\\Days\\Day-02\\Doctor-independent-independent-speaker\\talk.bin": "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+      "package\\qa.sqlite": "9EC60FC0B38870292BF40A62A97870EFDF29E260D4928C0FF80CE65BBC81FD06",
+      "package\\qa.sqlite-shm": "FD4C9FDA9CD3F9AE7C962B0DDF37232294D55580E1AA165AA06129B8549389EB",
+      "package\\qa.sqlite-wal": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "tracked": [
+      {
+        "Type": "AVSystem.Core.Domain.LocalAgendaItem",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "DayNumber",
+            "CurrentValue": 2,
+            "OriginalValue": 2,
+            "IsModified": false
+          },
+          {
+            "Name": "DurationMinutes",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          },
+          {
+            "Name": "ExternalAgendaItemId",
+            "CurrentValue": "qa-agenda",
+            "OriginalValue": "qa-agenda",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "3f6256b1-fb4c-4607-952c-338bc4de685a",
+            "OriginalValue": "3f6256b1-fb4c-4607-952c-338bc4de685a",
+            "IsModified": false
+          },
+          {
+            "Name": "IsSkipped",
+            "CurrentValue": false,
+            "OriginalValue": false,
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalSpeakerFolderId",
+            "CurrentValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "OriginalValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "IsModified": false
+          },
+          {
+            "Name": "ScheduledStartUtc",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Sequence",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          },
+          {
+            "Name": "SessionName",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Title",
+            "CurrentValue": "QA",
+            "OriginalValue": "QA",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalAuditEvent",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "Action",
+            "CurrentValue": "fixture-only",
+            "OriginalValue": "fixture-only",
+            "IsModified": false
+          },
+          {
+            "Name": "AfterJson",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "BeforeJson",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "0f2dc00e-73c7-40c7-8826-909dbdaa0d60",
+            "OriginalValue": "0f2dc00e-73c7-40c7-8826-909dbdaa0d60",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "OccurredAtUtc",
+            "CurrentValue": "2026-12-03T12:41:41.6297027Z",
+            "OriginalValue": "2026-12-03T12:41:41.6297027Z",
+            "IsModified": false
+          },
+          {
+            "Name": "Result",
+            "CurrentValue": "seed",
+            "OriginalValue": "seed",
+            "IsModified": false
+          },
+          {
+            "Name": "TargetId",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "TargetType",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalEvent",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "ActiveAgendaVersion",
+            "CurrentValue": "current",
+            "OriginalValue": "current",
+            "IsModified": false
+          },
+          {
+            "Name": "EventName",
+            "CurrentValue": "QA fixture",
+            "OriginalValue": "QA fixture",
+            "IsModified": false
+          },
+          {
+            "Name": "EventYear",
+            "CurrentValue": 2026,
+            "OriginalValue": 2026,
+            "IsModified": false
+          },
+          {
+            "Name": "ExternalEventId",
+            "CurrentValue": "independent-event",
+            "OriginalValue": "independent-event",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "LastSynchronizedAtUtc",
+            "CurrentValue": "0001-01-01T00:00:00",
+            "OriginalValue": "0001-01-01T00:00:00",
+            "IsModified": false
+          },
+          {
+            "Name": "PackageName",
+            "CurrentValue": "package",
+            "OriginalValue": "package",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalPresentation",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "DefaultVersionId",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "OriginalValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalSpeakerFolderId",
+            "CurrentValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "OriginalValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "IsModified": false
+          },
+          {
+            "Name": "StablePresentationId",
+            "CurrentValue": "independent-presentation",
+            "OriginalValue": "independent-presentation",
+            "IsModified": false
+          },
+          {
+            "Name": "Title",
+            "CurrentValue": "QA only",
+            "OriginalValue": "QA only",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalPresentationVersion",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "ChecksumSha256",
+            "CurrentValue": "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+            "OriginalValue": "2BCE1BA628720664BE4B9FDD77AAE0678E5F0F3F02FC6FF641EC879094F6A404",
+            "IsModified": false
+          },
+          {
+            "Name": "FileSizeBytes",
+            "CurrentValue": 1024,
+            "OriginalValue": 1024,
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "706a7ee9-6d7e-40ba-b73c-c29364caa4a4",
+            "OriginalValue": "706a7ee9-6d7e-40ba-b73c-c29364caa4a4",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalPresentationId",
+            "CurrentValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "OriginalValue": "b06ad2e6-2786-4ca1-8c30-3b2cbc670565",
+            "IsModified": false
+          },
+          {
+            "Name": "R2ObjectKey",
+            "CurrentValue": "qa-only",
+            "OriginalValue": "qa-only",
+            "IsModified": false
+          },
+          {
+            "Name": "RelativePath",
+            "CurrentValue": "Days/Day-02/Doctor-independent-independent-speaker/talk.bin",
+            "OriginalValue": "Days/Day-02/Doctor-independent-independent-speaker/talk.bin",
+            "IsModified": false
+          },
+          {
+            "Name": "StableVersionId",
+            "CurrentValue": "independent-version",
+            "OriginalValue": "independent-version",
+            "IsModified": false
+          },
+          {
+            "Name": "State",
+            "CurrentValue": 3,
+            "OriginalValue": 3,
+            "IsModified": false
+          },
+          {
+            "Name": "VersionNumber",
+            "CurrentValue": 1,
+            "OriginalValue": 1,
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalSpeakerFolder",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "DayNumber",
+            "CurrentValue": 2,
+            "OriginalValue": 2,
+            "IsModified": false
+          },
+          {
+            "Name": "DisplayName",
+            "CurrentValue": "Independent Speaker",
+            "OriginalValue": "Independent Speaker",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "OriginalValue": "c61d2443-73dd-437a-b261-13e29d4a9c27",
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "RelativePath",
+            "CurrentValue": "Days/Day-02/Doctor-independent-independent-speaker",
+            "OriginalValue": "Days/Day-02/Doctor-independent-independent-speaker",
+            "IsModified": false
+          },
+          {
+            "Name": "StableSpeakerId",
+            "CurrentValue": "independent",
+            "OriginalValue": "independent",
+            "IsModified": false
+          }
+        ]
+      },
+      {
+        "Type": "AVSystem.Core.Domain.LocalSyncQueueItem",
+        "State": "Unchanged",
+        "Values": [
+          {
+            "Name": "AttemptCount",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          },
+          {
+            "Name": "EntityId",
+            "CurrentValue": "qa-only",
+            "OriginalValue": "qa-only",
+            "IsModified": false
+          },
+          {
+            "Name": "EntityType",
+            "CurrentValue": "QA",
+            "OriginalValue": "QA",
+            "IsModified": false
+          },
+          {
+            "Name": "Id",
+            "CurrentValue": "f78f4795-20db-4cac-bdd0-3c0cf56c4a3d",
+            "OriginalValue": "f78f4795-20db-4cac-bdd0-3c0cf56c4a3d",
+            "IsModified": false
+          },
+          {
+            "Name": "LastError",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "LocalEventId",
+            "CurrentValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "OriginalValue": "2ecdd8d4-e403-4e37-b6ef-4038d4029239",
+            "IsModified": false
+          },
+          {
+            "Name": "NextAttemptAtUtc",
+            "CurrentValue": null,
+            "OriginalValue": null,
+            "IsModified": false
+          },
+          {
+            "Name": "Operation",
+            "CurrentValue": "fixture-only",
+            "OriginalValue": "fixture-only",
+            "IsModified": false
+          },
+          {
+            "Name": "State",
+            "CurrentValue": 0,
+            "OriginalValue": 0,
+            "IsModified": false
+          }
+        ]
+      }
+    ]
+  }
+}

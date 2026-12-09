@@ -1,10 +1,10 @@
 ﻿{
-    "utc":  "2026-12-02T14:22:01.3740641Z",
-    "processId":  28252,
+    "utc":  "2026-12-02T14:55:30.4441329Z",
+    "processId":  22328,
     "executable":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Desktop.exe",
-    "startedUtc":  "2026-12-02T14:19:33.3323001Z",
+    "startedUtc":  "2026-12-02T14:54:53.4986537Z",
     "os":  "Microsoft Windows NT 10.0.26300.0",
-    "dpi":  144,
+    "dpi":  96,
     "loadedAssemblies":  [
                              {
                                  "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Desktop\\bin\\QaAudit\\AVSystem.Desktop.exe",

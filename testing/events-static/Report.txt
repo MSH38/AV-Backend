@@ -1,0 +1,178 @@
+Technite Events static catalog increment
+2026-12-06
+
+Outcome
+The Events tab now has an interactive, explicitly test-only catalog. No real
+Laravel API, official Technite source, authentication, database, event package,
+transfer, R2 or playback integration is connected by this increment.
+
+Architecture
+IEventCatalogProvider is an asynchronous in-process interface for query,
+identity lookup, details and refresh. It is not an approved Laravel endpoint
+or wire schema. StaticEventCatalogProvider is a pure deterministic data source.
+EventCatalogWorkspace owns session-only active event/filter/selection state.
+EventsView renders those models using native WPF controls.
+
+The existing EF models lack the required stable session/talk hierarchy, so new
+catalog read models were necessary. Existing database entities, models,
+migrations and EventPackageService were not changed or duplicated.
+TalkIdentity remains conceptually scoped by Event ID; mock string identifiers
+are globally distinct and are not mapped into production Guid keys.
+
+Catalog structure
+Event -> Days / Halls / Sessions / Speakers / Talks.
+Session -> Day ID and Hall ID. Talk -> Session ID and Speaker ID.
+Talk -> zero or more logical Presentations -> zero or more immutable Versions.
+Collections and version records are immutable. There are no real files,
+default version selections, readiness evidence, device receipts or uploads.
+Scheduled times are event-local wall times, explicitly labeled Africa/Cairo;
+this is not an approved server UTC/timezone serialization contract.
+
+Fictional datasets
+TEST-EVT-001: Technite Medical Innovation Summit 2027, Cairo, Egypt,
+15-17 March 2027, Upcoming, Africa/Cairo. Three days, two halls (Main Hall,
+Hall B), six sessions, four speakers, twelve talks and twelve presentations.
+Each presentation has two mock versions. Dr. Lina Farouk has three distinct
+talks across three days. All other names and subjects are fictional too.
+
+TEST-EVT-002: Technite Healthcare Technology Forum 2027, Alexandria, Egypt,
+20-21 May 2027, Upcoming, Africa/Cairo. Two days, two halls (Conference Hall A,
+Workshop Hall), four sessions, four different speakers and eight talks.
+Seven logical presentations total: the first talk has two; the last session
+has two talks without presentations. The second presentation of the first
+talk has zero versions. No default is inferred.
+
+UI behavior
+List columns: name, ID, location, dates, duration, status, hall/session counts.
+Search name/ID using Search events or Enter. Status filter applies immediately.
+Refresh test events calls RefreshAsync and re-queries the provider, with a
+truthful static-provider refresh count, not a synchronization timestamp.
+Select a row and Open Event to activate details and update the navbar.
+Details include days, halls, speakers, sessions, talks and selected-talk local
+schedule, presentation IDs/titles/version summaries. Day/hall/session filters
+are chained; changing a parent filter clears dependent talk selection.
+Switching events resets all dependent filters and selections.
+Navigating away and returning preserves context in memory only.
+
+Events suppresses the shared demo network toggle, offline banner and fake
+authenticated profile. It shows TEST DATA — STATIC API and service limitations.
+When a test event is active on other demo pages, a warning states those pages
+are not connected to its data; this does not implement those pages. AV Operator
+continues to use its unavailable adapter, not fictional authorization grants.
+
+Configuration and launch
+Both opt-ins are required:
+  Build: -p:EnableStaticEventsTestMode=true
+  Runtime process environment: TECHNITE_EVENTS_PROVIDER=Static (case-sensitive)
+Default Debug/Release builds do not activate the static provider. The runtime
+environment variable alone cannot activate it in a default build. Do not ship
+the explicitly opted-in test artifact as a production artifact.
+
+From repository root in PowerShell:
+  dotnet build AVSystem.sln --no-restore -p:OutputPath=bin/EventsStatic/ -p:EnableStaticEventsTestMode=true
+  $env:TECHNITE_EVENTS_PROVIDER='Static'
+  Start-Process .\src\AVSystem.Desktop\bin\EventsStatic\AVSystem.Desktop.exe
+  Remove-Item Env:TECHNITE_EVENTS_PROVIDER
+
+The environment setting is inherited by the launched process. Removing it
+after launch does not change the running process. The test application from
+verification is PID 47800; its exact executable/module hashes are recorded in
+native-results.json. An unrelated pre-existing Debug process was not closed.
+
+Verification
+SDK 11.0.100, net8.0 / net8.0-windows, xUnit 2.5.3 and VSTest.
+Opted-in Debug build: zero warnings/errors.
+Default Release build: zero warnings/errors (default-release-build.txt).
+Focused EventCatalogTests: 21 passed, zero failed/skipped (catalog.trx).
+Full suite: 102 total, 98 passed, zero failed, four skipped (full.trx).
+Existing skip reasons remain real Cloud/LAN/reconciliation/durable-history
+integration gaps. They are not accepted operational tests.
+
+Tests cover two-event metadata, deterministic and unique identities,
+relationship resolution, search/status/empty results, both event details,
+switch isolation, day/hall/session/talk selection, repeated speakers across
+talks/days, missing presentations, multi-presentation/empty-version cardinality,
+missing ID, actual provider refresh/requery counts, configuration opt-ins,
+cancellation, and absence of operational readiness fields.
+The provider has no I/O or service dependencies; source and composition review
+confirm no API/database calls. This is not a network-tracing/security proof.
+
+Native results: 12/12 executed checks passed: eleven in native-results.json
+and one separate no-presentation check in missing-presentations-native.json:
+two rows and honest service state; ID search; empty search; status empty/reset;
+Event 1; day/hall/session filters; talk schedule; Event 2 isolation; multiple
+presentations; navigation retention; refresh count.
+Native default-mode checks: 2/2 passed (gate-results.json): default Release
+with runtime Static still disabled; opted-in binary without runtime flag disabled.
+
+The no-presentation-session check was added after the main successful run was
+already executing, then executed separately against the same running PID using
+the same QA helper functions. The separate JSON records its pass. It confirmed
+Day 2 / Workshop Hall / Discussion without Slides reports zero presentations.
+
+Capture limitation
+PrintWindow produced white images despite populated native automation trees.
+They are retained only as invalid-* files and are NOT screenshot evidence.
+Foreground screen capture was rejected because Windows would not grant this
+automation process foreground ownership, including an outside-sandbox attempt.
+Per-state *-uia.json and *-capture-blocked.txt record the limitation.
+No visual accuracy or valid screenshot claim is made. Human capture/inspection
+of the running test window remains necessary. First-run native assertion issues
+(untyped peers and Unicode script decoding) are retained in native-initial-results.json;
+the corrected native-results.json is the authoritative workflow run.
+
+Exact authored product files
+ADDED src/AVSystem.Core/Events/EventCatalog.cs
+ADDED src/AVSystem.Core/Events/EventCatalogWorkspace.cs
+ADDED src/AVSystem.Core/Events/EventCatalogTestMode.cs
+ADDED src/AVSystem.Infrastructure/Events/StaticEventCatalogProvider.cs
+ADDED src/AVSystem.Desktop/Views/EventsView.cs
+MODIFIED src/AVSystem.Desktop/AVSystem.Desktop.csproj (opt-in compile symbol)
+MODIFIED src/AVSystem.Desktop/MainWindow.xaml.cs (gated composition)
+MODIFIED src/AVSystem.Desktop/ViewModels/ShellViewModel.cs (session event context)
+MODIFIED src/AVSystem.Desktop/LovableShell.cs (Events routing/context safety)
+ADDED tests/AVSystem.Core.Tests/EventCatalogTests.cs
+
+QA files added under testing/events-static: Native-Test.ps1, Gate-Test.ps1,
+Capture.ps1, this report and generated test/runtime/capture/integrity evidence.
+No product files were deleted. Pre-existing Batch 1 safety fixes were preserved.
+existing-input-changes.json identifies only the four intended existing-file
+changes against the prior 59-input QA baseline; all migrations/persistence
+inputs and unrelated existing tests still match that baseline.
+
+Manual guide
+1. Identify the EventsStatic executable, not an older Debug/QaAudit instance.
+2. Click Events. Expect exactly two rows and TEST DATA — STATIC API. No Online,
+   Offline, upload, preparation or readiness-success control should appear.
+3. Type TEST-EVT-001 in Event search and click Search events. Expect one row.
+   Type a nonexistent ID and Search events. Expect the clear empty message.
+4. Clear search and search again. Select Completed: no rows. Return to All:
+   two rows. Upcoming: two rows.
+5. Select TEST-EVT-001 and click Open Event. Confirm Cairo, three days,
+   Main Hall/Hall B, the correct navbar name and no automatic package creation.
+6. Choose Day 2, Main Hall, Care Pathways. Select Connected Care Plans.
+   Confirm Dr. Lina Farouk, event-local schedule and one logical presentation.
+   Compare her talks on Days 1 and 3; they share a speaker ID, not a talk ID.
+7. Select TEST-EVT-002 in the list and Open Event. Confirm Alexandria, two
+   days, Conference Hall A/Workshop Hall. Previous filters/talk must clear.
+   Lina Farouk and Event 1 sessions must not appear in Event 2 details.
+8. Select its first talk, Designing Care Interfaces. Expect two distinct
+   logical presentations, no default selection and unavailable podium readiness.
+9. Choose Day 2, Workshop Hall, Discussion without Slides; select a talk.
+   Expect zero logical presentations, not a verified/ready status.
+10. Visit another sidebar tab and return to Events. Expect Event 2 context
+    retained; unrelated pages remain demos/unavailable and clearly labeled.
+11. Click Refresh test events. Expect a provider refresh count increment;
+    no successful cloud-sync message, transfer or file creation.
+12. Restart only the test instance if desired: context is session-only and
+    should not be presented as restored persisted event preparation.
+13. Capture the visible Events list/details manually if this session's Windows
+    foreground restrictions prevent automated screenshots.
+
+Remaining limits and stop condition
+No upstream wire contract, identity, persistence, package creation, event
+preparation, transfer, playback, podium receipt or production readiness is
+implemented. Human visual/manual acceptance is pending. No schemas, migrations,
+production databases or real event packages were touched. No uploads, LAN/R2
+operations, deployment or push were performed. Other defect remediation and
+sidebar development remain on hold. Stop after this Events increment.

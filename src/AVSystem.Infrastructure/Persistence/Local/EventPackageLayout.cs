@@ -14,7 +14,11 @@ public sealed record EventPackageLayout(string RootPath)
     public string RecoveryPath => Path.Combine(RootPath, "Recovery");
     public string LogsPath => Path.Combine(RootPath, "Logs");
 
-    public string DayPath(int dayNumber) => Path.Combine(DaysPath, $"Day-{dayNumber:00}");
+    public string DayPath(int dayNumber)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dayNumber);
+        return Path.Combine(DaysPath, $"Day-{dayNumber:00}");
+    }
 
     public static EventPackageLayout Create(string packagesRoot, string eventName, int year)
     {
@@ -42,6 +46,9 @@ public sealed record EventPackageLayout(string RootPath)
         return Regex.Replace(builder.ToString().Trim('-'), "-+", "-") is { Length: > 0 } slug ? slug : "event";
     }
 
-    public static string RelativeDoctorPath(int dayNumber, string stableSpeakerId, string displayName) =>
-        Path.Combine("Days", $"Day-{dayNumber:00}", DoctorFolderName(stableSpeakerId, displayName));
+    public static string RelativeDoctorPath(int dayNumber, string stableSpeakerId, string displayName)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dayNumber);
+        return Path.Combine("Days", $"Day-{dayNumber:00}", DoctorFolderName(stableSpeakerId, displayName));
+    }
 }

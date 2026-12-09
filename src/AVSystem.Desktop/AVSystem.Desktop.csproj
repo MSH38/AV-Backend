@@ -21,4 +21,7 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(EnableStaticEventsTestMode)' == 'true'">
+    <DefineConstants>$(DefineConstants);STATIC_EVENTS_TEST_BUILD</DefineConstants>
+  </PropertyGroup>
 </Project>

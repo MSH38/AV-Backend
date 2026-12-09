@@ -1,0 +1,1535 @@
+﻿[
+    {
+        "name":  "",
+        "type":  "ControlType.Image",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  296,
+        "y":  179,
+        "width":  193,
+        "height":  78,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "No hall authorized",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  330,
+        "y":  289,
+        "width":  96,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Assignments unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  308,
+        "y":  313,
+        "width":  170,
+        "height":  14,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Identity service unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  318,
+        "y":  335,
+        "width":  112,
+        "height":  14,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "TECHNITE v1.0.0",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  294,
+        "y":  901,
+        "width":  174,
+        "height":  14,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Collapse sidebar",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  468,
+        "y":  896,
+        "width":  24,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Operator profile",
+        "type":  "ControlType.Button",
+        "enabled":  false,
+        "offscreen":  false,
+        "id":  "",
+        "x":  294,
+        "y":  936,
+        "width":  198,
+        "height":  48,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "?",
+        "type":  "ControlType.Text",
+        "enabled":  false,
+        "offscreen":  false,
+        "id":  "",
+        "x":  314,
+        "y":  947,
+        "width":  9,
+        "height":  26,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Not authenticated",
+        "type":  "ControlType.Text",
+        "enabled":  false,
+        "offscreen":  false,
+        "id":  "",
+        "x":  350,
+        "y":  936,
+        "width":  98,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "No operator role loaded",
+        "type":  "ControlType.Text",
+        "enabled":  false,
+        "offscreen":  false,
+        "id":  "",
+        "x":  350,
+        "y":  956,
+        "width":  98,
+        "height":  14,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  280,
+        "y":  380,
+        "width":  226,
+        "height":  485,
+        "patterns":  [
+                         "ScrollPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  412,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  422,
+        "width":  52,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  452,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  462,
+        "width":  39,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  492,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  502,
+        "width":  68,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  532,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  542,
+        "width":  43,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  572,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  582,
+        "width":  81,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  612,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  622,
+        "width":  53,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  682,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  692,
+        "width":  45,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  722,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  732,
+        "width":  93,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  762,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  772,
+        "width":  59,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  802,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  812,
+        "width":  84,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  842,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  852,
+        "width":  81,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  882,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  892,
+        "width":  53,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  952,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  962,
+        "width":  54,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  992,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  1002,
+        "width":  77,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  1032,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  1042,
+        "width":  48,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  292,
+        "y":  1102,
+        "width":  192,
+        "height":  38,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  333,
+        "y":  1112,
+        "width":  68,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "VerticalScrollBar",
+        "x":  496,
+        "y":  380,
+        "width":  10,
+        "height":  485,
+        "patterns":  [
+                         "RangeValuePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "LineUp",
+        "x":  496,
+        "y":  380,
+        "width":  10,
+        "height":  16,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "LineDown",
+        "x":  496,
+        "y":  849,
+        "width":  10,
+        "height":  16,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PageUp",
+        "x":  Infinity,
+        "y":  Infinity,
+        "width":  -Infinity,
+        "height":  -Infinity,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  496,
+        "y":  396,
+        "width":  10,
+        "height":  289,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PageDown",
+        "x":  496,
+        "y":  685,
+        "width":  10,
+        "height":  164,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  506,
+        "y":  178,
+        "width":  1134,
+        "height":  820,
+        "patterns":  [
+                         "ScrollPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Workspace",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  536,
+        "y":  200,
+        "width":  66,
+        "height":  20,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  634,
+        "y":  200,
+        "width":  74,
+        "height":  20,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Not authenticated · Services unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1389,
+        "y":  202,
+        "width":  221,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "AV Operator workspace",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  536,
+        "y":  267,
+        "width":  1074,
+        "height":  34,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Talk-specific presentation delivery across authorized events and halls. No live-control permission is implied.",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  536,
+        "y":  307,
+        "width":  1074,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Service unavailable: company identity, authorized assignments, talk data and Cloud/LAN adapters are not connected. No operational data is loaded.",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  548,
+        "y":  353,
+        "width":  1050,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "No authenticated operational source is connected. Empty tables do not mean that no presentations are missing.",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  548,
+        "y":  375,
+        "width":  1050,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Refresh assignments",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  536,
+        "y":  424,
+        "width":  147,
+        "height":  36,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Refresh assignments",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  549,
+        "y":  434,
+        "width":  121,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "AV Operator screens",
+        "type":  "ControlType.Tab",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  536,
+        "y":  481,
+        "width":  1074,
+        "height":  299,
+        "patterns":  [
+                         "SelectionPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern",
+                         "ItemContainerPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Event and hall selection",
+        "type":  "ControlType.TabItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  538,
+        "y":  483,
+        "width":  143,
+        "height":  20,
+        "patterns":  [
+                         "SelectionItemPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Event and hall selection",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  544,
+        "y":  485,
+        "width":  131,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.TabItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  681,
+        "y":  483,
+        "width":  90,
+        "height":  20,
+        "patterns":  [
+                         "SelectionItemPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  687,
+        "y":  485,
+        "width":  78,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Upload and transfer",
+        "type":  "ControlType.TabItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  771,
+        "y":  483,
+        "width":  121,
+        "height":  20,
+        "patterns":  [
+                         "SelectionItemPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Upload and transfer",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  777,
+        "y":  485,
+        "width":  109,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Podium readiness",
+        "type":  "ControlType.TabItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  890,
+        "y":  481,
+        "width":  114,
+        "height":  22,
+        "patterns":  [
+                         "SelectionItemPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Podium readiness",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  898,
+        "y":  484,
+        "width":  98,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Podium readiness",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  555,
+        "y":  525,
+        "width":  1036,
+        "height":  22,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Required and verified counts are unavailable until complete authorized talk/device data is loaded. File presence is not checksum verification; checksum verification alone is not playback readiness.",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  555,
+        "y":  553,
+        "width":  1036,
+        "height":  33,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.DataGrid",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  555,
+        "y":  601,
+        "width":  1036,
+        "height":  160,
+        "patterns":  [
+                         "SelectionPatternIdentifiers.Pattern",
+                         "ScrollPatternIdentifiers.Pattern",
+                         "GridPatternIdentifiers.Pattern",
+                         "TablePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern",
+                         "ItemContainerPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Header",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_ColumnHeadersPresenter",
+        "x":  556,
+        "y":  602,
+        "width":  1034,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern",
+                         "ItemContainerPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Podium",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  556,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Podium",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  561,
+        "y":  606,
+        "width":  42,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  658,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Hall",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  666,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Hall",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  671,
+        "y":  606,
+        "width":  20,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  666,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  768,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Talk",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  776,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Talk",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  781,
+        "y":  606,
+        "width":  22,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  776,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  878,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Connection",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  886,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Connection",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  891,
+        "y":  606,
+        "width":  65,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  886,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  988,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Last communication",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  996,
+        "y":  602,
+        "width":  122,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Last communication",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1001,
+        "y":  606,
+        "width":  112,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  996,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  1110,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Required version",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1118,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Required version",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1123,
+        "y":  606,
+        "width":  93,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  1118,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  1220,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "File evidence",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1228,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "File evidence",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1233,
+        "y":  606,
+        "width":  71,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  1228,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  1330,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Playback ready",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1338,
+        "y":  602,
+        "width":  110,
+        "height":  24,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "TransformPatternIdentifiers.Pattern",
+                         "ScrollItemPatternIdentifiers.Pattern",
+                         "VirtualizedItemPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Playback ready",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1343,
+        "y":  606,
+        "width":  83,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_LeftHeaderGripper",
+        "x":  1338,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "PART_RightHeaderGripper",
+        "x":  1440,
+        "y":  602,
+        "width":  8,
+        "height":  24,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Upload and transfer history",
+        "type":  "ControlType.TabItem",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1002,
+        "y":  483,
+        "width":  162,
+        "height":  20,
+        "patterns":  [
+                         "SelectionItemPatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Upload and transfer history",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  1008,
+        "y":  485,
+        "width":  150,
+        "height":  16,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    }
+]

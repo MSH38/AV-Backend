@@ -1,4 +1,4 @@
-param([ValidateSet('Inventory','Exercise','RestartCheck')][string]$Phase = 'Inventory')
+param([ValidateSet('Inventory','Exercise','RestartCheck','All','Probe')][string]$Phase = 'Inventory')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -15,8 +15,11 @@ public static class AuditWindow {
  [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h);
  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int z,bool repaint);
+ [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+ [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hwnd, IntPtr hdc, uint flags);
 }
 '@
+$null=[AuditWindow]::SetThreadDpiAwarenessContext([IntPtr](-4))
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $exe = Join-Path $repo 'src/AVSystem.Desktop/bin/QaAudit/AVSystem.Desktop.exe'
 $results = [Collections.Generic.List[object]]::new()
@@ -24,7 +27,9 @@ $root = $null
 $app = $null
 function Bind-App {
  $script:app = Get-Process AVSystem.Desktop -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | Select-Object -First 1
- if (-not $app -or -not $app.MainWindowHandle) { throw 'Verified QA executable has no window.' }
+ if (-not $app) { $script:app=Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru }
+ foreach($wait in 1..40){$app.Refresh();if($app.MainWindowHandle -ne [IntPtr]::Zero){break};Start-Sleep -Milliseconds 200}
+ if (-not $app -or $app.MainWindowHandle -eq [IntPtr]::Zero) { throw 'Verified QA executable has no window.' }
  $script:root = [System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
 }
 function Find([string]$name, [string]$type = 'Button') {
@@ -35,10 +40,11 @@ function Find([string]$name, [string]$type = 'Button') {
 }
 function Click([string]$name) {
  $element = Find $name
+ foreach($retry in 1..8){if($null-ne$element){break};Start-Sleep -Milliseconds 150;$element=Find $name}
  if (-not $element) { throw "Button not found: $name" }
  if (-not $element.Current.IsEnabled) { throw "Button disabled: $name" }
  $element.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
- Start-Sleep -Milliseconds 160
+ Start-Sleep -Milliseconds 400
 }
 function Tab([string]$name) {
  $element = Find $name 'TabItem'
@@ -48,9 +54,9 @@ function Tab([string]$name) {
 }
 function Texts { @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants,(New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name }) }
 function Assert([bool]$condition,[string]$message) { if (-not $condition) { throw $message } }
-function Check([string]$id,[string]$name,[scriptblock]$body) {
- try { $detail = & $body; $results.Add([pscustomobject]@{id=$id;test=$name;assertion='PASS';detail=($detail -join '; ');utc=[DateTime]::UtcNow.ToString('o')}) }
- catch { $results.Add([pscustomobject]@{id=$id;test=$name;assertion='FAIL';detail=$_.Exception.Message;utc=[DateTime]::UtcNow.ToString('o')}) }
+function Check([string]$id,[string]$testLabel,[scriptblock]$body) {
+ try { $detail = & $body; $results.Add([pscustomobject]@{id=$id;test=$testLabel;assertion='PASS';detail=($detail -join '; ');utc=[DateTime]::UtcNow.ToString('o')}) }
+ catch { $results.Add([pscustomobject]@{id=$id;test=$testLabel;assertion='FAIL';detail=$_.Exception.Message;stack=$_.ScriptStackTrace;utc=[DateTime]::UtcNow.ToString('o')}) }
  $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $PSScriptRoot "$Phase-results.json") -Encoding UTF8
 }
 function Snapshot([string]$name) {
@@ -65,13 +71,14 @@ function Snapshot([string]$name) {
  $rect=New-Object AuditWindow+RECT; $point=New-Object AuditWindow+POINT
  $null=[AuditWindow]::GetClientRect($app.MainWindowHandle,[ref]$rect)
  $null=[AuditWindow]::ClientToScreen($app.MainWindowHandle,[ref]$point)
+ [pscustomobject]@{width=$rect.Right;height=$rect.Bottom;dpi=[AuditWindow]::GetDpiForWindow($app.MainWindowHandle);processId=$app.Id;utc=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $PSScriptRoot "$name-capture.json") -Encoding UTF8
  $bitmap=New-Object Drawing.Bitmap($rect.Right,$rect.Bottom)
  $graphics=[Drawing.Graphics]::FromImage($bitmap)
- try { $graphics.CopyFromScreen($point.X,$point.Y,0,0,$bitmap.Size); $bitmap.Save((Join-Path $PSScriptRoot "$name.png"),[Drawing.Imaging.ImageFormat]::Png) }
+ try { $hdc=$graphics.GetHdc();try{$printed=[AuditWindow]::PrintWindow($app.MainWindowHandle,$hdc,3)}finally{$graphics.ReleaseHdc($hdc)};if(-not$printed){throw 'PrintWindow failed; screenshot not accepted'};$bitmap.Save((Join-Path $PSScriptRoot "$name.png"),[Drawing.Imaging.ImageFormat]::Png) }
  finally { $graphics.Dispose();$bitmap.Dispose() }
 }
 Bind-App
-if ($Phase -eq 'Inventory') {
+if ($Phase -in @('Inventory','All')) {
  $manifest=[ordered]@{utc=[DateTime]::UtcNow.ToString('o');processId=$app.Id;executable=$app.Path;startedUtc=$app.StartTime.ToUniversalTime().ToString('o');os=[Environment]::OSVersion.VersionString;dpi=[AuditWindow]::GetDpiForWindow($app.MainWindowHandle);loadedAssemblies=@($app.Modules | Where-Object {$_.ModuleName -like 'AVSystem.*'} | ForEach-Object {[pscustomobject]@{path=$_.FileName;sha256=(Get-FileHash -LiteralPath $_.FileName -Algorithm SHA256).Hash;modifiedUtc=(Get-Item -LiteralPath $_.FileName).LastWriteTimeUtc.ToString('o')}})}
  $manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'build-identity.json') -Encoding UTF8
  Click 'Overview'; Snapshot '00-overview'
@@ -89,7 +96,7 @@ if ($Phase -eq 'Inventory') {
  }
  Click 'Overview'
 }
-if ($Phase -eq 'Exercise') {
+if ($Phase -in @('Exercise','All')) {
  Check 'S01' 'Sidebar collapse and expansion' {Click 'Overview';Click 'Collapse sidebar';Snapshot 'collapsed';Assert ($null-ne(Find 'Expand sidebar')) 'Expand unavailable';Click 'Expand sidebar';'Both controls invoked.'}
  Check 'S02' 'All discovered navigation routes repeated twice' { $nav=Get-Content (Join-Path $PSScriptRoot 'actual-navigation.json') -Raw | ConvertFrom-Json;foreach($cycle in 1..2){foreach($name in $nav){Click $name;Assert (-not $app.HasExited) 'Process exited'}};'Repeated all native-discovered routes.' }
  Check 'D01' 'Notification overlay open/close' {Click 'Overview';Click 'Notifications';Snapshot 'notifications';Assert ((Texts)-contains 'Notification center') 'No overlay title';Click 'Close';'Dialog only.'}
@@ -120,7 +127,7 @@ if ($Phase -eq 'Exercise') {
  Assert (-not(Find 'Start upload / transfer').Current.IsEnabled) 'Transfer enabled after cancellation'
  'Picker invoked and cancelled. Invalid/valid path steps require dedicated dialog probe; not claimed here.' }
  Check 'A07' 'Readiness and history remain unavailable' {foreach($name in @('Podium readiness','Upload and transfer history')){Tab $name;Snapshot ('checked-'+($name-replace ' ','-'));};'Empty native grids; no receipts or durable history.'}
- Check 'R01' 'Resize to narrow client and restore' {$null=[AuditWindow]::MoveWindow($app.MainWindowHandle,30,30,496,539,$true);Start-Sleep -Milliseconds 350;Snapshot 'operator-480';$null=[AuditWindow]::MoveWindow($app.MainWindowHandle,30,30,1376,859,$true);Start-Sleep -Milliseconds 350;Click 'Overview';Snapshot 'restored';'Record clipping separately; no visual reference comparison.'}
+ Check 'R01' 'Resize to narrow client and restore' {$scale=[AuditWindow]::GetDpiForWindow($app.MainWindowHandle)/96.0;$null=[AuditWindow]::MoveWindow($app.MainWindowHandle,30,30,[int](496*$scale),[int](539*$scale),$true);Start-Sleep -Milliseconds 350;Snapshot 'operator-480';$null=[AuditWindow]::MoveWindow($app.MainWindowHandle,30,30,[int](1376*$scale),[int](859*$scale),$true);Start-Sleep -Milliseconds 350;Click 'Overview';Snapshot 'restored';'Record clipping separately; no visual reference comparison.'}
  Check 'R02' 'Session-only hall selection' {
  Click 'Grand Ballroom';Start-Sleep -Milliseconds 100
  $menuRoot=[System.Windows.Automation.AutomationElement]::RootElement
@@ -131,6 +138,7 @@ if ($Phase -eq 'RestartCheck') {
  Snapshot 'after-restart'
  Check 'P01' 'Restart resets simulated state' {Assert ((Texts)-contains 'Grand Ballroom') 'Hall did not reset';Assert ($null-ne(Find 'Online')) 'Online toggle did not reset';Assert ((Texts)-contains 'Running') 'Timer did not reset';Assert ((Texts)-contains '12:34') 'Timer value did not reset';'Demo hall/connectivity/timer restored to code defaults.'}
  Click 'AV Operator';Tab 'Upload and transfer';Snapshot 'operator-after-restart'
+ Check 'P03' 'Selected path and route reset after restart' {Assert ((Texts)-contains 'No file selected') 'Selected path did not reset';$selection=(Find 'Transfer method' 'ComboBox').GetCurrentPattern([System.Windows.Automation.SelectionPattern]::Pattern).Current.GetSelection();Assert ($selection.Current.Name-contains'Auto') 'Route did not reset';'File path and route were not persisted.'}
  Check 'P02' 'Restart has no invented operational history' {Assert (-not(Find 'Start upload / transfer').Current.IsEnabled) 'Dispatch enabled';Tab 'Upload and transfer history';Assert ((Texts)-contains 'No durable audit provider is connected. This screen does not generate synthetic upload or transfer history.') 'No unavailable history warning';'No durable provider.'}
  Click 'Overview'
 }

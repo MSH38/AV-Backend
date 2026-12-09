@@ -1,0 +1,62 @@
+﻿[
+    {
+        "id":  "F01",
+        "test":  "All filter options selected using native selection peers",
+        "assertion":  "PASS",
+        "detail":  "All five selected; results empty because unavailable.",
+        "utc":  "2026-12-02T15:01:09.0634881Z"
+    },
+    {
+        "id":  "F02",
+        "test":  "All route options selected with dispatch disabled",
+        "assertion":  "PASS",
+        "detail":  "All three selected; no transfer.",
+        "utc":  "2026-12-02T15:01:14.2613649Z"
+    },
+    {
+        "id":  "F03",
+        "test":  "Cancel native file picker with its actual Cancel button",
+        "assertion":  "FAIL",
+        "detail":  "No Cancel",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 26\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 25",
+        "utc":  "2026-12-02T15:01:15.5420124Z"
+    },
+    {
+        "id":  "F04",
+        "test":  "Select existing QA text fixture without enabling transfer",
+        "assertion":  "FAIL",
+        "detail":  "No filename edit",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 31\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 27",
+        "utc":  "2026-12-02T15:01:17.1719417Z"
+    },
+    {
+        "id":  "F05",
+        "test":  "Selecting a missing QA path is rejected by the native picker",
+        "assertion":  "FAIL",
+        "detail":  "No filename edit",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 35\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 34",
+        "utc":  "2026-12-02T15:01:18.8975828Z"
+    },
+    {
+        "id":  "F06",
+        "test":  "File selection survives navigation but no history created",
+        "assertion":  "FAIL",
+        "detail":  "Path not retained in memory",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 42\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\additional-ui.ps1: line 42",
+        "utc":  "2026-12-02T15:01:22.6171513Z"
+    },
+    {
+        "id":  "T01",
+        "test":  "Timer controls with settled rebuilds",
+        "assertion":  "PASS",
+        "detail":  "Plus/minus and pause/resume/stop are local demo effects.",
+        "utc":  "2026-12-02T15:01:39.6244171Z"
+    },
+    {
+        "id":  "W01",
+        "test":  "Native narrow resize capture without foreground contamination",
+        "assertion":  "PASS",
+        "detail":  "Actual client dimensions recorded per capture.",
+        "utc":  "2026-12-02T15:01:50.6489536Z"
+    }
+]

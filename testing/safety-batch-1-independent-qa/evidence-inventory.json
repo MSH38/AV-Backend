@@ -1,0 +1,234 @@
+[
+    {
+        "File":  "assembly-identity.json",
+        "SHA256":  "44AF8882441EE1AF013CE8C224B1EA5CD4ECE0BAAC0AFEA128FD64206E069518"
+    },
+    {
+        "File":  "clean-build.txt",
+        "SHA256":  "07FD4155E279D0130E0F9A23F9D2761481B8305543BE91FDC8BAB960EFA19561"
+    },
+    {
+        "File":  "day-minimum.json",
+        "SHA256":  "917590C75C5AEB8EDFA9F0F602EDC1EEA630A1713779E2786DF448125ADF4D34"
+    },
+    {
+        "File":  "day-negative.json",
+        "SHA256":  "40F5381FCDBEB5D62E6776D9DBD4F8170D4901B1C76D9748A2372D1A73BD952C"
+    },
+    {
+        "File":  "day-zero.json",
+        "SHA256":  "E24A58F52724EB39CE037F23259E52DAF3BF39616D954ABB9B7852C885325353"
+    },
+    {
+        "File":  "environment.json",
+        "SHA256":  "12EC8193DC4006C9C8A784E4B47C950C52F3B8444A32C4922B81CE8B9E656CBD"
+    },
+    {
+        "File":  "evidence-validation.json",
+        "SHA256":  "8663250BB6DE5DD107D21ECD40254BEC274A6E6C65ABABDDCF13C16B47688F57"
+    },
+    {
+        "File":  "existing-package.trx",
+        "SHA256":  "E275431071650FC6FD2AA4E78606B74A033F000FB08A9E7982E1AEDED51A2CDC"
+    },
+    {
+        "File":  "existing-package.txt",
+        "SHA256":  "985E83BEF20BFD25C51A7D363DBE80E1B8F167AE604F13D74421F659007AADEC"
+    },
+    {
+        "File":  "full-suite.trx",
+        "SHA256":  "33A9695C2BF1AC9869048B702DD2F3156B4E590F20024A57D58FE3A0C7293D82"
+    },
+    {
+        "File":  "full-suite.txt",
+        "SHA256":  "E6BE4042C9F8D680E01093B0D4BF6206B469A2746F7EDBDB76984A06F554815A"
+    },
+    {
+        "File":  "independent-probes.txt",
+        "SHA256":  "AE7459E643C5247B28E70B1DE4DE510025B24DF8CEBE85CFCA08621487A2DB09"
+    },
+    {
+        "File":  "Independent-QA-Report.md",
+        "SHA256":  "92F56F0C86F77DED01E1B1649468F7B410619A01A2A5579C92624E88B4C7CCEF"
+    },
+    {
+        "File":  "independent-results.json",
+        "SHA256":  "3E47A24D6F270007DE2CB1DD9E327D10AACF90FD26BF8CD17EBFE300E2F51E40"
+    },
+    {
+        "File":  "input-integrity.json",
+        "SHA256":  "98E08C93EDEA3EE05542902519767AB2AE134D9D74AF69BD1796D2C5255146B8"
+    },
+    {
+        "File":  "inputs-before.json",
+        "SHA256":  "8AE0E92C267B8E141D5930B6B6DC68F4B2A22ECBACE18C8F08D4FA1FFFDDC642"
+    },
+    {
+        "File":  "invalid-root-file.json",
+        "SHA256":  "F1843B828C6CF55F32FB9E939D057429B40C474EEE9A8D8765355A4E4305C306"
+    },
+    {
+        "File":  "invalid-root-relative.json",
+        "SHA256":  "0154D64D5A1FB86DD41271284D764CB179B5D8B623F94E37B367FD896BF132DE"
+    },
+    {
+        "File":  "invalid-root-volume.json",
+        "SHA256":  "A5AC7CA4A3D5F5ECAF0F614BD26235F1683C4D975A140D626936A9DF7683A0F9"
+    },
+    {
+        "File":  "junction-destination.json",
+        "SHA256":  "C1371F3A22421D8DC50CD44F6B3442E343EABD514AE12105561AD326E3B959E0"
+    },
+    {
+        "File":  "junction-root-ancestor.json",
+        "SHA256":  "93F63502B79E4D23A9F35898522198FA3BDE99037C35823139A3F261583F4CBD"
+    },
+    {
+        "File":  "junction-source.json",
+        "SHA256":  "2F58F4EBFCB9E80A6A94F105698E6B9778C1505CDD4F6EC8E655F1E72B72066F"
+    },
+    {
+        "File":  "junction-version.json",
+        "SHA256":  "67469939DBBDABA58D56EAF5DEA41B06C6F47A02E9EF77A80EA5E268CDCD0AA4"
+    },
+    {
+        "File":  "mixed-presentations.json",
+        "SHA256":  "14D796800732A2F39A9524DC1345EB0851B7C89E0CA7A42B69CC564DBA98A748"
+    },
+    {
+        "File":  "persisted-live.json",
+        "SHA256":  "9277326FBEC5A42CC1C24D1542D89BE9865C62F2E2171107BD6AB431709D02C8"
+    },
+    {
+        "File":  "persisted-prepared.json",
+        "SHA256":  "39C93FEE26469BB2B8C0BA7B09EEACD66904D9D4737BB940D77465D95CE78D7F"
+    },
+    {
+        "File":  "probe-build.txt",
+        "SHA256":  "DE33696560285B2CC91BBDE109B311C87D23A091DB6F946066785601887479E8"
+    },
+    {
+        "File":  "probe-restore.txt",
+        "SHA256":  "F2755978F247AA68400C0D7EEBE6AAAA862A576978CAEFEE642C2CAB2DADC3BE"
+    },
+    {
+        "File":  "protected-same-day.json",
+        "SHA256":  "8C083A8D348EFE4E381AE3E829D35D78FB0DA9B061BEF33A8A9CDAB38030417F"
+    },
+    {
+        "File":  "qa001.trx",
+        "SHA256":  "8A213CDC76BAC8BF238EA6B78F9492D37D33C0F7EA87DEC35F7AD3E2CB3F0DA2"
+    },
+    {
+        "File":  "qa001.txt",
+        "SHA256":  "F2007C21A40F360B156D9F5C0B9BE2E5A849A4BD296716F3ECA2C5BEF457BFFF"
+    },
+    {
+        "File":  "qa002.trx",
+        "SHA256":  "751FCE4710545E991C2EB2D9D1A2E725E4AA5FB5598F83B9CC94DEB5E831DB22"
+    },
+    {
+        "File":  "qa002.txt",
+        "SHA256":  "50D100901C0C9E7047378E0FB348DF9E3F7DF262341110E3AB4AE3F5B064026C"
+    },
+    {
+        "File":  "qa006.trx",
+        "SHA256":  "F972C631ECDA0A0283DF764E309B09576D0A677D1CBD9FDA74037517C2FCA8CF"
+    },
+    {
+        "File":  "qa006.txt",
+        "SHA256":  "3298CE0D75C1F66E1999BE7002AEAFD99613E757F77B70ACAB7E7F4B85987F96"
+    },
+    {
+        "File":  "second-version-unsafe.json",
+        "SHA256":  "9CF5630C427335FC13095DE6393008EE43BA21F48E1D719D3933B434E8CBB949"
+    },
+    {
+        "File":  "skipped-tests.json",
+        "SHA256":  "0A12C7D0925DAB5FC4AD30C17BD92530953DC7D53032585B07AEFB8A85C38736"
+    },
+    {
+        "File":  "source-absolute.json",
+        "SHA256":  "52FD586A3CCC4D49E8A1B0033162DED773D12507E88232CA561C54FCB29FF8DB"
+    },
+    {
+        "File":  "source-contained-parent.json",
+        "SHA256":  "4D28B0FA1565E7B8A290B6D7544221A4F0C76720CB2EB78691664FA745CF269B"
+    },
+    {
+        "File":  "source-drive-relative.json",
+        "SHA256":  "439584DE18505F3B96B66284F9921711FB00DF1064D6FCED8966537B4E6AD7AC"
+    },
+    {
+        "File":  "source-parent.json",
+        "SHA256":  "A5F1F0B7936345BA18D7B45F1D40F04F6DA1EC18A9CE39F2B8F8FBE2EDE0B7AA"
+    },
+    {
+        "File":  "source-root.json",
+        "SHA256":  "7CEDF035576D68DB2F3FE6EE46B8BADCB27097E940FAC73C668726E261E6420C"
+    },
+    {
+        "File":  "source-unc.json",
+        "SHA256":  "8DC5964D6DBEF59E513B4F000DE0789B8BC553413DEC07C143FE8FA15FED1CFF"
+    },
+    {
+        "File":  "stale-persisted-live.json",
+        "SHA256":  "496E1F5FC04ABE770E596B6E0FD0AD02F7D4AF1474A488A4AA80CC9E231BF07A"
+    },
+    {
+        "File":  "test-summary.json",
+        "SHA256":  "B86BBC8B660A4FEA8979F9FE0D4C8A72864B60B17E51D48D49E7D903B32A6EC3"
+    },
+    {
+        "File":  "tracked-cleared-persisted-prepared.json",
+        "SHA256":  "044EBD94E393D8AEA04C7F2FA240BB9F4A3E448E0F21A37DECA73EC9298D6164"
+    },
+    {
+        "File":  "tracked-live.json",
+        "SHA256":  "9FCBAFA436470A96AFE449271C54E7CDFDC201112A3069F0725ECBBE195DF685"
+    },
+    {
+        "File":  "tracked-prepared.json",
+        "SHA256":  "67559AA50F3D97585FFF7FB92625D836DCD38E1E8BDCF0D7B67DCF05ED17C268"
+    },
+    {
+        "File":  "unsaved-new-protected-version.json",
+        "SHA256":  "B76830FF107346084093E67D9323799028B583A9FC4FFF7EA50070C5AA2AF384"
+    },
+    {
+        "File":  "valid-max-day.json",
+        "SHA256":  "EAFB5D22502B0A224753B1DF63EAF1BB7359150E98258728A7D73DE85720B3C7"
+    },
+    {
+        "File":  "valid-move.json",
+        "SHA256":  "EB2E9DFB8FAD8A792BF2B3ECD6881A0A2C2467496247F56AC2E683DD27B9D467"
+    },
+    {
+        "File":  "valid-noop.json",
+        "SHA256":  "D6004DBDD4D639FC2F90B085E0378E6244E0F679A661DAEEE9FA8EF5D0BD070C"
+    },
+    {
+        "File":  "version-absolute.json",
+        "SHA256":  "2EFCCFBD00A3D238C3309B1611E84176BF097A2F3A5D47E49F91156619F76FCA"
+    },
+    {
+        "File":  "version-ads.json",
+        "SHA256":  "9330C5951B818E7DCE1D9A01F522BD6B9609C301162CC4DA4FEB1761071C5290"
+    },
+    {
+        "File":  "version-parent.json",
+        "SHA256":  "483605E3C661E0CAF13F9D05244DD5E877DE0763279B6D1CAA43D45A0DB37C07"
+    },
+    {
+        "File":  "version-sibling-prefix.json",
+        "SHA256":  "470C3201BC78C0F027302876ADD2F4F84FDDE303A25125550940AC86B359B280"
+    },
+    {
+        "File":  "version-unc.json",
+        "SHA256":  "E0921ED38A8851B456E2424B31BAB6AE5B63C082CC59D523DC7D706FD7926575"
+    },
+    {
+        "File":  "worktree-after.txt",
+        "SHA256":  "115BA8700A5D0F67D9BAB3A20107B6F30B3C36E339A80BB2C5DFFD9BDF878DCE"
+    }
+]

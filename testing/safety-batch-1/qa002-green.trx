@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f0fb7a81-a694-4607-8ac3-2a0dc61606fe" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-03 14:10:02" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T14:10:02.7905510+02:00" queuing="2026-12-03T14:10:02.7905517+02:00" start="2026-12-03T14:09:54.9612664+02:00" finish="2026-12-03T14:10:06.6658324+02:00" />
+  <TestSettings name="default" id="9f754f16-ef1b-48af-bab8-3f1b281ee616">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-03_14_10_02" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4a68e547-9cf4-42ca-84eb-8e12da9f0e94" testId="ce367267-bd55-a78f-7172-3fec9276681b" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;contained-parent&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:05.5857270" startTime="2026-12-03T14:10:02.7225906+02:00" endTime="2026-12-03T14:10:02.7226400+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a68e547-9cf4-42ca-84eb-8e12da9f0e94" />
+    <UnitTestResult executionId="84314516-7402-4415-b621-7716947fa2ac" testId="f5ce53be-9daa-f090-deff-aeade0bfd4dd" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;absolute&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2251252" startTime="2026-12-03T14:10:02.9467068+02:00" endTime="2026-12-03T14:10:02.9467072+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="84314516-7402-4415-b621-7716947fa2ac" />
+    <UnitTestResult executionId="b263973a-1a41-4bbf-8914-98baccf01b6b" testId="e0541948-d9b8-c58e-bbde-b82fbd160466" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;sibling-prefix&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2104584" startTime="2026-12-03T14:10:04.2884856+02:00" endTime="2026-12-03T14:10:04.2884860+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b263973a-1a41-4bbf-8914-98baccf01b6b" />
+    <UnitTestResult executionId="2014e3b9-9301-40e4-a592-ecbacbea03f4" testId="f17258bb-3f68-30f4-5eee-5a349ae175ac" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;version&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.3200273" startTime="2026-12-03T14:10:05.6447865+02:00" endTime="2026-12-03T14:10:05.6447869+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2014e3b9-9301-40e4-a592-ecbacbea03f4" />
+    <UnitTestResult executionId="67c6cbbc-34f7-4839-a8e5-137f7e386aa8" testId="909fa7d7-1f52-9187-205b-e0e122d8c404" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;contained-parent&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2046376" startTime="2026-12-03T14:10:04.7015265+02:00" endTime="2026-12-03T14:10:04.7015271+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67c6cbbc-34f7-4839-a8e5-137f7e386aa8" />
+    <UnitTestResult executionId="b6f0188a-db81-4dcb-83f3-e601b86a46c3" testId="636a1f69-d0d9-a734-2b51-2cff4de1915c" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;package-root&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2043038" startTime="2026-12-03T14:10:03.1510608+02:00" endTime="2026-12-03T14:10:03.1510614+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6f0188a-db81-4dcb-83f3-e601b86a46c3" />
+    <UnitTestResult executionId="4f1e8c07-e295-4b4c-b7d3-430695be3034" testId="af9ecaa2-3c8f-e406-272d-7470f6105021" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;parent&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.1956226" startTime="2026-12-03T14:10:04.8973671+02:00" endTime="2026-12-03T14:10:04.8973675+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f1e8c07-e295-4b4c-b7d3-430695be3034" />
+    <UnitTestResult executionId="fae0ccab-9924-4832-a20d-db0b868cbd98" testId="ea6f9fed-e12e-efa2-5da8-3e751bb19a55" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;folder-itself&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2079982" startTime="2026-12-03T14:10:04.4966325+02:00" endTime="2026-12-03T14:10:04.4966330+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fae0ccab-9924-4832-a20d-db0b868cbd98" />
+    <UnitTestResult executionId="cfc94a99-59a6-4ad4-9ef5-96671ab87d07" testId="c7a350d5-8811-f19a-9afd-aceabbd3eedd" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;source&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2762949" startTime="2026-12-03T14:10:05.9212797+02:00" endTime="2026-12-03T14:10:05.9212802+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cfc94a99-59a6-4ad4-9ef5-96671ab87d07" />
+    <UnitTestResult executionId="ce38d9fc-4ac2-40e2-bd52-581a5a94d83b" testId="09e45eb2-6140-c51c-2d82-e49a7e2e36d2" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Same_day_does_not_bypass_unsafe_path_validation" computerName="DESKTOP-T92CH15" duration="00:00:00.2801826" startTime="2026-12-03T14:10:03.6668943+02:00" endTime="2026-12-03T14:10:03.6668947+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce38d9fc-4ac2-40e2-bd52-581a5a94d83b" />
+    <UnitTestResult executionId="9d8ecdbb-4faf-4414-84b5-5e881140afe1" testId="838c5cd3-e986-a4d1-55fd-a52e7be6cf2d" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;destination&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2950434" startTime="2026-12-03T14:10:06.2165409+02:00" endTime="2026-12-03T14:10:06.2165413+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d8ecdbb-4faf-4414-84b5-5e881140afe1" />
+    <UnitTestResult executionId="ba21b266-da85-47d1-8b4c-e1c4ee8954d4" testId="c63935a0-26e1-1752-ba81-7313577dcb64" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_All_versions_are_validated_before_mutation" computerName="DESKTOP-T92CH15" duration="00:00:00.1925696" startTime="2026-12-03T14:10:05.3245210+02:00" endTime="2026-12-03T14:10:05.3245214+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba21b266-da85-47d1-8b4c-e1c4ee8954d4" />
+    <UnitTestResult executionId="3cd8a47f-c605-4338-9614-6779faf664a1" testId="0b9a99d0-4794-afe0-89ae-3586fb2811a2" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Valid_move_preserves_bytes_ids_and_rewrites_canonical_paths" computerName="DESKTOP-T92CH15" duration="00:00:00.2341066" startTime="2026-12-03T14:10:05.1317373+02:00" endTime="2026-12-03T14:10:05.1317378+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cd8a47f-c605-4338-9614-6779faf664a1" />
+    <UnitTestResult executionId="19d47902-f821-4017-8338-f9e425caf75d" testId="5d950213-d82c-cfe6-29be-24f391d9fdef" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;package-root&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2945874" startTime="2026-12-03T14:10:06.5116512+02:00" endTime="2026-12-03T14:10:06.5116518+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19d47902-f821-4017-8338-f9e425caf75d" />
+    <UnitTestResult executionId="f56f48bb-5d5d-4396-ac2b-835ae12d62df" testId="a42d2d52-f451-a0f7-5a10-04dc1cda8cef" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Valid_same_day_is_a_no_op" computerName="DESKTOP-T92CH15" duration="00:00:00.1988785" startTime="2026-12-03T14:10:03.8659307+02:00" endTime="2026-12-03T14:10:03.8659312+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f56f48bb-5d5d-4396-ac2b-835ae12d62df" />
+    <UnitTestResult executionId="7f904327-313e-4f44-8930-d4325ed4983b" testId="0344ff22-4a97-f248-5a2f-9473bab6e069" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;absolute&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2115484" startTime="2026-12-03T14:10:04.0777849+02:00" endTime="2026-12-03T14:10:04.0777853+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f904327-313e-4f44-8930-d4325ed4983b" />
+    <UnitTestResult executionId="e0c91f58-076e-4f68-a91a-32dabfba12d9" testId="aefea48b-9c75-b454-294c-db66b2ca7496" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;parent&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.2332429" startTime="2026-12-03T14:10:03.3848241+02:00" endTime="2026-12-03T14:10:03.3848255+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0c91f58-076e-4f68-a91a-32dabfba12d9" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;contained-parent&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="909fa7d7-1f52-9187-205b-e0e122d8c404">
+      <Execution id="67c6cbbc-34f7-4839-a8e5-137f7e386aa8" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_version_is_rejected_before_moving_any_files" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;absolute&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="f5ce53be-9daa-f090-deff-aeade0bfd4dd">
+      <Execution id="84314516-7402-4415-b621-7716947fa2ac" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_source_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;version&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="f17258bb-3f68-30f4-5eee-5a349ae175ac">
+      <Execution id="2014e3b9-9301-40e4-a592-ecbacbea03f4" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Reparse_point_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;folder-itself&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="ea6f9fed-e12e-efa2-5da8-3e751bb19a55">
+      <Execution id="fae0ccab-9924-4832-a20d-db0b868cbd98" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_version_is_rejected_before_moving_any_files" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;absolute&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="0344ff22-4a97-f248-5a2f-9473bab6e069">
+      <Execution id="7f904327-313e-4f44-8930-d4325ed4983b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_version_is_rejected_before_moving_any_files" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;destination&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="838c5cd3-e986-a4d1-55fd-a52e7be6cf2d">
+      <Execution id="9d8ecdbb-4faf-4414-84b5-5e881140afe1" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Reparse_point_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Valid_move_preserves_bytes_ids_and_rewrites_canonical_paths" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="0b9a99d0-4794-afe0-89ae-3586fb2811a2">
+      <Execution id="3cd8a47f-c605-4338-9614-6779faf664a1" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Valid_move_preserves_bytes_ids_and_rewrites_canonical_paths" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;sibling-prefix&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="e0541948-d9b8-c58e-bbde-b82fbd160466">
+      <Execution id="b263973a-1a41-4bbf-8914-98baccf01b6b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_version_is_rejected_before_moving_any_files" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Valid_same_day_is_a_no_op" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="a42d2d52-f451-a0f7-5a10-04dc1cda8cef">
+      <Execution id="f56f48bb-5d5d-4396-ac2b-835ae12d62df" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Valid_same_day_is_a_no_op" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;source&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="c7a350d5-8811-f19a-9afd-aceabbd3eedd">
+      <Execution id="cfc94a99-59a6-4ad4-9ef5-96671ab87d07" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Reparse_point_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_version_is_rejected_before_moving_any_files(kind: &quot;parent&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="af9ecaa2-3c8f-e406-272d-7470f6105021">
+      <Execution id="4f1e8c07-e295-4b4c-b7d3-430695be3034" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_version_is_rejected_before_moving_any_files" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Reparse_point_is_rejected_without_mutation(location: &quot;package-root&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="5d950213-d82c-cfe6-29be-24f391d9fdef">
+      <Execution id="19d47902-f821-4017-8338-f9e425caf75d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Reparse_point_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Same_day_does_not_bypass_unsafe_path_validation" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="09e45eb2-6140-c51c-2d82-e49a7e2e36d2">
+      <Execution id="ce38d9fc-4ac2-40e2-bd52-581a5a94d83b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Same_day_does_not_bypass_unsafe_path_validation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_All_versions_are_validated_before_mutation" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="c63935a0-26e1-1752-ba81-7313577dcb64">
+      <Execution id="ba21b266-da85-47d1-8b4c-e1c4ee8954d4" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_All_versions_are_validated_before_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;contained-parent&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="ce367267-bd55-a78f-7172-3fec9276681b">
+      <Execution id="4a68e547-9cf4-42ca-84eb-8e12da9f0e94" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_source_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;package-root&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="636a1f69-d0d9-a734-2b51-2cff4de1915c">
+      <Execution id="b6f0188a-db81-4dcb-83f3-e601b86a46c3" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_source_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA002_Unsafe_source_is_rejected_without_mutation(kind: &quot;parent&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="aefea48b-9c75-b454-294c-db66b2ca7496">
+      <Execution id="e0c91f58-076e-4f68-a91a-32dabfba12d9" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA002_Unsafe_source_is_rejected_without_mutation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ce367267-bd55-a78f-7172-3fec9276681b" executionId="4a68e547-9cf4-42ca-84eb-8e12da9f0e94" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f5ce53be-9daa-f090-deff-aeade0bfd4dd" executionId="84314516-7402-4415-b621-7716947fa2ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0541948-d9b8-c58e-bbde-b82fbd160466" executionId="b263973a-1a41-4bbf-8914-98baccf01b6b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f17258bb-3f68-30f4-5eee-5a349ae175ac" executionId="2014e3b9-9301-40e4-a592-ecbacbea03f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="909fa7d7-1f52-9187-205b-e0e122d8c404" executionId="67c6cbbc-34f7-4839-a8e5-137f7e386aa8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="636a1f69-d0d9-a734-2b51-2cff4de1915c" executionId="b6f0188a-db81-4dcb-83f3-e601b86a46c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af9ecaa2-3c8f-e406-272d-7470f6105021" executionId="4f1e8c07-e295-4b4c-b7d3-430695be3034" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea6f9fed-e12e-efa2-5da8-3e751bb19a55" executionId="fae0ccab-9924-4832-a20d-db0b868cbd98" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c7a350d5-8811-f19a-9afd-aceabbd3eedd" executionId="cfc94a99-59a6-4ad4-9ef5-96671ab87d07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09e45eb2-6140-c51c-2d82-e49a7e2e36d2" executionId="ce38d9fc-4ac2-40e2-bd52-581a5a94d83b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="838c5cd3-e986-a4d1-55fd-a52e7be6cf2d" executionId="9d8ecdbb-4faf-4414-84b5-5e881140afe1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c63935a0-26e1-1752-ba81-7313577dcb64" executionId="ba21b266-da85-47d1-8b4c-e1c4ee8954d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b9a99d0-4794-afe0-89ae-3586fb2811a2" executionId="3cd8a47f-c605-4338-9614-6779faf664a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d950213-d82c-cfe6-29be-24f391d9fdef" executionId="19d47902-f821-4017-8338-f9e425caf75d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a42d2d52-f451-a0f7-5a10-04dc1cda8cef" executionId="f56f48bb-5d5d-4396-ac2b-835ae12d62df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0344ff22-4a97-f248-5a2f-9473bab6e069" executionId="7f904327-313e-4f44-8930-d4325ed4983b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aefea48b-9c75-b454-294c-db66b2ca7496" executionId="e0c91f58-076e-4f68-a91a-32dabfba12d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="17" executed="17" passed="17" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.45]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.47]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:09.99]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

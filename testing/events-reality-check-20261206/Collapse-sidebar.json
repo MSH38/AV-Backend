@@ -1,0 +1,248 @@
+[
+    {
+        "name":  "",
+        "type":  "ControlType.Image",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Expand sidebar",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Operator profile",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "MA",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Workspace",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Egypt Innovation Summit 2026",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Egypt Innovation Summit 2026",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Grand Ballroom",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Grand Ballroom",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Online",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Online",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Notifications",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Help",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "User profile",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    },
+    {
+        "name":  "Search and open an event from the AV System API.",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false
+    }
+]

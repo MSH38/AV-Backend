@@ -1,0 +1,86 @@
+[
+    {
+        "name":  "Name",
+        "id":  "System.ItemNameDisplay"
+    },
+    {
+        "name":  "Date modified",
+        "id":  "System.DateModified"
+    },
+    {
+        "name":  "Type",
+        "id":  "System.ItemTypeText"
+    },
+    {
+        "name":  "Size",
+        "id":  "System.Size"
+    },
+    {
+        "name":  "Name",
+        "id":  "System.ItemNameDisplay"
+    },
+    {
+        "name":  "Date modified",
+        "id":  "System.DateModified"
+    },
+    {
+        "name":  "Type",
+        "id":  "System.ItemTypeText"
+    },
+    {
+        "name":  "Size",
+        "id":  "System.Size"
+    },
+    {
+        "name":  "Name",
+        "id":  "System.ItemNameDisplay"
+    },
+    {
+        "name":  "Date modified",
+        "id":  "System.DateModified"
+    },
+    {
+        "name":  "Type",
+        "id":  "System.ItemTypeText"
+    },
+    {
+        "name":  "Size",
+        "id":  "System.Size"
+    },
+    {
+        "name":  "Name",
+        "id":  "System.ItemNameDisplay"
+    },
+    {
+        "name":  "Date modified",
+        "id":  "System.DateModified"
+    },
+    {
+        "name":  "Type",
+        "id":  "System.ItemTypeText"
+    },
+    {
+        "name":  "Size",
+        "id":  "System.Size"
+    },
+    {
+        "name":  "Name",
+        "id":  "System.ItemNameDisplay"
+    },
+    {
+        "name":  "Date modified",
+        "id":  "System.DateModified"
+    },
+    {
+        "name":  "Type",
+        "id":  "System.ItemTypeText"
+    },
+    {
+        "name":  "Size",
+        "id":  "System.Size"
+    },
+    {
+        "name":  "Search Box",
+        "id":  "SearchEditBox"
+    }
+]

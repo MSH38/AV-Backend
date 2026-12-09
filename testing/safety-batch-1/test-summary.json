@@ -1,0 +1,86 @@
+﻿[
+    {
+        "file":  "full-regression.trx",
+        "total":  "81",
+        "passed":  "77",
+        "failed":  "0",
+        "skipped":  4
+    },
+    {
+        "file":  "qa001-existing.trx",
+        "total":  "30",
+        "passed":  "30",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa001-green.trx",
+        "total":  "15",
+        "passed":  "15",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa001-red.trx",
+        "total":  "15",
+        "passed":  "6",
+        "failed":  "9",
+        "skipped":  0
+    },
+    {
+        "file":  "qa002-existing.trx",
+        "total":  "2",
+        "passed":  "2",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa002-extended-green.trx",
+        "total":  "30",
+        "passed":  "30",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa002-green.trx",
+        "total":  "17",
+        "passed":  "17",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa002-red-confirmed.trx",
+        "total":  "17",
+        "passed":  "2",
+        "failed":  "15",
+        "skipped":  0
+    },
+    {
+        "file":  "qa002-red.trx",
+        "total":  "17",
+        "passed":  "2",
+        "failed":  "15",
+        "skipped":  0
+    },
+    {
+        "file":  "qa006-existing.trx",
+        "total":  "45",
+        "passed":  "45",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa006-green.trx",
+        "total":  "13",
+        "passed":  "13",
+        "failed":  "0",
+        "skipped":  0
+    },
+    {
+        "file":  "qa006-red.trx",
+        "total":  "13",
+        "passed":  "4",
+        "failed":  "9",
+        "skipped":  0
+    }
+]

@@ -27,9 +27,13 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     private string _currentPageDescription = "Your live event, devices, and operations — at a glance.";
     private string _currentPageKey = "overview";
 
-    public ShellViewModel(AvOperatorViewModel avOperator)
+    public ShellViewModel(AvOperatorViewModel avOperator, AVSystem.Core.Events.EventCatalogWorkspace? events = null)
     {
         AvOperator = avOperator;
+        Events = events;
+        if (events != null) events.PropertyChanged += (_, e) => {
+            if (e.PropertyName == nameof(events.ActiveEvent)) PropertyChanged?.Invoke(this, new(nameof(CurrentEventText)));
+        };
         NavigateCommand = new RelayCommand(parameter => SelectPage(parameter?.ToString()));
         NavigationItems =
         [
@@ -56,10 +60,11 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     public ObservableCollection<NavigationItem> NavigationItems { get; }
     public ICommand NavigateCommand { get; }
     public AvOperatorViewModel AvOperator { get; }
+    public AVSystem.Core.Events.EventCatalogWorkspace? Events { get; }
     public string CurrentPageTitle { get => _currentPageTitle; private set => SetField(ref _currentPageTitle, value); }
     public string CurrentPageDescription { get => _currentPageDescription; private set => SetField(ref _currentPageDescription, value); }
     public string CurrentPageKey { get => _currentPageKey; private set => SetField(ref _currentPageKey, value); }
-    public string CurrentEventText => "Egypt Innovation Summit 2026";
+    public string CurrentEventText => Events?.ActiveEvent?.Name ?? "Egypt Innovation Summit 2026";
     public string ConnectionText => "Local network connected";
     public string SynchronizationText => "60% synchronized";
 

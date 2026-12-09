@@ -1,0 +1,18 @@
+[
+    {
+        "testName":  "AVSystem.Core.Tests.AvOperatorTests.Reconnection_reconciles_provisional_versions_without_overwrite",
+        "Reason":  "Blocked: provisional identity mapping and reconciliation persistence require approved contracts."
+    },
+    {
+        "testName":  "AVSystem.Core.Tests.AvOperatorTests.Cloud_upload_then_independent_podium_verification_end_to_end",
+        "Reason":  "Blocked: Cloud upload, identity, R2 and independent podium receiver contracts are not implemented."
+    },
+    {
+        "testName":  "AVSystem.Core.Tests.AvOperatorTests.Offline_LAN_transfer_interruption_and_retry_end_to_end",
+        "Reason":  "Blocked: secure LAN protocol, offline authorization and durable transfer journal require approval."
+    },
+    {
+        "testName":  "AVSystem.Core.Tests.AvOperatorTests.Transfer_history_and_operator_attribution_survive_restart",
+        "Reason":  "Blocked: attributed transfer/audit persistence and restart integration are not implemented."
+    }
+]

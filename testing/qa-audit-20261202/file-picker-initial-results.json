@@ -1,0 +1,31 @@
+﻿[
+    {
+        "id":  "NFILE01",
+        "test":  "Cancel actual owned common dialog",
+        "assertion":  "PASS",
+        "detail":  "Cancellation confirmed via native IDCANCEL.",
+        "utc":  "2026-12-02T15:05:36.6441518Z"
+    },
+    {
+        "id":  "NFILE02",
+        "test":  "Select QA-only fixture",
+        "assertion":  "PASS",
+        "detail":  "Existing text fixture selected; no transfer.",
+        "utc":  "2026-12-02T15:05:45.9272071Z"
+    },
+    {
+        "id":  "NFILE03",
+        "test":  "Reject non-existing QA file and retain selected path",
+        "assertion":  "FAIL",
+        "detail":  "Dialog remains",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 26\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 19",
+        "utc":  "2026-12-02T15:06:03.1481236Z"
+    },
+    {
+        "id":  "NFILE04",
+        "test":  "Selected file survives navigation only",
+        "assertion":  "PASS",
+        "detail":  "Path retained in memory; no history created.",
+        "utc":  "2026-12-02T15:06:06.4843784Z"
+    }
+]

@@ -1,0 +1,33 @@
+﻿[
+    {
+        "id":  "NFILE01",
+        "test":  "Cancel actual owned common dialog",
+        "assertion":  "FAIL",
+        "detail":  "No native button",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat Command, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 15\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 21\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 21",
+        "utc":  "2026-12-02T15:06:57.8703996Z"
+    },
+    {
+        "id":  "NFILE02",
+        "test":  "Select QA-only fixture",
+        "assertion":  "FAIL",
+        "detail":  "No filename control",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat SetFilename, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 16\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 22\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 22",
+        "utc":  "2026-12-02T15:07:02.4526386Z"
+    },
+    {
+        "id":  "NFILE03",
+        "test":  "Reject non-existing QA file and retain selected path",
+        "assertion":  "FAIL",
+        "detail":  "No filename control",
+        "stack":  "at Assert, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 56\r\nat SetFilename, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 16\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 24\r\nat Check, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\native-audit.ps1: line 58\r\nat \u003cScriptBlock\u003e, D:\\Workshop\\AV-System\\AV-Backend\\testing\\qa-audit-20261202\\file-picker-native.ps1: line 23",
+        "utc":  "2026-12-02T15:07:07.3044050Z"
+    },
+    {
+        "id":  "NFILE04",
+        "test":  "Selected file survives navigation only",
+        "assertion":  "PASS",
+        "detail":  "Path retained in memory; no history created.",
+        "utc":  "2026-12-02T15:07:16.9735245Z"
+    }
+]

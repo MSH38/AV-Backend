@@ -1,0 +1,42 @@
+[
+    {
+        "test":  "Two catalog rows and truthful safety label",
+        "passed":  true
+    },
+    {
+        "test":  "Name/ID search and empty state",
+        "passed":  true
+    },
+    {
+        "test":  "Status filtering",
+        "passed":  true
+    },
+    {
+        "test":  "Open first event and source detail layout",
+        "passed":  true
+    },
+    {
+        "test":  "Day hall session navigation remains functional",
+        "passed":  true
+    },
+    {
+        "test":  "Talk schedule and presentation summary",
+        "passed":  true
+    },
+    {
+        "test":  "Switch event without data leakage",
+        "passed":  true
+    },
+    {
+        "test":  "Multiple presentations",
+        "passed":  true
+    },
+    {
+        "test":  "No-presentation session",
+        "passed":  true
+    },
+    {
+        "test":  "Context retention and refresh",
+        "passed":  true
+    }
+]

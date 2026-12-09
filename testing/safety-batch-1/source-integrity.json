@@ -1,0 +1,33 @@
+﻿{
+    "utc":  "2026-12-03T12:25:41.9885310Z",
+    "checkedSourceFiles":  50,
+    "changedSourceFiles":  [
+                               "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs",
+                               "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\EventPackageLayout.cs"
+                           ],
+    "unapprovedSourceChanges":  [
+
+                                ],
+    "changes":  [
+                    {
+                        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs",
+                        "sha256":  "57B8CB1E169EC1A838C432CD1803DADD6CEFC27BEB55BA696C9CA8F344B26B29",
+                        "SideIndicator":  "=\u003e"
+                    },
+                    {
+                        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\EventPackageLayout.cs",
+                        "sha256":  "4CBC45D90A6DE6C0AFD6398DB90784650628D1B0C1BCE19D5E6D636F6A4B411B",
+                        "SideIndicator":  "=\u003e"
+                    },
+                    {
+                        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\DoctorFolderMoveService.cs",
+                        "sha256":  "4AD5AFBC0B760E0D840ACBAF47476916CEA3C2B794007B15976A8F383348A994",
+                        "SideIndicator":  "\u003c="
+                    },
+                    {
+                        "path":  "D:\\Workshop\\AV-System\\AV-Backend\\src\\AVSystem.Infrastructure\\Persistence\\Local\\EventPackageLayout.cs",
+                        "sha256":  "C358F341700430EE4FD4546070298983FA6B5BAFE117FA41D8ACB85BC34FA3C7",
+                        "SideIndicator":  "\u003c="
+                    }
+                ]
+}

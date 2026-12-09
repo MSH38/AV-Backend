@@ -1,0 +1,162 @@
+﻿[
+    {
+        "file":  "final-build.txt",
+        "bytes":  1132,
+        "sha256":  "BB4C4E388EB2D82309512916192E549C1B77A16B1F442000C9304DE55A46B107"
+    },
+    {
+        "file":  "full-regression.trx",
+        "bytes":  120205,
+        "sha256":  "CAFD77EF365A2EA5BF6F7F1F2BC9F9D49269BDAD5C11ADDFDB5370B23A52F131"
+    },
+    {
+        "file":  "full-regression.txt",
+        "bytes":  2782,
+        "sha256":  "9AE5E2902A876F70B1DB0E0853EF232372970A245F462B6FBE2F4AE9DC5B8E51"
+    },
+    {
+        "file":  "qa001-existing.trx",
+        "bytes":  45177,
+        "sha256":  "F8E2317740528C11D4C959B34AF8F935517D3532D27A79347471873AE273EFED"
+    },
+    {
+        "file":  "qa001-existing.txt",
+        "bytes":  824,
+        "sha256":  "838AC93AFB4D75AC858EFE6408173851F09C2AC49CE3C6CAED8FC94B218AE9A5"
+    },
+    {
+        "file":  "qa001-green.trx",
+        "bytes":  23328,
+        "sha256":  "FFD3B49D6F52FBC09B6411F45F4F76AD648CD66A24071645E929133E0E693BEB"
+    },
+    {
+        "file":  "qa001-green.txt",
+        "bytes":  1552,
+        "sha256":  "4501999ED4111B7BEB896B02C51395AC16918E53E586FBA001AB71B6067B2F73"
+    },
+    {
+        "file":  "qa001-red.trx",
+        "bytes":  48464,
+        "sha256":  "2FD0034B6D40B0783ABBD1CC002148DA8DAE467F944DFFFAFE0E286B9167E751"
+    },
+    {
+        "file":  "qa001-red.txt",
+        "bytes":  22308,
+        "sha256":  "2BD745EA1D08893A8154E0E5F26F051F2404CF3D5F501EA3B770C0D3DDADCCAD"
+    },
+    {
+        "file":  "qa002-existing.trx",
+        "bytes":  4426,
+        "sha256":  "86F0CE9E917B0014D5D1B28A6440B200C9993228885F756D3E36E0397688014E"
+    },
+    {
+        "file":  "qa002-existing.txt",
+        "bytes":  822,
+        "sha256":  "B661E8F9C6156DCB642F82D1370889A6F121F578FD408D38586575D52227EEF4"
+    },
+    {
+        "file":  "qa002-extended-green.trx",
+        "bytes":  45177,
+        "sha256":  "53F653600447634C93BDA8C8B75BD5D344B2CE74531990940FBAF7A599829FFF"
+    },
+    {
+        "file":  "qa002-extended-green.txt",
+        "bytes":  1572,
+        "sha256":  "6F97A096E606BA240BB68E9D3C3147B46FABD1D7D13602759B22FA34BE70F785"
+    },
+    {
+        "file":  "qa002-green.trx",
+        "bytes":  26143,
+        "sha256":  "3FAC8BA51957411B55544CDE4920984D2A7EEAAD9BDEB88CBAEE9C0DA9EAE984"
+    },
+    {
+        "file":  "qa002-green.txt",
+        "bytes":  1552,
+        "sha256":  "4D525E6A9572989DA6B991A5B81D694DA7F14D3499C22DF1D8161A1FB32CA203"
+    },
+    {
+        "file":  "qa002-red.trx",
+        "bytes":  66567,
+        "sha256":  "E6B93EA26CFC3B58244836CC7A2AEB74D182B969B567510C0E026F0B6480218A"
+    },
+    {
+        "file":  "qa002-red.txt",
+        "bytes":  33886,
+        "sha256":  "E2383654A633EF4A960C13D4352B17CDB85A2A38D74B25B87708FC1ABC3B7A94"
+    },
+    {
+        "file":  "qa002-red-build.txt",
+        "bytes":  3626,
+        "sha256":  "7096C12F2120AF105C0F89A241C6C10B963E7E925397D6160DAAF937C42D5A57"
+    },
+    {
+        "file":  "qa002-red-confirmed.trx",
+        "bytes":  67739,
+        "sha256":  "CEC783CE67A81D95899D6808610F5F96D480F4161FCB82D974C66BF61410040A"
+    },
+    {
+        "file":  "qa002-red-confirmed.txt",
+        "bytes":  35554,
+        "sha256":  "E7F669C48861583F0267A2489FA6F5D85B167FFDD7EA0BF5F5DCF55ED06C59F3"
+    },
+    {
+        "file":  "qa006-existing.trx",
+        "bytes":  66847,
+        "sha256":  "1145EE23738E0F6DD25C8EB18E8AC20BDEEC79C6F92C191CBC1E93664788271F"
+    },
+    {
+        "file":  "qa006-existing.txt",
+        "bytes":  824,
+        "sha256":  "E304160FEAA0B4E9E597F47B4A42924B6384B47022891A42EF1D65A6D818281B"
+    },
+    {
+        "file":  "qa006-green.trx",
+        "bytes":  20072,
+        "sha256":  "F01BCBB8A404B704BCFE03891044EB47384FF619AB3B2B87CC1FE922B0602527"
+    },
+    {
+        "file":  "qa006-green.txt",
+        "bytes":  1552,
+        "sha256":  "C76010D0D5F814535A503831E05C81430DC82C78972C980A4436AB1E06BF5AE2"
+    },
+    {
+        "file":  "qa006-red.trx",
+        "bytes":  43039,
+        "sha256":  "AA440BA97A9A8334A3F320E32CBB87273D5C4DE50FD86359D1655E6BA8DD4F94"
+    },
+    {
+        "file":  "qa006-red.txt",
+        "bytes":  20406,
+        "sha256":  "FB6EDB0341EA64FFEF2A1D2CDA2AC714D95D30D53EAD99C18108C872A6A16045"
+    },
+    {
+        "file":  "README.md",
+        "bytes":  4418,
+        "sha256":  "D3D6418B9EF7109169B7FA39F419DB7CFF5FECD56B11AF6011A76E317A60D7EE"
+    },
+    {
+        "file":  "retained-fixtures.json",
+        "bytes":  52468,
+        "sha256":  "F960B5C0753E06604BB2872952A423E123F37B4B17E62841AB3D4EB09F13AF27"
+    },
+    {
+        "file":  "source-before.json",
+        "bytes":  10935,
+        "sha256":  "F7F47313A0D71FC99E891BB77A737FB69F623AECBE3C3A6B1977FE56C0D3E5B6"
+    },
+    {
+        "file":  "source-integrity.json",
+        "bytes":  1959,
+        "sha256":  "E55927C84D7E614DF471C8D3419F3B5ED9A5F61B021C2F87B3243502BE70DB58"
+    },
+    {
+        "file":  "test-summary.json",
+        "bytes":  1840,
+        "sha256":  "6DEFD91508932F764A7A708A58E6CEBB83ABB21D992C627408B63520459BA66B"
+    },
+    {
+        "file":  "Verification-Report.md",
+        "bytes":  11056,
+        "sha256":  "30ADE418A775CBFAD9742B7DFD6D5BEDE12414365D60D9E3AA9D413FCC43CBAC"
+    }
+]

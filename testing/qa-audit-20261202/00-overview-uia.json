@@ -5,10 +5,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -36,
-        "y":  -93,
-        "width":  289,
-        "height":  117,
+        "x":  296,
+        "y":  179,
+        "width":  193,
+        "height":  78,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -19,10 +19,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  14,
-        "y":  72,
-        "width":  122,
-        "height":  25,
+        "x":  330,
+        "y":  289,
+        "width":  82,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -33,10 +33,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -19,
-        "y":  109,
-        "width":  254,
-        "height":  20,
+        "x":  308,
+        "y":  313,
+        "width":  170,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -47,10 +47,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -4,
-        "y":  141,
-        "width":  157,
-        "height":  20,
+        "x":  318,
+        "y":  335,
+        "width":  105,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -61,10 +61,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -40,
-        "y":  810,
-        "width":  261,
-        "height":  20,
+        "x":  294,
+        "y":  901,
+        "width":  174,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -75,10 +75,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  221,
-        "y":  802,
-        "width":  36,
-        "height":  36,
+        "x":  468,
+        "y":  896,
+        "width":  24,
+        "height":  24,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -90,10 +90,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -40,
-        "y":  862,
-        "width":  297,
-        "height":  72,
+        "x":  294,
+        "y":  936,
+        "width":  198,
+        "height":  48,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -105,10 +105,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -24,
-        "y":  879,
-        "width":  39,
-        "height":  38,
+        "x":  305,
+        "y":  947,
+        "width":  26,
+        "height":  26,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -119,10 +119,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  44,
-        "y":  862,
-        "width":  139,
-        "height":  25,
+        "x":  350,
+        "y":  936,
+        "width":  93,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -133,10 +133,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  44,
-        "y":  893,
-        "width":  139,
-        "height":  20,
+        "x":  350,
+        "y":  956,
+        "width":  93,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -147,10 +147,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -61,
-        "y":  208,
-        "width":  339,
-        "height":  547,
+        "x":  280,
+        "y":  380,
+        "width":  226,
+        "height":  485,
         "patterns":  [
                          "ScrollPatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -162,10 +162,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  255,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  412,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -177,10 +177,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  270,
-        "width":  79,
-        "height":  27,
+        "x":  333,
+        "y":  422,
+        "width":  52,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -191,10 +191,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  315,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  452,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -206,10 +206,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  330,
-        "width":  58,
-        "height":  27,
+        "x":  333,
+        "y":  462,
+        "width":  39,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -220,10 +220,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  375,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  492,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -235,10 +235,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  390,
-        "width":  102,
-        "height":  27,
+        "x":  333,
+        "y":  502,
+        "width":  68,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -249,10 +249,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  435,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  532,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -264,10 +264,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  450,
-        "width":  65,
-        "height":  27,
+        "x":  333,
+        "y":  542,
+        "width":  43,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -278,10 +278,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  495,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  572,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -293,10 +293,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  510,
-        "width":  121,
-        "height":  27,
+        "x":  333,
+        "y":  582,
+        "width":  81,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -307,10 +307,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  555,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  612,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -322,10 +322,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  570,
-        "width":  79,
-        "height":  27,
+        "x":  333,
+        "y":  622,
+        "width":  53,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -336,10 +336,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  659,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  682,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -351,10 +351,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  674,
-        "width":  67,
-        "height":  27,
+        "x":  333,
+        "y":  692,
+        "width":  45,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -365,10 +365,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  719,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  722,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -380,10 +380,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  734,
-        "width":  139,
-        "height":  27,
+        "x":  333,
+        "y":  732,
+        "width":  93,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -394,10 +394,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  207,
-        "y":  737,
-        "width":  9,
-        "height":  22,
+        "x":  459,
+        "y":  733,
+        "width":  6,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -408,10 +408,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  779,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  762,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -423,10 +423,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  794,
-        "width":  89,
-        "height":  27,
+        "x":  333,
+        "y":  772,
+        "width":  59,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -437,10 +437,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  210,
-        "y":  797,
-        "width":  6,
-        "height":  22,
+        "x":  461,
+        "y":  773,
+        "width":  4,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -451,10 +451,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  839,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  802,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -466,10 +466,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  854,
-        "width":  126,
-        "height":  27,
+        "x":  333,
+        "y":  812,
+        "width":  84,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -480,10 +480,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  899,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  842,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -495,10 +495,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  914,
-        "width":  121,
-        "height":  27,
+        "x":  333,
+        "y":  852,
+        "width":  81,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -509,10 +509,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  959,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  882,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -524,10 +524,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  974,
-        "width":  79,
-        "height":  27,
+        "x":  333,
+        "y":  892,
+        "width":  53,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -538,10 +538,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  1063,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  952,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -553,10 +553,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  1078,
-        "width":  80,
-        "height":  27,
+        "x":  333,
+        "y":  962,
+        "width":  54,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -567,10 +567,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  1123,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  992,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -582,10 +582,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  1138,
-        "width":  116,
-        "height":  27,
+        "x":  333,
+        "y":  1002,
+        "width":  77,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -596,10 +596,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  1183,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  1032,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -611,10 +611,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  1198,
-        "width":  72,
-        "height":  27,
+        "x":  333,
+        "y":  1042,
+        "width":  48,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -625,10 +625,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  -43,
-        "y":  1287,
-        "width":  288,
-        "height":  57,
+        "x":  292,
+        "y":  1102,
+        "width":  192,
+        "height":  38,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -640,10 +640,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  19,
-        "y":  1302,
-        "width":  102,
-        "height":  27,
+        "x":  333,
+        "y":  1112,
+        "width":  68,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -654,10 +654,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "VerticalScrollBar",
-        "x":  263,
-        "y":  208,
-        "width":  15,
-        "height":  547,
+        "x":  496,
+        "y":  380,
+        "width":  10,
+        "height":  485,
         "patterns":  [
                          "RangeValuePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -669,10 +669,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "LineUp",
-        "x":  263,
-        "y":  208,
-        "width":  15,
-        "height":  24,
+        "x":  496,
+        "y":  380,
+        "width":  10,
+        "height":  16,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -684,10 +684,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "LineDown",
-        "x":  263,
-        "y":  731,
-        "width":  15,
-        "height":  24,
+        "x":  496,
+        "y":  849,
+        "width":  10,
+        "height":  16,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -714,10 +714,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  263,
-        "y":  232,
-        "width":  15,
-        "height":  240,
+        "x":  496,
+        "y":  396,
+        "width":  10,
+        "height":  289,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -728,10 +728,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "PageDown",
-        "x":  263,
-        "y":  472,
-        "width":  15,
-        "height":  259,
+        "x":  496,
+        "y":  685,
+        "width":  10,
+        "height":  164,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -743,10 +743,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  278,
-        "y":  -95,
-        "width":  1585,
-        "height":  1050,
+        "x":  506,
+        "y":  178,
+        "width":  1134,
+        "height":  820,
         "patterns":  [
                          "ScrollPatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -758,10 +758,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  323,
-        "y":  -61,
-        "width":  100,
-        "height":  29,
+        "x":  536,
+        "y":  200,
+        "width":  66,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -772,10 +772,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  471,
-        "y":  -61,
-        "width":  86,
-        "height":  29,
+        "x":  634,
+        "y":  200,
+        "width":  57,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -786,10 +786,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  850,
-        "y":  -70,
-        "width":  315,
-        "height":  48,
+        "x":  965,
+        "y":  194,
+        "width":  210,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -801,10 +801,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  854,
-        "y":  -60,
-        "width":  284,
-        "height":  29,
+        "x":  967,
+        "y":  200,
+        "width":  190,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -815,10 +815,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1227,
-        "y":  -70,
-        "width":  162,
-        "height":  48,
+        "x":  1216,
+        "y":  194,
+        "width":  108,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -830,10 +830,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1231,
-        "y":  -60,
-        "width":  131,
-        "height":  27,
+        "x":  1219,
+        "y":  201,
+        "width":  87,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -844,10 +844,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1419,
-        "y":  -70,
-        "width":  93,
-        "height":  48,
+        "x":  1344,
+        "y":  194,
+        "width":  62,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -859,10 +859,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1461,
-        "y":  -57,
-        "width":  45,
-        "height":  22,
+        "x":  1372,
+        "y":  202,
+        "width":  30,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -873,10 +873,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1574,
-        "y":  -73,
-        "width":  54,
-        "height":  54,
+        "x":  1447,
+        "y":  192,
+        "width":  36,
+        "height":  36,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -888,10 +888,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1658,
-        "y":  -73,
-        "width":  54,
-        "height":  54,
+        "x":  1503,
+        "y":  192,
+        "width":  36,
+        "height":  36,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -903,10 +903,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1742,
-        "y":  -73,
-        "width":  54,
-        "height":  54,
+        "x":  1559,
+        "y":  192,
+        "width":  36,
+        "height":  36,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -918,10 +918,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  323,
-        "y":  34,
-        "width":  865,
-        "height":  51,
+        "x":  536,
+        "y":  264,
+        "width":  654,
+        "height":  34,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -932,10 +932,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  323,
-        "y":  92,
-        "width":  865,
-        "height":  27,
+        "x":  536,
+        "y":  303,
+        "width":  654,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -946,10 +946,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1215,
-        "y":  66,
-        "width":  125,
-        "height":  22,
+        "x":  1208,
+        "y":  284,
+        "width":  83,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -960,10 +960,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1352,
-        "y":  53,
-        "width":  218,
-        "height":  48,
+        "x":  1299,
+        "y":  276,
+        "width":  145,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -975,10 +975,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1408,
-        "y":  63,
-        "width":  142,
-        "height":  27,
+        "x":  1336,
+        "y":  283,
+        "width":  95,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -989,10 +989,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1582,
-        "y":  53,
-        "width":  214,
-        "height":  48,
+        "x":  1452,
+        "y":  276,
+        "width":  143,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1004,10 +1004,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1636,
-        "y":  63,
-        "width":  142,
-        "height":  27,
+        "x":  1488,
+        "y":  283,
+        "width":  95,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1018,10 +1018,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  354,
-        "y":  169,
-        "width":  408,
-        "height":  40,
+        "x":  557,
+        "y":  353,
+        "width":  272,
+        "height":  27,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1032,10 +1032,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  806,
-        "y":  177,
-        "width":  30,
-        "height":  24,
+        "x":  858,
+        "y":  358,
+        "width":  20,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1046,10 +1046,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  380,
-        "y":  221,
-        "width":  206,
-        "height":  25,
+        "x":  574,
+        "y":  388,
+        "width":  137,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1060,10 +1060,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  636,
-        "y":  221,
-        "width":  94,
-        "height":  25,
+        "x":  744,
+        "y":  388,
+        "width":  63,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1074,10 +1074,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  780,
-        "y":  221,
-        "width":  116,
-        "height":  25,
+        "x":  840,
+        "y":  388,
+        "width":  77,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1088,10 +1088,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  946,
-        "y":  221,
-        "width":  111,
-        "height":  25,
+        "x":  950,
+        "y":  388,
+        "width":  74,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1102,10 +1102,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1586,
-        "y":  184,
-        "width":  181,
-        "height":  48,
+        "x":  1455,
+        "y":  363,
+        "width":  121,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1117,10 +1117,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1604,
-        "y":  194,
-        "width":  109,
-        "height":  27,
+        "x":  1467,
+        "y":  370,
+        "width":  73,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1131,10 +1131,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  429,
-        "y":  311,
-        "width":  216,
-        "height":  25,
+        "x":  606,
+        "y":  447,
+        "width":  165,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1145,10 +1145,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  429,
-        "y":  336,
-        "width":  216,
-        "height":  43,
+        "x":  606,
+        "y":  463,
+        "width":  165,
+        "height":  28,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1159,10 +1159,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  429,
-        "y":  382,
-        "width":  216,
-        "height":  22,
+        "x":  606,
+        "y":  493,
+        "width":  165,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1173,10 +1173,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  803,
-        "y":  311,
-        "width":  216,
-        "height":  25,
+        "x":  875,
+        "y":  447,
+        "width":  165,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1187,10 +1187,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  803,
-        "y":  336,
-        "width":  216,
-        "height":  43,
+        "x":  875,
+        "y":  463,
+        "width":  165,
+        "height":  28,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1201,10 +1201,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  803,
-        "y":  382,
-        "width":  216,
-        "height":  22,
+        "x":  875,
+        "y":  493,
+        "width":  165,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1215,10 +1215,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1177,
-        "y":  311,
-        "width":  216,
-        "height":  25,
+        "x":  1144,
+        "y":  447,
+        "width":  164,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1229,10 +1229,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1177,
-        "y":  336,
-        "width":  216,
-        "height":  43,
+        "x":  1144,
+        "y":  463,
+        "width":  164,
+        "height":  28,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1243,10 +1243,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1177,
-        "y":  382,
-        "width":  216,
-        "height":  22,
+        "x":  1144,
+        "y":  493,
+        "width":  164,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1257,10 +1257,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1551,
-        "y":  311,
-        "width":  216,
-        "height":  25,
+        "x":  1412,
+        "y":  447,
+        "width":  164,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1271,10 +1271,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1551,
-        "y":  336,
-        "width":  216,
-        "height":  43,
+        "x":  1412,
+        "y":  463,
+        "width":  164,
+        "height":  28,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1285,10 +1285,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1551,
-        "y":  382,
-        "width":  216,
-        "height":  22,
+        "x":  1412,
+        "y":  493,
+        "width":  164,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1299,10 +1299,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  385,
-        "y":  472,
-        "width":  129,
-        "height":  29,
+        "x":  577,
+        "y":  552,
+        "width":  86,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1313,10 +1313,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1138,
-        "y":  474,
-        "width":  30,
-        "height":  24,
+        "x":  1127,
+        "y":  554,
+        "width":  20,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1327,10 +1327,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  370,
-        "y":  534,
-        "width":  30,
-        "height":  32,
+        "x":  567,
+        "y":  595,
+        "width":  20,
+        "height":  21,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1341,10 +1341,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  435,
-        "y":  517,
-        "width":  323,
-        "height":  36,
+        "x":  610,
+        "y":  583,
+        "width":  216,
+        "height":  24,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1355,10 +1355,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  435,
-        "y":  557,
-        "width":  323,
-        "height":  25,
+        "x":  610,
+        "y":  610,
+        "width":  216,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1369,10 +1369,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  355,
-        "y":  601,
-        "width":  818,
-        "height":  32,
+        "x":  557,
+        "y":  639,
+        "width":  593,
+        "height":  21,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1383,10 +1383,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  365,
-        "y":  652,
-        "width":  65,
-        "height":  24,
+        "x":  564,
+        "y":  673,
+        "width":  43,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1397,10 +1397,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  480,
-        "y":  654,
-        "width":  128,
-        "height":  22,
+        "x":  640,
+        "y":  674,
+        "width":  85,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1411,10 +1411,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  623,
-        "y":  654,
-        "width":  208,
-        "height":  22,
+        "x":  735,
+        "y":  674,
+        "width":  139,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1425,10 +1425,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  355,
-        "y":  723,
-        "width":  273,
-        "height":  22,
+        "x":  557,
+        "y":  720,
+        "width":  197,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1439,10 +1439,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  355,
-        "y":  752,
-        "width":  273,
-        "height":  27,
+        "x":  557,
+        "y":  740,
+        "width":  197,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1453,10 +1453,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  628,
-        "y":  723,
-        "width":  273,
-        "height":  22,
+        "x":  754,
+        "y":  720,
+        "width":  198,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1467,10 +1467,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  628,
-        "y":  752,
-        "width":  273,
-        "height":  27,
+        "x":  754,
+        "y":  740,
+        "width":  198,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1481,10 +1481,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  901,
-        "y":  723,
-        "width":  272,
-        "height":  22,
+        "x":  952,
+        "y":  720,
+        "width":  198,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1495,10 +1495,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  925,
-        "y":  752,
-        "width":  130,
-        "height":  27,
+        "x":  968,
+        "y":  740,
+        "width":  87,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1509,10 +1509,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  355,
-        "y":  801,
-        "width":  234,
-        "height":  48,
+        "x":  557,
+        "y":  772,
+        "width":  156,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1524,10 +1524,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  409,
-        "y":  811,
-        "width":  162,
-        "height":  27,
+        "x":  593,
+        "y":  779,
+        "width":  108,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1538,54 +1538,54 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  601,
-        "y":  801,
-        "width":  181,
-        "height":  48,
-        "patterns":  [
-                         "InvokePatternIdentifiers.Pattern",
-                         "SynchronizedInputPatternIdentifiers.Pattern"
-                     ]
-    },
-    {
-        "name":  "Podium view",
-        "type":  "ControlType.Text",
-        "enabled":  true,
-        "offscreen":  false,
-        "id":  "",
-        "x":  657,
-        "y":  811,
-        "width":  105,
-        "height":  27,
-        "patterns":  [
-                         "SynchronizedInputPatternIdentifiers.Pattern"
-                     ]
-    },
-    {
-        "name":  "Remote assist",
-        "type":  "ControlType.Button",
-        "enabled":  true,
-        "offscreen":  false,
-        "id":  "",
-        "x":  794,
-        "y":  801,
-        "width":  192,
-        "height":  48,
-        "patterns":  [
-                         "InvokePatternIdentifiers.Pattern",
-                         "SynchronizedInputPatternIdentifiers.Pattern"
-                     ]
-    },
-    {
-        "name":  "Remote assist",
-        "type":  "ControlType.Text",
-        "enabled":  true,
-        "offscreen":  false,
-        "id":  "",
-        "x":  848,
-        "y":  811,
+        "x":  721,
+        "y":  772,
         "width":  120,
-        "height":  27,
+        "height":  32,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Podium view",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  758,
+        "y":  779,
+        "width":  70,
+        "height":  18,
+        "patterns":  [
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Remote assist",
+        "type":  "ControlType.Button",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  849,
+        "y":  772,
+        "width":  128,
+        "height":  32,
+        "patterns":  [
+                         "InvokePatternIdentifiers.Pattern",
+                         "SynchronizedInputPatternIdentifiers.Pattern"
+                     ]
+    },
+    {
+        "name":  "Remote assist",
+        "type":  "ControlType.Text",
+        "enabled":  true,
+        "offscreen":  false,
+        "id":  "",
+        "x":  885,
+        "y":  779,
+        "width":  80,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1596,10 +1596,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  351,
-        "y":  954,
-        "width":  56,
-        "height":  20,
+        "x":  554,
+        "y":  873,
+        "width":  37,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1610,10 +1610,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  446,
-        "y":  951,
-        "width":  27,
-        "height":  27,
+        "x":  617,
+        "y":  871,
+        "width":  18,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1624,10 +1624,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  512,
-        "y":  914,
-        "width":  320,
-        "height":  27,
+        "x":  661,
+        "y":  847,
+        "width":  213,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1638,10 +1638,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  512,
-        "y":  947,
-        "width":  320,
-        "height":  22,
+        "x":  661,
+        "y":  869,
+        "width":  213,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1652,10 +1652,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  538,
-        "y":  985,
-        "width":  93,
-        "height":  24,
+        "x":  678,
+        "y":  895,
+        "width":  62,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1666,10 +1666,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  678,
-        "y":  987,
-        "width":  94,
-        "height":  20,
+        "x":  771,
+        "y":  896,
+        "width":  63,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1680,10 +1680,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1052,
-        "y":  937,
-        "width":  48,
-        "height":  27,
+        "x":  1069,
+        "y":  862,
+        "width":  32,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1694,10 +1694,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1052,
-        "y":  970,
-        "width":  48,
-        "height":  22,
+        "x":  1069,
+        "y":  884,
+        "width":  32,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1708,10 +1708,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1124,
-        "y":  937,
-        "width":  54,
-        "height":  54,
+        "x":  1117,
+        "y":  862,
+        "width":  36,
+        "height":  36,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1723,10 +1723,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1289,
-        "y":  470,
-        "width":  94,
-        "height":  29,
+        "x":  1227,
+        "y":  551,
+        "width":  62,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1737,10 +1737,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1699,
-        "y":  472,
-        "width":  60,
-        "height":  24,
+        "x":  1531,
+        "y":  553,
+        "width":  40,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1751,10 +1751,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1379,
-        "y":  546,
-        "width":  263,
-        "height":  116,
+        "x":  1303,
+        "y":  602,
+        "width":  175,
+        "height":  78,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1765,10 +1765,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1453,
-        "y":  662,
-        "width":  115,
-        "height":  22,
+        "x":  1352,
+        "y":  680,
+        "width":  77,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1779,10 +1779,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1263,
-        "y":  730,
-        "width":  403,
-        "height":  20,
+        "x":  1210,
+        "y":  725,
+        "width":  299,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1793,10 +1793,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1666,
-        "y":  730,
-        "width":  93,
-        "height":  20,
+        "x":  1509,
+        "y":  725,
+        "width":  62,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1807,10 +1807,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1282,
-        "y":  774,
-        "width":  118,
-        "height":  48,
+        "x":  1238,
+        "y":  755,
+        "width":  78,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1822,10 +1822,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1338,
-        "y":  784,
-        "width":  42,
-        "height":  27,
+        "x":  1275,
+        "y":  762,
+        "width":  28,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1836,10 +1836,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1410,
-        "y":  774,
-        "width":  128,
-        "height":  48,
+        "x":  1323,
+        "y":  755,
+        "width":  85,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1851,10 +1851,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1466,
-        "y":  784,
-        "width":  52,
-        "height":  27,
+        "x":  1360,
+        "y":  762,
+        "width":  35,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1865,10 +1865,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1548,
-        "y":  774,
-        "width":  118,
-        "height":  48,
+        "x":  1415,
+        "y":  755,
+        "width":  78,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1880,10 +1880,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1604,
-        "y":  784,
-        "width":  42,
-        "height":  27,
+        "x":  1452,
+        "y":  762,
+        "width":  28,
+        "height":  18,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1894,10 +1894,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1676,
-        "y":  774,
-        "width":  64,
-        "height":  48,
+        "x":  1500,
+        "y":  755,
+        "width":  42,
+        "height":  32,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1909,10 +1909,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1263,
-        "y":  875,
-        "width":  156,
-        "height":  22,
+        "x":  1210,
+        "y":  822,
+        "width":  104,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1923,10 +1923,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1669,
-        "y":  875,
-        "width":  127,
-        "height":  22,
+        "x":  1510,
+        "y":  822,
+        "width":  85,
+        "height":  15,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1938,10 +1938,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1669,
-        "y":  875,
-        "width":  103,
-        "height":  22,
+        "x":  1510,
+        "y":  822,
+        "width":  69,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1952,10 +1952,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  385,
-        "y":  1080,
-        "width":  130,
-        "height":  29,
+        "x":  577,
+        "y":  957,
+        "width":  87,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1966,10 +1966,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  740,
-        "y":  1083,
-        "width":  77,
-        "height":  22,
+        "x":  843,
+        "y":  959,
+        "width":  51,
+        "height":  15,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -1981,10 +1981,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  740,
-        "y":  1083,
-        "width":  53,
-        "height":  22,
+        "x":  843,
+        "y":  959,
+        "width":  35,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -1995,10 +1995,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1146,
-        "width":  172,
-        "height":  25,
+        "x":  579,
+        "y":  1002,
+        "width":  115,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2009,10 +2009,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1176,
-        "width":  172,
-        "height":  20,
+        "x":  579,
+        "y":  1021,
+        "width":  115,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2023,10 +2023,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1200,
-        "width":  172,
-        "height":  20,
+        "x":  579,
+        "y":  1038,
+        "width":  115,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2037,10 +2037,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  725,
-        "y":  1150,
-        "width":  81,
-        "height":  24,
+        "x":  833,
+        "y":  1005,
+        "width":  54,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2051,10 +2051,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1254,
-        "width":  206,
-        "height":  25,
+        "x":  579,
+        "y":  1075,
+        "width":  138,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2065,10 +2065,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1284,
-        "width":  206,
-        "height":  20,
+        "x":  579,
+        "y":  1094,
+        "width":  138,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2079,10 +2079,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1308,
-        "width":  206,
-        "height":  20,
+        "x":  579,
+        "y":  1111,
+        "width":  138,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2093,10 +2093,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  725,
-        "y":  1258,
-        "width":  81,
-        "height":  24,
+        "x":  833,
+        "y":  1078,
+        "width":  54,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2107,10 +2107,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1362,
-        "width":  183,
-        "height":  25,
+        "x":  579,
+        "y":  1148,
+        "width":  122,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2121,10 +2121,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1392,
-        "width":  183,
-        "height":  20,
+        "x":  579,
+        "y":  1167,
+        "width":  122,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2135,10 +2135,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  388,
-        "y":  1416,
-        "width":  183,
-        "height":  20,
+        "x":  579,
+        "y":  1184,
+        "width":  122,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2149,10 +2149,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  725,
-        "y":  1366,
-        "width":  81,
-        "height":  24,
+        "x":  833,
+        "y":  1151,
+        "width":  54,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2163,10 +2163,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  932,
-        "y":  1082,
-        "width":  106,
-        "height":  29,
+        "x":  970,
+        "y":  958,
+        "width":  71,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2177,10 +2177,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1201,
-        "y":  1084,
-        "width":  81,
-        "height":  24,
+        "x":  1175,
+        "y":  960,
+        "width":  54,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2191,10 +2191,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  902,
-        "y":  1164,
-        "width":  319,
-        "height":  25,
+        "x":  950,
+        "y":  1013,
+        "width":  238,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2205,10 +2205,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1221,
-        "y":  1164,
-        "width":  66,
-        "height":  25,
+        "x":  1188,
+        "y":  1013,
+        "width":  44,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2219,10 +2219,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  902,
-        "y":  1207,
-        "width":  297,
-        "height":  25,
+        "x":  950,
+        "y":  1041,
+        "width":  223,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2233,10 +2233,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1199,
-        "y":  1207,
-        "width":  88,
-        "height":  25,
+        "x":  1173,
+        "y":  1041,
+        "width":  59,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2247,10 +2247,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  902,
-        "y":  1250,
-        "width":  256,
-        "height":  25,
+        "x":  950,
+        "y":  1069,
+        "width":  196,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2261,10 +2261,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1158,
-        "y":  1250,
-        "width":  129,
-        "height":  25,
+        "x":  1146,
+        "y":  1069,
+        "width":  86,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2275,10 +2275,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  902,
-        "y":  1293,
-        "width":  318,
-        "height":  25,
+        "x":  950,
+        "y":  1097,
+        "width":  237,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2289,10 +2289,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1220,
-        "y":  1293,
-        "width":  67,
-        "height":  25,
+        "x":  1187,
+        "y":  1097,
+        "width":  45,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2303,10 +2303,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  902,
-        "y":  1369,
-        "width":  311,
-        "height":  20,
+        "x":  950,
+        "y":  1146,
+        "width":  233,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2317,10 +2317,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1213,
-        "y":  1368,
-        "width":  74,
-        "height":  22,
+        "x":  1183,
+        "y":  1146,
+        "width":  49,
+        "height":  15,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2332,10 +2332,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1213,
-        "y":  1368,
-        "width":  50,
-        "height":  22,
+        "x":  1183,
+        "y":  1146,
+        "width":  33,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2346,10 +2346,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1408,
-        "y":  1081,
-        "width":  149,
-        "height":  29,
+        "x":  1312,
+        "y":  957,
+        "width":  99,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2360,10 +2360,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1740,
-        "y":  1080,
-        "width":  30,
-        "height":  30,
+        "x":  1558,
+        "y":  957,
+        "width":  20,
+        "height":  20,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2375,10 +2375,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1410,
-        "y":  1183,
-        "width":  94,
-        "height":  25,
+        "x":  1313,
+        "y":  1026,
+        "width":  63,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2389,10 +2389,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1697,
-        "y":  1183,
-        "width":  56,
-        "height":  24,
+        "x":  1529,
+        "y":  1026,
+        "width":  38,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2403,10 +2403,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1410,
-        "y":  1254,
-        "width":  151,
-        "height":  25,
+        "x":  1313,
+        "y":  1073,
+        "width":  101,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2417,10 +2417,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1686,
-        "y":  1254,
-        "width":  67,
-        "height":  24,
+        "x":  1522,
+        "y":  1073,
+        "width":  45,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2431,10 +2431,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1410,
-        "y":  1325,
-        "width":  114,
-        "height":  25,
+        "x":  1313,
+        "y":  1120,
+        "width":  76,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2445,10 +2445,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1697,
-        "y":  1325,
-        "width":  56,
-        "height":  24,
+        "x":  1529,
+        "y":  1120,
+        "width":  38,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2459,10 +2459,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1378,
-        "y":  1402,
-        "width":  386,
-        "height":  20,
+        "x":  1292,
+        "y":  1171,
+        "width":  282,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2473,10 +2473,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  385,
-        "y":  1500,
-        "width":  121,
-        "height":  29,
+        "x":  577,
+        "y":  1240,
+        "width":  80,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2487,10 +2487,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  865,
-        "y":  1502,
-        "width":  144,
-        "height":  24,
+        "x":  937,
+        "y":  1242,
+        "width":  96,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2501,10 +2501,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  325,
-        "y":  1552,
-        "width":  719,
-        "height":  92,
+        "x":  537,
+        "y":  1275,
+        "width":  519,
+        "height":  61,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2516,10 +2516,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  392,
-        "y":  1572,
-        "width":  403,
-        "height":  25,
+        "x":  582,
+        "y":  1288,
+        "width":  269,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2530,10 +2530,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  392,
-        "y":  1603,
-        "width":  403,
-        "height":  22,
+        "x":  582,
+        "y":  1308,
+        "width":  269,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2544,10 +2544,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  983,
-        "y":  1572,
-        "width":  34,
-        "height":  20,
+        "x":  1016,
+        "y":  1288,
+        "width":  22,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2558,10 +2558,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  325,
-        "y":  1646,
-        "width":  719,
-        "height":  92,
+        "x":  537,
+        "y":  1337,
+        "width":  519,
+        "height":  61,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2573,10 +2573,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  392,
-        "y":  1666,
-        "width":  359,
-        "height":  25,
+        "x":  582,
+        "y":  1350,
+        "width":  239,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2587,10 +2587,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  392,
-        "y":  1697,
-        "width":  359,
-        "height":  22,
+        "x":  582,
+        "y":  1370,
+        "width":  239,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2601,10 +2601,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  984,
-        "y":  1666,
-        "width":  33,
-        "height":  20,
+        "x":  1016,
+        "y":  1350,
+        "width":  22,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2615,10 +2615,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1135,
-        "y":  1498,
-        "width":  145,
-        "height":  29,
+        "x":  1116,
+        "y":  1239,
+        "width":  96,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2629,10 +2629,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1647,
-        "y":  1501,
-        "width":  123,
-        "height":  22,
+        "x":  1496,
+        "y":  1241,
+        "width":  82,
+        "height":  15,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2644,10 +2644,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1647,
-        "y":  1501,
-        "width":  99,
-        "height":  22,
+        "x":  1496,
+        "y":  1241,
+        "width":  66,
+        "height":  15,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2658,10 +2658,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1130,
-        "y":  1566,
-        "width":  425,
-        "height":  24,
+        "x":  1113,
+        "y":  1285,
+        "width":  284,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2672,10 +2672,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1130,
-        "y":  1590,
-        "width":  425,
-        "height":  29,
+        "x":  1113,
+        "y":  1301,
+        "width":  284,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2686,10 +2686,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1130,
-        "y":  1655,
-        "width":  419,
-        "height":  24,
+        "x":  1113,
+        "y":  1345,
+        "width":  279,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2700,10 +2700,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1130,
-        "y":  1679,
-        "width":  419,
-        "height":  29,
+        "x":  1113,
+        "y":  1361,
+        "width":  279,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2714,10 +2714,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1130,
-        "y":  1744,
-        "width":  417,
-        "height":  24,
+        "x":  1113,
+        "y":  1405,
+        "width":  278,
+        "height":  16,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2728,10 +2728,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1130,
-        "y":  1768,
-        "width":  417,
-        "height":  29,
+        "x":  1113,
+        "y":  1421,
+        "width":  278,
+        "height":  20,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2742,10 +2742,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  344,
-        "y":  1847,
-        "width":  237,
-        "height":  20,
+        "x":  550,
+        "y":  1474,
+        "width":  158,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2756,10 +2756,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  926,
-        "y":  1847,
-        "width":  310,
-        "height":  20,
+        "x":  976,
+        "y":  1474,
+        "width":  207,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2770,10 +2770,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1580,
-        "y":  1847,
-        "width":  216,
-        "height":  20,
+        "x":  1451,
+        "y":  1474,
+        "width":  144,
+        "height":  14,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2784,10 +2784,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "VerticalScrollBar",
-        "x":  1841,
-        "y":  -95,
-        "width":  22,
-        "height":  1050,
+        "x":  1625,
+        "y":  178,
+        "width":  15,
+        "height":  820,
         "patterns":  [
                          "RangeValuePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2799,10 +2799,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "LineUp",
-        "x":  1841,
-        "y":  -95,
-        "width":  22,
-        "height":  24,
+        "x":  1625,
+        "y":  178,
+        "width":  15,
+        "height":  16,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2814,10 +2814,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "LineDown",
-        "x":  1841,
-        "y":  931,
-        "width":  22,
-        "height":  24,
+        "x":  1625,
+        "y":  982,
+        "width":  15,
+        "height":  16,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"
@@ -2844,10 +2844,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "",
-        "x":  1841,
-        "y":  -71,
-        "width":  22,
-        "height":  528,
+        "x":  1625,
+        "y":  194,
+        "width":  15,
+        "height":  486,
         "patterns":  [
                          "SynchronizedInputPatternIdentifiers.Pattern"
                      ]
@@ -2858,10 +2858,10 @@
         "enabled":  true,
         "offscreen":  false,
         "id":  "PageDown",
-        "x":  1841,
-        "y":  457,
-        "width":  22,
-        "height":  474,
+        "x":  1625,
+        "y":  680,
+        "width":  15,
+        "height":  302,
         "patterns":  [
                          "InvokePatternIdentifiers.Pattern",
                          "SynchronizedInputPatternIdentifiers.Pattern"

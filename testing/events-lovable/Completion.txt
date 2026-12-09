@@ -1,0 +1,60 @@
+Events Lovable UI increment — 2026-12-07
+
+Product changes: modified src/AVSystem.Desktop/Views/EventsView.cs;
+added src/AVSystem.Desktop/Views/EventsDesign.cs. No other product files changed
+in this increment. Shared-shell fingerprints match the preceding increment.
+
+Reference inspected and rendered: Forntend-lovable/src/components/operations/
+events.tsx, common.tsx, src/styles.css, ui/button.tsx, both Events routes,
+and original lucide-react icon paths. Browser: localhost:5173/events.
+
+Reproduced: heading, search wrap, full-width status field (actual computed
+reference layout), event count, Event workspace panel, seven table columns,
+two-line cells, badges, per-row Open, hover/selection, empty state, detail
+heading/tabs, preparation rows, summary/readiness panels and responsive grid.
+Original Manrope 400/500/600/650/700/750/800 assets reused.
+Key source values: heading 25px/800/33.75 line height (21px mobile), toolbar
+gap 10px, search 260px/36px input, radius 6px, field padding 9px 11px/radius 5px;
+panel radius 8px, border 1px, compact heading padding 13px 16px;
+table header 10px/650/padding 13px 17px, cells 11px/padding 15px 17px;
+badge 10px/650/16px line height/padding 3px 7px/radius 4px;
+details grid 1.55:1, gap 18px (1.7:1 large), preparation padding 14px 20px.
+Browser canvas conversion of original OKLCH tokens yields foreground #1B212F,
+background #F5F7F9, muted #EEF1F4, muted text #69727F, border #DCE1E6,
+primary #005B66, accent #DAF3F4 and warning background #FFF5D8.
+
+Necessary differences: exactly two provider-owned fictional events instead of
+the reference's four demo events; Upcoming and Unavailable replace fabricated
+synchronized/health claims. Test warnings, static refresh/search controls,
+Back to events, real catalog day/hall/session/talk selectors and version summaries
+are retained. Creation, preparation completion, devices/readiness/recovery/audit
+actions remain disabled; no new dialog or operational feature was implemented.
+Search still uses the existing name/ID provider contract (the reference prompt
+mentions dates/venue, but that additional search capability is not implemented).
+Longer mock titles/hall names change auto-sized columns and require horizontal
+scrolling. Native text rasterization, scrollbars, focus and shadow rendering
+remain different from browser rendering; no pixel-perfect claim is made.
+
+Build: zero warnings/errors (build-final.txt).
+Full final suite: 98 passed, 0 failed, 4 existing integration skips
+(verified-full.trx). Catalog-focused run: 21 passed (catalog.trx).
+Final native workflow: 10 passed, 0 failed (native-results.json), PID 22800.
+Only that latest EventsLovable desktop instance remains, on Events.
+Provider, contracts, deterministic IDs, active context and both test-mode gates
+are unchanged; Core/Infrastructure loaded hashes match the previous increment.
+
+Visual verification: original list/details were rendered and captured without
+changing the reference. Comparison viewports were approximately 1265x635 CSS
+pixels at 1.5 DPR and native 1898x952 physical pixels at 144 DPI. Different
+fixtures and retained safety UI prevent a same-content pixel equality claim.
+Earlier native captures showed the layout and informed corrections, but final
+captures were blank/intermittently clipped despite successful native UIA.
+Those invalid files are explicitly prefixed invalid- and are NOT verification
+evidence. Final complete visual conformance remains unverified; inspect the
+running application manually. Reference screenshots are valid independent assets.
+
+QA files added: Verify.ps1, Reference.mjs, Capture-Fitted.ps1, this summary;
+generated native inventories/results, reference captures, invalid captures,
+TRX/build logs and shared-shell-integrity.json are in this directory.
+No Overview, sidebar/navbar, database, migration, backend, API contract,
+package, authentication, transfer or playback changes. Development stopped.

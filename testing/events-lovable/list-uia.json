@@ -1,0 +1,702 @@
+[
+    {
+        "name":  "",
+        "type":  "ControlType.Image",
+        "enabled":  true
+    },
+    {
+        "name":  "No hall authorized",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Assignments unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Identity service unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TECHNITE v1.0.0",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Collapse sidebar",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Operator profile",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "?",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Not authenticated",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "No operator role loaded",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true
+    },
+    {
+        "name":  "Workspace › Events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "No test event selected · Static test catalog only when explicitly enabled",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Create event",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Create event",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Prepare, synchronize, and operate events across your hall setups.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event search",
+        "type":  "ControlType.Edit",
+        "enabled":  true
+    },
+    {
+        "name":  "Search by event, ID, date or venue…",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Search events",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Search events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Refresh test events",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Refresh test events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event status filter",
+        "type":  "ControlType.ComboBox",
+        "enabled":  true
+    },
+    {
+        "name":  "2 events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event workspace",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Test events list",
+        "type":  "ControlType.DataGrid",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Header",
+        "enabled":  true
+    },
+    {
+        "name":  "Event",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Event",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "Date \u0026 venue",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Date \u0026 venue",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "Hall setup",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Hall setup",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "Lifecycle",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Lifecycle",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "Files",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Files",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "Health",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Health",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.HeaderItem",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }",
+        "type":  "ControlType.DataItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 0",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Technite Medical Innovation Summit 2027",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TEST-EVT-001",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 1",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "2027-03-15 – 2027-03-17",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Cairo, Egypt",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 2",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Main Hall, Hall B",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "3 days · 6 sessions",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 3",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Upcoming",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 4",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "12 presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 5",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-001, Name = Technite Medical Innovation Summit 2027, Year = 2027, StartDate = 3/15/2027, EndDate = 3/17/2027, Timezone = Africa/Cairo, Location = Cairo, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 3, HallCount = 2, SessionCount = 6, DateRange = 2027-03-15 – 2027-03-17 }, Column Display Index: 6",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Open TEST-EVT-001",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Open",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }",
+        "type":  "ControlType.DataItem",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 0",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Technite Healthcare Technology Forum 2027",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TEST-EVT-002",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 1",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "2027-05-20 – 2027-05-21",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Alexandria, Egypt",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 2",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Conference Hall A, Workshop Hall",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "2 days · 4 sessions",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 3",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Upcoming",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 4",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "7 presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 5",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Item: CatalogEvent { Id = TEST-EVT-002, Name = Technite Healthcare Technology Forum 2027, Year = 2027, StartDate = 5/20/2027, EndDate = 5/21/2027, Timezone = Africa/Cairo, Location = Alexandria, Egypt, Status = Upcoming, Days = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogDay], Halls = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogHall], Sessions = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSession], Speakers = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogSpeaker], Talks = System.Collections.Immutable.ImmutableArray`1[AVSystem.Core.Events.CatalogTalk], Duration = 2, HallCount = 2, SessionCount = 4, DateRange = 2027-05-20 – 2027-05-21 }, Column Display Index: 6",
+        "type":  "ControlType.Custom",
+        "enabled":  true
+    },
+    {
+        "name":  "Open TEST-EVT-002",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Open",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TEST DATA — STATIC API. Fictional events only. No Laravel API or official Technite data. No cloud synchronization. Podium readiness and transfers unavailable.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "2 fictional events. Static provider refreshes: 0.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    }
+]

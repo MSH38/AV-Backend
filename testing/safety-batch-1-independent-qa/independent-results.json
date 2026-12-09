@@ -1,0 +1,212 @@
+{
+  "utc": "2026-12-03T12:41:46.2234455+00:00",
+  "fixtureRoot": "C:\\Users\\Mahmoud Heikal\\AppData\\Local\\Temp\\vscode-agent-codex-sandbox-YhhYIm\\technite-independent-batch1-d53w0y5k.j3f",
+  "total": 34,
+  "failed": 0,
+  "results": [
+    {
+      "scenario": "source-parent",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "source-absolute",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "source-unc",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "source-drive-relative",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "source-contained-parent",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "source-root",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "version-parent",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "version-absolute",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "version-unc",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "version-sibling-prefix",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "version-ads",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "second-version-unsafe",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "junction-source",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected IOException; observed IOException; unchanged=True"
+    },
+    {
+      "scenario": "junction-destination",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected IOException; observed IOException; unchanged=True"
+    },
+    {
+      "scenario": "junction-version",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected IOException; observed IOException; unchanged=True"
+    },
+    {
+      "scenario": "junction-root-ancestor",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected IOException; observed IOException; unchanged=True"
+    },
+    {
+      "scenario": "invalid-root-volume",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "invalid-root-file",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected DirectoryNotFoundException; observed DirectoryNotFoundException; unchanged=True"
+    },
+    {
+      "scenario": "invalid-root-relative",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentException; observed ArgumentException; unchanged=True"
+    },
+    {
+      "scenario": "persisted-prepared",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "persisted-live",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "tracked-prepared",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "tracked-live",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "mixed-presentations",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "unsaved-new-protected-version",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "stale-persisted-live",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "tracked-cleared-persisted-prepared",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "protected-same-day",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected InvalidOperationException; observed InvalidOperationException; unchanged=True"
+    },
+    {
+      "scenario": "day-zero",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentOutOfRangeException; observed ArgumentOutOfRangeException; unchanged=True"
+    },
+    {
+      "scenario": "day-negative",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentOutOfRangeException; observed ArgumentOutOfRangeException; unchanged=True"
+    },
+    {
+      "scenario": "day-minimum",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Expected ArgumentOutOfRangeException; observed ArgumentOutOfRangeException; unchanged=True"
+    },
+    {
+      "scenario": "valid-move",
+      "passed": true,
+      "unchanged": false,
+      "detail": "Move/no-op accepted=True; bytes/identity/day verified=True; day=1"
+    },
+    {
+      "scenario": "valid-noop",
+      "passed": true,
+      "unchanged": true,
+      "detail": "Move/no-op accepted=True; bytes/identity/day verified=True; day=2"
+    },
+    {
+      "scenario": "valid-max-day",
+      "passed": true,
+      "unchanged": false,
+      "detail": "Move/no-op accepted=True; bytes/identity/day verified=True; day=2147483647"
+    }
+  ]
+}

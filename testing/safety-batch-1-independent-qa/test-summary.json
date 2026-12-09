@@ -1,0 +1,37 @@
+[
+    {
+        "File":  "existing-package.trx",
+        "Total":  2,
+        "Passed":  2,
+        "Failed":  0,
+        "Skipped":  0
+    },
+    {
+        "File":  "full-suite.trx",
+        "Total":  81,
+        "Passed":  77,
+        "Failed":  0,
+        "Skipped":  4
+    },
+    {
+        "File":  "qa001.trx",
+        "Total":  15,
+        "Passed":  15,
+        "Failed":  0,
+        "Skipped":  0
+    },
+    {
+        "File":  "qa002.trx",
+        "Total":  28,
+        "Passed":  28,
+        "Failed":  0,
+        "Skipped":  0
+    },
+    {
+        "File":  "qa006.trx",
+        "Total":  13,
+        "Passed":  13,
+        "Failed":  0,
+        "Skipped":  0
+    }
+]

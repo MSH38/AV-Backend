@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6d89c886-bd8e-4325-a948-fe3e540da80d" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-03 14:43:11" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T14:43:11.5540120+02:00" queuing="2026-12-03T14:43:11.5540128+02:00" start="2026-12-03T14:43:08.6026664+02:00" finish="2026-12-03T14:43:14.7183514+02:00" />
+  <TestSettings name="default" id="2736968c-79d5-4189-a7a3-02a534cffa01">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-03_14_43_11" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4553bdca-d106-428b-aead-5cf237d0f026" testId="ad0a3d6e-a591-3c7c-0209-35b0d7709986" testName="AVSystem.Core.Tests.LocalEventPackageTests.Moving_doctor_folder_updates_all_local_paths_without_changing_ids" computerName="DESKTOP-T92CH15" duration="00:00:03.7537440" startTime="2026-12-03T14:43:14.5660802+02:00" endTime="2026-12-03T14:43:14.5660808+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4553bdca-d106-428b-aead-5cf237d0f026" />
+    <UnitTestResult executionId="4a6c6e2a-3711-489d-829d-489bcbfb214a" testId="1c7787d3-4521-36ae-28e5-ed6e4138b4d8" testName="AVSystem.Core.Tests.LocalEventPackageTests.Layout_creates_safe_event_and_doctor_paths" computerName="DESKTOP-T92CH15" duration="00:00:00.0176808" startTime="2026-12-03T14:43:10.8130301+02:00" endTime="2026-12-03T14:43:10.8131288+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a6c6e2a-3711-489d-829d-489bcbfb214a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.LocalEventPackageTests.Moving_doctor_folder_updates_all_local_paths_without_changing_ids" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\independentbatch1\avsystem.core.tests.dll" id="ad0a3d6e-a591-3c7c-0209-35b0d7709986">
+      <Execution id="4553bdca-d106-428b-aead-5cf237d0f026" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\IndependentBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.LocalEventPackageTests" name="Moving_doctor_folder_updates_all_local_paths_without_changing_ids" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.LocalEventPackageTests.Layout_creates_safe_event_and_doctor_paths" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\independentbatch1\avsystem.core.tests.dll" id="1c7787d3-4521-36ae-28e5-ed6e4138b4d8">
+      <Execution id="4a6c6e2a-3711-489d-829d-489bcbfb214a" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\IndependentBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.LocalEventPackageTests" name="Layout_creates_safe_event_and_doctor_paths" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ad0a3d6e-a591-3c7c-0209-35b0d7709986" executionId="4553bdca-d106-428b-aead-5cf237d0f026" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c7787d3-4521-36ae-28e5-ed6e4138b4d8" executionId="4a6c6e2a-3711-489d-829d-489bcbfb214a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.01] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:00.31]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.47]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.49]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:04.40]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -2,8 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:AVSystem.Desktop"
-        Title="Technite · Event Operations" Width="1376" Height="859"
+        Title="Technite · Event Operations" Width="960" Height="640"
         MinWidth="480" MinHeight="500" WindowStartupLocation="CenterScreen"
+        WindowState="Normal" ResizeMode="CanResize"
         Background="#F5F7F9" FontSize="13"
         TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
         UseLayoutRounding="True" SnapsToDevicePixels="True">

@@ -1,149 +1,285 @@
-﻿[
-    {
-        "id":  "NAV-1",
-        "test":  "Navigate to Overview and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Overview and capture native state",
-        "utc":  "2026-12-02T14:22:09.5218561Z"
-    },
-    {
-        "id":  "NAV-2",
-        "test":  "Navigate to Events and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Events and capture native state",
-        "utc":  "2026-12-02T14:22:09.9745456Z"
-    },
-    {
-        "id":  "NAV-3",
-        "test":  "Navigate to Live Control and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Live Control and capture native state",
-        "utc":  "2026-12-02T14:22:10.4069496Z"
-    },
-    {
-        "id":  "NAV-4",
-        "test":  "Navigate to Agenda and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Agenda and capture native state",
-        "utc":  "2026-12-02T14:22:10.8212973Z"
-    },
-    {
-        "id":  "NAV-5",
-        "test":  "Navigate to Presentations and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Presentations and capture native state",
-        "utc":  "2026-12-02T14:22:11.2403369Z"
-    },
-    {
-        "id":  "NAV-6",
-        "test":  "Navigate to Speakers and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Speakers and capture native state",
-        "utc":  "2026-12-02T14:22:11.6557801Z"
-    },
-    {
-        "id":  "NAV-7",
-        "test":  "Navigate to Devices and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Devices and capture native state",
-        "utc":  "2026-12-02T14:22:12.0867715Z"
-    },
-    {
-        "id":  "NAV-8",
-        "test":  "Navigate to Synchronization and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Synchronization and capture native state",
-        "utc":  "2026-12-02T14:22:12.4331794Z"
-    },
-    {
-        "id":  "NAV-9",
-        "test":  "Navigate to Readiness and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Readiness and capture native state",
-        "utc":  "2026-12-02T14:22:12.7878205Z"
-    },
-    {
-        "id":  "NAV-10",
-        "test":  "Navigate to OBS \u0026 Outputs and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to OBS \u0026 Outputs and capture native state",
-        "utc":  "2026-12-02T14:22:13.1573951Z"
-    },
-    {
-        "id":  "NAV-11",
-        "test":  "Navigate to Timers \u0026 Cues and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Timers \u0026 Cues and capture native state",
-        "utc":  "2026-12-02T14:22:13.5142639Z"
-    },
-    {
-        "id":  "NAV-12",
-        "test":  "Navigate to Recovery and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Recovery and capture native state",
-        "utc":  "2026-12-02T14:22:13.9400841Z"
-    },
-    {
-        "id":  "NAV-13",
-        "test":  "Navigate to Audit Log and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Audit Log and capture native state",
-        "utc":  "2026-12-02T14:22:14.2957238Z"
-    },
-    {
-        "id":  "NAV-14",
-        "test":  "Navigate to Users \u0026 Roles and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Users \u0026 Roles and capture native state",
-        "utc":  "2026-12-02T14:22:14.6798495Z"
-    },
-    {
-        "id":  "NAV-15",
-        "test":  "Navigate to Settings and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to Settings and capture native state",
-        "utc":  "2026-12-02T14:22:15.1029563Z"
-    },
-    {
-        "id":  "NAV-16",
-        "test":  "Navigate to AV Operator and capture native state",
-        "assertion":  "FAIL",
-        "detail":  "Button not found: Navigate to AV Operator and capture native state",
-        "utc":  "2026-12-02T14:22:15.4947168Z"
-    },
-    {
-        "id":  "TAB-Event and hall selection",
-        "test":  "Capture AV Operator Event and hall selection",
-        "assertion":  "FAIL",
-        "detail":  "Tab not found: Capture AV Operator Event and hall selection",
-        "utc":  "2026-12-02T14:22:15.9408756Z"
-    },
-    {
-        "id":  "TAB-Presentations",
-        "test":  "Capture AV Operator Presentations",
-        "assertion":  "FAIL",
-        "detail":  "Tab not found: Capture AV Operator Presentations",
-        "utc":  "2026-12-02T14:22:16.4239441Z"
-    },
-    {
-        "id":  "TAB-Upload and transfer",
-        "test":  "Capture AV Operator Upload and transfer",
-        "assertion":  "FAIL",
-        "detail":  "Tab not found: Capture AV Operator Upload and transfer",
-        "utc":  "2026-12-02T14:22:16.9428386Z"
-    },
-    {
-        "id":  "TAB-Podium readiness",
-        "test":  "Capture AV Operator Podium readiness",
-        "assertion":  "FAIL",
-        "detail":  "Tab not found: Capture AV Operator Podium readiness",
-        "utc":  "2026-12-02T14:22:17.2681824Z"
-    },
-    {
-        "id":  "TAB-Upload and transfer history",
-        "test":  "Capture AV Operator Upload and transfer history",
-        "assertion":  "FAIL",
-        "detail":  "Tab not found: Capture AV Operator Upload and transfer history",
-        "utc":  "2026-12-02T14:22:17.7541877Z"
-    }
-]
+﻿{
+    "value":  [
+                  {
+                      "id":  "NAV-1",
+                      "test":  "Navigate to Overview and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:38.1898280Z"
+                  },
+                  {
+                      "id":  "NAV-2",
+                      "test":  "Navigate to Events and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:39.4060209Z"
+                  },
+                  {
+                      "id":  "NAV-3",
+                      "test":  "Navigate to Live Control and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:40.5797470Z"
+                  },
+                  {
+                      "id":  "NAV-4",
+                      "test":  "Navigate to Agenda and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:41.8368302Z"
+                  },
+                  {
+                      "id":  "NAV-5",
+                      "test":  "Navigate to Presentations and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:42.9588701Z"
+                  },
+                  {
+                      "id":  "NAV-6",
+                      "test":  "Navigate to Speakers and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:44.1329586Z"
+                  },
+                  {
+                      "id":  "NAV-7",
+                      "test":  "Navigate to Devices and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:45.2445105Z"
+                  },
+                  {
+                      "id":  "NAV-8",
+                      "test":  "Navigate to Synchronization and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:46.3901964Z"
+                  },
+                  {
+                      "id":  "NAV-9",
+                      "test":  "Navigate to Readiness and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:47.5247616Z"
+                  },
+                  {
+                      "id":  "NAV-10",
+                      "test":  "Navigate to OBS \u0026 Outputs and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:48.6744679Z"
+                  },
+                  {
+                      "id":  "NAV-11",
+                      "test":  "Navigate to Timers \u0026 Cues and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:49.8174790Z"
+                  },
+                  {
+                      "id":  "NAV-12",
+                      "test":  "Navigate to Recovery and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:51.0787782Z"
+                  },
+                  {
+                      "id":  "NAV-13",
+                      "test":  "Navigate to Audit Log and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:52.3714588Z"
+                  },
+                  {
+                      "id":  "NAV-14",
+                      "test":  "Navigate to Users \u0026 Roles and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:53.5749845Z"
+                  },
+                  {
+                      "id":  "NAV-15",
+                      "test":  "Navigate to Settings and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: Grand Ballroom | Egypt Innovation Summit 2026 | Local network connected | TECHNITE v1.0.0 | MA | Mohamed Ali | Media Server Operator | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:54.7687020Z"
+                  },
+                  {
+                      "id":  "NAV-16",
+                      "test":  "Navigate to AV Operator and capture native state",
+                      "assertion":  "PASS",
+                      "detail":  "Title/text: No hall authorized | Assignments unavailable | Identity service unavailable | TECHNITE v1.0.0 | ? | Not authenticated | No operator role loaded | Overview | Events | Live Control | Agenda | Presentations",
+                      "utc":  "2026-12-02T14:55:56.3397292Z"
+                  },
+                  {
+                      "id":  "TAB-Event and hall selection",
+                      "test":  "Capture AV Operator Event and hall selection",
+                      "assertion":  "PASS",
+                      "detail":  "Native tab selected; no operational acceptance inferred.",
+                      "utc":  "2026-12-02T14:55:57.7171003Z"
+                  },
+                  {
+                      "id":  "TAB-Presentations",
+                      "test":  "Capture AV Operator Presentations",
+                      "assertion":  "PASS",
+                      "detail":  "Native tab selected; no operational acceptance inferred.",
+                      "utc":  "2026-12-02T14:56:00.0383360Z"
+                  },
+                  {
+                      "id":  "TAB-Upload and transfer",
+                      "test":  "Capture AV Operator Upload and transfer",
+                      "assertion":  "PASS",
+                      "detail":  "Native tab selected; no operational acceptance inferred.",
+                      "utc":  "2026-12-02T14:56:01.5541733Z"
+                  },
+                  {
+                      "id":  "TAB-Podium readiness",
+                      "test":  "Capture AV Operator Podium readiness",
+                      "assertion":  "PASS",
+                      "detail":  "Native tab selected; no operational acceptance inferred.",
+                      "utc":  "2026-12-02T14:56:03.8714031Z"
+                  },
+                  {
+                      "id":  "TAB-Upload and transfer history",
+                      "test":  "Capture AV Operator Upload and transfer history",
+                      "assertion":  "PASS",
+                      "detail":  "Native tab selected; no operational acceptance inferred.",
+                      "utc":  "2026-12-02T14:56:06.5699752Z"
+                  },
+                  {
+                      "id":  "S01",
+                      "test":  "Sidebar collapse and expansion",
+                      "assertion":  "PASS",
+                      "detail":  "Both controls invoked.",
+                      "utc":  "2026-12-02T14:56:09.6353215Z"
+                  },
+                  {
+                      "id":  "S02",
+                      "test":  "All discovered navigation routes repeated twice",
+                      "assertion":  "PASS",
+                      "detail":  "Repeated all native-discovered routes.",
+                      "utc":  "2026-12-02T14:56:17.3218345Z"
+                  },
+                  {
+                      "id":  "D01",
+                      "test":  "Notification overlay open/close",
+                      "assertion":  "PASS",
+                      "detail":  "Dialog only.",
+                      "utc":  "2026-12-02T14:56:20.7759874Z"
+                  },
+                  {
+                      "id":  "D02",
+                      "test":  "Help overlay open/close",
+                      "assertion":  "PASS",
+                      "detail":  "Help identifies simulated prototype.",
+                      "utc":  "2026-12-02T14:56:23.9776766Z"
+                  },
+                  {
+                      "id":  "D03",
+                      "test":  "Profile overlays open/close",
+                      "assertion":  "PASS",
+                      "detail":  "Hardcoded profile.",
+                      "utc":  "2026-12-02T14:56:25.8212258Z"
+                  },
+                  {
+                      "id":  "D04",
+                      "test":  "Close presentation does not close actual playback",
+                      "assertion":  "PASS",
+                      "detail":  "Warning-only dialog; no playback launched.",
+                      "utc":  "2026-12-02T14:56:29.6727755Z"
+                  },
+                  {
+                      "id":  "D05",
+                      "test":  "Overview links navigate to placeholders",
+                      "assertion":  "PASS",
+                      "detail":  "14 demo links; destination headings only.",
+                      "utc":  "2026-12-02T14:56:38.8735405Z"
+                  },
+                  {
+                      "id":  "D06",
+                      "test":  "Observe advertised Running timer for ten seconds",
+                      "assertion":  "PASS",
+                      "detail":  "Before=10:20,12:34,10:05,10:03 After=10:20,12:34,10:05,10:03 Unchanged=True",
+                      "utc":  "2026-12-02T14:56:54.6780320Z"
+                  },
+                  {
+                      "id":  "D07",
+                      "test":  "Timer buttons change demo state",
+                      "assertion":  "FAIL",
+                      "detail":  "Button not found: Pause timer",
+                      "utc":  "2026-12-02T14:57:01.8271373Z"
+                  },
+                  {
+                      "id":  "D08",
+                      "test":  "Offline toggle exposes status consistency",
+                      "assertion":  "PASS",
+                      "detail":  "Offline is UI-toggle state; inspect Connected OBS/Healthy outputs and green connectivity.",
+                      "utc":  "2026-12-02T14:57:07.5561592Z"
+                  },
+                  {
+                      "id":  "A01",
+                      "test":  "Unavailable assignments and profile fail closed",
+                      "assertion":  "PASS",
+                      "detail":  "No authenticated principal.",
+                      "utc":  "2026-12-02T14:57:08.3202749Z"
+                  },
+                  {
+                      "id":  "A02",
+                      "test":  "Repeated unavailable refresh",
+                      "assertion":  "PASS",
+                      "detail":  "Remains unavailable.",
+                      "utc":  "2026-12-02T14:57:11.5973309Z"
+                  },
+                  {
+                      "id":  "A03",
+                      "test":  "Search empty, invalid and long text",
+                      "assertion":  "PASS",
+                      "detail":  "Bound search, no data. No populated filtering claim.",
+                      "utc":  "2026-12-02T14:57:14.9283281Z"
+                  },
+                  {
+                      "id":  "A04",
+                      "test":  "All presentation filters remain empty",
+                      "assertion":  "FAIL",
+                      "detail":  "Exception calling \"GetCurrentPattern\" with \"1\" argument(s): \"Unsupported Pattern.\"",
+                      "utc":  "2026-12-02T14:57:15.3228565Z"
+                  },
+                  {
+                      "id":  "A05",
+                      "test":  "Route options and disabled dispatch",
+                      "assertion":  "FAIL",
+                      "detail":  "Exception calling \"GetCurrentPattern\" with \"1\" argument(s): \"Unsupported Pattern.\"",
+                      "utc":  "2026-12-02T14:57:16.1210079Z"
+                  },
+                  {
+                      "id":  "A06",
+                      "test":  "File picker cancel, invalid path, local selection and cancellation",
+                      "assertion":  "PASS",
+                      "detail":  "Picker invoked and cancelled. Invalid/valid path steps require dedicated dialog probe; not claimed here.",
+                      "utc":  "2026-12-02T14:57:17.9537819Z"
+                  },
+                  {
+                      "id":  "A07",
+                      "test":  "Readiness and history remain unavailable",
+                      "assertion":  "PASS",
+                      "detail":  "Empty native grids; no receipts or durable history.",
+                      "utc":  "2026-12-02T14:57:24.2139192Z"
+                  },
+                  {
+                      "id":  "R01",
+                      "test":  "Resize to narrow client and restore",
+                      "assertion":  "PASS",
+                      "detail":  "Record clipping separately; no visual reference comparison.",
+                      "utc":  "2026-12-02T14:57:31.0778623Z"
+                  },
+                  {
+                      "id":  "R02",
+                      "test":  "Session-only hall selection",
+                      "assertion":  "PASS",
+                      "detail":  "Hall B, Offline, paused timer: in-memory session state for restart probe.",
+                      "utc":  "2026-12-02T14:57:36.9582349Z"
+                  }
+              ],
+    "Count":  40
+}

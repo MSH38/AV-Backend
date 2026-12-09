@@ -1,0 +1,667 @@
+[
+    {
+        "name":  "",
+        "type":  "ControlType.Image",
+        "enabled":  true
+    },
+    {
+        "name":  "No hall authorized",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Assignments unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Identity service unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TECHNITE v1.0.0",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Collapse sidebar",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Operator profile",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "?",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Not authenticated",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "No operator role loaded",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true
+    },
+    {
+        "name":  "Workspace › Events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Technite Medical Innovation Summit 2027 · TEST-EVT-001 · TEST DATA — STATIC API",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Back to events",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Back to events",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Select event",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Select event",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Technite Medical Innovation Summit 2027",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TEST-EVT-001 · 2027-03-15 – 2027-03-17 · Cairo, Egypt · TEST DATA — STATIC API",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event details Summary",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Summary",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event details Agenda",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event details Speakers",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event details Presentations",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event details Devices",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Event details Readiness",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Event details Recovery",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Event details Audit",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Audit",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Preparation workflow",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "1",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Select event",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Test event selected · no package created",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "2",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Import agenda and metadata",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "3",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Assign hall production setup",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "4",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Assign devices",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "5",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Synchronize files",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "6",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Review agenda changes",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "7",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Run readiness checks",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "8",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Export recovery package",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "9",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Mark Ready for Event",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable · static catalog only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event summary",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Lifecycle",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Upcoming",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Hall setup",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Main Hall, Hall B",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "12",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "4",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Official agenda",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Not connected",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Local overrides",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Timezone",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Africa/Cairo",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Days",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Day 1: Mar 15; Day 2: Mar 16; Day 3: Mar 17",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Podium readiness and transfers unavailable. No real files verified.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Review readiness",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Review readiness",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "TEST DATA — STATIC API. Fictional events only. No Laravel API or official Technite data. No cloud synchronization. Podium readiness and transfers unavailable.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Opened fictional event. No event package created.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    }
+]

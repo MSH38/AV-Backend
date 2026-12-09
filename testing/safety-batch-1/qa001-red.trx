@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c3ffd550-f76b-4b42-a732-308d2ee9dc21" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-03 14:14:20" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T14:14:20.2564167+02:00" queuing="2026-12-03T14:14:20.2564176+02:00" start="2026-12-03T14:14:12.3842080+02:00" finish="2026-12-03T14:14:25.6437579+02:00" />
+  <TestSettings name="default" id="3eb61015-40c2-4284-888a-c98e9f09d692">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-03_14_14_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ef1096ea-e837-496f-9715-dd3889cb9530" testId="7c07ff89-fd89-26cd-630b-21785dc8233e" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_version_in_another_doctor_folder_does_not_block_this_move" computerName="DESKTOP-T92CH15" duration="00:00:00.2552165" startTime="2026-12-03T14:14:23.6398185+02:00" endTime="2026-12-03T14:14:23.6398188+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef1096ea-e837-496f-9715-dd3889cb9530" />
+    <UnitTestResult executionId="8e10e857-7765-41af-981e-b4d192e170e5" testId="808ee178-1722-37aa-1ee1-d1681ee75998" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder" computerName="DESKTOP-T92CH15" duration="00:00:00.3938231" startTime="2026-12-03T14:14:23.3864301+02:00" endTime="2026-12-03T14:14:23.3864305+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8e10e857-7765-41af-981e-b4d192e170e5">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder() in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 38&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder() in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 38&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="82786721-b030-44e6-a3b6-b0289bc54aed" testId="a9b10e48-c734-08d9-1937-212433ccfcb7" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Available)" computerName="DESKTOP-T92CH15" duration="00:00:05.3818835" startTime="2026-12-03T14:14:20.1580786+02:00" endTime="2026-12-03T14:14:20.1582210+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82786721-b030-44e6-a3b6-b0289bc54aed" />
+    <UnitTestResult executionId="30807866-f0dc-476d-bc04-9d481ccf4bb7" testId="0b1fb422-a911-79f3-c4cb-0544960a065d" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(state: Prepared)" computerName="DESKTOP-T92CH15" duration="00:00:00.2702214" startTime="2026-12-03T14:14:22.9923462+02:00" endTime="2026-12-03T14:14:22.9923467+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30807866-f0dc-476d-bc04-9d481ccf4bb7">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 64&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 64&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="16798c19-a6c0-47a4-a1d2-6281c1c8f0f9" testId="b2d33365-e1d7-9201-b940-b9c6fe593d95" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Prepared, day: 1)" computerName="DESKTOP-T92CH15" duration="00:00:00.3426049" startTime="2026-12-03T14:14:24.6997480+02:00" endTime="2026-12-03T14:14:24.6997490+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16798c19-a6c0-47a4-a1d2-6281c1c8f0f9">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0b7e650e-8b1a-431c-a55c-66efe10dc439" testId="2595b56b-469d-6b7e-dae5-6b8b138e9425" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(state: Prepared)" computerName="DESKTOP-T92CH15" duration="00:00:00.4246525" startTime="2026-12-03T14:14:24.3549976+02:00" endTime="2026-12-03T14:14:24.3549990+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b7e650e-8b1a-431c-a55c-66efe10dc439">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 54&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 54&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d80ec383-3dd4-4ceb-889e-4e3cd6b6f407" testId="05162308-2097-5b0b-fdae-ec06d43755f7" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Prepared, day: 2)" computerName="DESKTOP-T92CH15" duration="00:00:00.2500452" startTime="2026-12-03T14:14:25.2533216+02:00" endTime="2026-12-03T14:14:25.2533221+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d80ec383-3dd4-4ceb-889e-4e3cd6b6f407">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsAssignableFrom() Failure: Value is null&#xD;
+Expected: typeof(System.InvalidOperationException)&#xD;
+Actual:   null</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 338&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c1069de9-7a3d-46b6-8790-c42e625c705c" testId="10473ef1-dd9e-0915-8e1e-de850fb74b00" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Verifying)" computerName="DESKTOP-T92CH15" duration="00:00:00.4124058" startTime="2026-12-03T14:14:20.9971224+02:00" endTime="2026-12-03T14:14:20.9971233+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1069de9-7a3d-46b6-8790-c42e625c705c" />
+    <UnitTestResult executionId="cb2c4efc-c265-4f8c-9a8c-5c3ff0999e6c" testId="3b591bbd-8f5b-1958-e840-5e69844d80af" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(state: Live)" computerName="DESKTOP-T92CH15" duration="00:00:00.2808174" startTime="2026-12-03T14:14:23.9254142+02:00" endTime="2026-12-03T14:14:23.9254146+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb2c4efc-c265-4f8c-9a8c-5c3ff0999e6c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 54&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 54&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ea01444d-609c-405e-bcaf-ca68415884dc" testId="3259f00c-1182-4b18-3789-ea0ab5023406" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(state: Live)" computerName="DESKTOP-T92CH15" duration="00:00:00.9336049" startTime="2026-12-03T14:14:22.7333536+02:00" endTime="2026-12-03T14:14:22.7333541+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ea01444d-609c-405e-bcaf-ca68415884dc">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 64&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 64&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c2155141-36d6-4c16-aaf1-491a7891e241" testId="64ed043b-9b2d-df3d-04a3-ffe1130cbc58" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Live, day: 1)" computerName="DESKTOP-T92CH15" duration="00:00:00.3041377" startTime="2026-12-03T14:14:25.0032373+02:00" endTime="2026-12-03T14:14:25.0032380+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c2155141-36d6-4c16-aaf1-491a7891e241">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+                                  ↓ (pos 433)&#xD;
+Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+                                  ↑ (pos 433)</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 336&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c888665f-53e9-469c-8f18-c583de750183" testId="89905cac-d259-6b3d-7429-66940c60b73b" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Pending)" computerName="DESKTOP-T92CH15" duration="00:00:00.3899923" startTime="2026-12-03T14:14:21.7611790+02:00" endTime="2026-12-03T14:14:21.7611797+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c888665f-53e9-469c-8f18-c583de750183" />
+    <UnitTestResult executionId="ffb9e952-0b22-455e-b510-408356efa710" testId="674df4c5-5dcf-1700-00bc-af092972ec2f" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Live, day: 2)" computerName="DESKTOP-T92CH15" duration="00:00:00.2403451" startTime="2026-12-03T14:14:25.4952100+02:00" endTime="2026-12-03T14:14:25.4952105+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ffb9e952-0b22-455e-b510-408356efa710">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsAssignableFrom() Failure: Value is null&#xD;
+Expected: typeof(System.InvalidOperationException)&#xD;
+Actual:   null</Message>
+          <StackTrace>   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 338&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+   at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day) in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs:line 22&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b499f84e-f009-4796-a543-98d54810e31f" testId="7ac92dbf-966a-3568-cc76-277a0cfe9486" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Failed)" computerName="DESKTOP-T92CH15" duration="00:00:00.3733674" startTime="2026-12-03T14:14:21.3709005+02:00" endTime="2026-12-03T14:14:21.3709015+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b499f84e-f009-4796-a543-98d54810e31f" />
+    <UnitTestResult executionId="7d28eb14-9d51-4b1c-bca6-3f6ac92d1c10" testId="8da88b4d-fb2a-36b3-e68c-efdc0099c839" testName="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Downloading)" computerName="DESKTOP-T92CH15" duration="00:00:00.4290730" startTime="2026-12-03T14:14:20.5843583+02:00" endTime="2026-12-03T14:14:20.5843589+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d28eb14-9d51-4b1c-bca6-3f6ac92d1c10" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="808ee178-1722-37aa-1ee1-d1681ee75998">
+      <Execution id="8e10e857-7765-41af-981e-b4d192e170e5" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_One_protected_version_rejects_the_entire_mixed_folder" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Verifying)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="10473ef1-dd9e-0915-8e1e-de850fb74b00">
+      <Execution id="c1069de9-7a3d-46b6-8790-c42e625c705c" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unprotected_states_retain_existing_move_behavior" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(state: Live)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="3259f00c-1182-4b18-3789-ea0ab5023406">
+      <Execution id="ea01444d-609c-405e-bcaf-ca68415884dc" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Prepared, day: 1)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="b2d33365-e1d7-9201-b940-b9c6fe593d95">
+      <Execution id="16798c19-a6c0-47a4-a1d2-6281c1c8f0f9" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Protected_folder_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(state: Live)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="3b591bbd-8f5b-1958-e840-5e69844d80af">
+      <Execution id="cb2c4efc-c265-4f8c-9a8c-5c3ff0999e6c" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Persisted_protection_is_checked_even_when_the_context_is_stale" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Failed)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="7ac92dbf-966a-3568-cc76-277a0cfe9486">
+      <Execution id="b499f84e-f009-4796-a543-98d54810e31f" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unprotected_states_retain_existing_move_behavior" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Live, day: 2)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="674df4c5-5dcf-1700-00bc-af092972ec2f">
+      <Execution id="ffb9e952-0b22-455e-b510-408356efa710" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Protected_folder_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_version_in_another_doctor_folder_does_not_block_this_move" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="7c07ff89-fd89-26cd-630b-21785dc8233e">
+      <Execution id="ef1096ea-e837-496f-9715-dd3889cb9530" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Protected_version_in_another_doctor_folder_does_not_block_this_move" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Downloading)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="8da88b4d-fb2a-36b3-e68c-efdc0099c839">
+      <Execution id="7d28eb14-9d51-4b1c-bca6-3f6ac92d1c10" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unprotected_states_retain_existing_move_behavior" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Live, day: 1)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="64ed043b-9b2d-df3d-04a3-ffe1130cbc58">
+      <Execution id="c2155141-36d6-4c16-aaf1-491a7891e241" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Protected_folder_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Prepared, day: 2)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="05162308-2097-5b0b-fdae-ec06d43755f7">
+      <Execution id="d80ec383-3dd4-4ceb-889e-4e3cd6b6f407" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Protected_folder_is_rejected_without_mutation" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Pending)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="89905cac-d259-6b3d-7429-66940c60b73b">
+      <Execution id="c888665f-53e9-469c-8f18-c583de750183" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unprotected_states_retain_existing_move_behavior" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(state: Prepared)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="2595b56b-469d-6b7e-dae5-6b8b138e9425">
+      <Execution id="0b7e650e-8b1a-431c-a55c-66efe10dc439" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Persisted_protection_is_checked_even_when_the_context_is_stale" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unprotected_states_retain_existing_move_behavior(state: Available)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="a9b10e48-c734-08d9-1937-212433ccfcb7">
+      <Execution id="82786721-b030-44e6-a3b6-b0289bc54aed" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unprotected_states_retain_existing_move_behavior" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(state: Prepared)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\safetybatch1\avsystem.core.tests.dll" id="0b1fb422-a911-79f3-c4cb-0544960a065d">
+      <Execution id="30807866-f0dc-476d-bc04-9d481ccf4bb7" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\SafetyBatch1\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DoctorFolderMoveSafetyTests" name="QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="7c07ff89-fd89-26cd-630b-21785dc8233e" executionId="ef1096ea-e837-496f-9715-dd3889cb9530" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="808ee178-1722-37aa-1ee1-d1681ee75998" executionId="8e10e857-7765-41af-981e-b4d192e170e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9b10e48-c734-08d9-1937-212433ccfcb7" executionId="82786721-b030-44e6-a3b6-b0289bc54aed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b1fb422-a911-79f3-c4cb-0544960a065d" executionId="30807866-f0dc-476d-bc04-9d481ccf4bb7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2d33365-e1d7-9201-b940-b9c6fe593d95" executionId="16798c19-a6c0-47a4-a1d2-6281c1c8f0f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2595b56b-469d-6b7e-dae5-6b8b138e9425" executionId="0b7e650e-8b1a-431c-a55c-66efe10dc439" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05162308-2097-5b0b-fdae-ec06d43755f7" executionId="d80ec383-3dd4-4ceb-889e-4e3cd6b6f407" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10473ef1-dd9e-0915-8e1e-de850fb74b00" executionId="c1069de9-7a3d-46b6-8790-c42e625c705c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3b591bbd-8f5b-1958-e840-5e69844d80af" executionId="cb2c4efc-c265-4f8c-9a8c-5c3ff0999e6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3259f00c-1182-4b18-3789-ea0ab5023406" executionId="ea01444d-609c-405e-bcaf-ca68415884dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64ed043b-9b2d-df3d-04a3-ffe1130cbc58" executionId="c2155141-36d6-4c16-aaf1-491a7891e241" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="89905cac-d259-6b3d-7429-66940c60b73b" executionId="c888665f-53e9-469c-8f18-c583de750183" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="674df4c5-5dcf-1700-00bc-af092972ec2f" executionId="ffb9e952-0b22-455e-b510-408356efa710" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ac92dbf-966a-3568-cc76-277a0cfe9486" executionId="b499f84e-f009-4796-a543-98d54810e31f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8da88b4d-fb2a-36b3-e68c-efdc0099c839" executionId="7d28eb14-9d51-4b1c-bca6-3f6ac92d1c10" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="15" executed="15" passed="6" failed="9" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:00.45]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.69]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.70]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:08.83]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:08.83]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:08.83]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:08.83]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:08.83]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:08.83]       Stack Trace:&#xD;
+[xUnit.net 00:00:08.83]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:08.83]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(64,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state)&#xD;
+[xUnit.net 00:00:08.83]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(64,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state)&#xD;
+[xUnit.net 00:00:08.83]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.09]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:09.09]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:09.09]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:09.09]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:09.09]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:09.09]       Stack Trace:&#xD;
+[xUnit.net 00:00:09.09]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:09.09]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(64,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state)&#xD;
+[xUnit.net 00:00:09.09]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(64,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(LocalFileState state)&#xD;
+[xUnit.net 00:00:09.09]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:09.48]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:09.48]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:09.48]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:09.48]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:09.48]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:09.48]       Stack Trace:&#xD;
+[xUnit.net 00:00:09.49]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:09.49]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(38,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder()&#xD;
+[xUnit.net 00:00:09.49]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(38,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder()&#xD;
+[xUnit.net 00:00:09.49]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:10.02]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:10.02]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:10.02]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:10.02]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:10.02]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:10.02]       Stack Trace:&#xD;
+[xUnit.net 00:00:10.02]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:10.02]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(54,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state)&#xD;
+[xUnit.net 00:00:10.02]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(54,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state)&#xD;
+[xUnit.net 00:00:10.02]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:10.45]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:10.45]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:10.45]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:10.45]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:10.45]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:10.45]       Stack Trace:&#xD;
+[xUnit.net 00:00:10.45]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:10.45]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(54,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state)&#xD;
+[xUnit.net 00:00:10.45]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(54,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(LocalFileState state)&#xD;
+[xUnit.net 00:00:10.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:10.79]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:10.80]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:10.80]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:10.80]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:10.80]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:10.80]       Stack Trace:&#xD;
+[xUnit.net 00:00:10.80]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:10.80]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:10.80]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:10.80]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.10]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:11.10]                                         ↓ (pos 433)&#xD;
+[xUnit.net 00:00:11.10]       Expected: ···"Doctor","DayNumber":2,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:11.10]       Actual:   ···"Doctor","DayNumber":1,"RelativePath":"Day"···&#xD;
+[xUnit.net 00:00:11.10]                                         ↑ (pos 433)&#xD;
+[xUnit.net 00:00:11.10]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.10]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(336,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:11.10]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:11.10]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:11.10]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.35]       Assert.IsAssignableFrom() Failure: Value is null&#xD;
+[xUnit.net 00:00:11.35]       Expected: typeof(System.InvalidOperationException)&#xD;
+[xUnit.net 00:00:11.35]       Actual:   null&#xD;
+[xUnit.net 00:00:11.35]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.35]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(338,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:11.35]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:11.35]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:11.35]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.59]       Assert.IsAssignableFrom() Failure: Value is null&#xD;
+[xUnit.net 00:00:11.59]       Expected: typeof(System.InvalidOperationException)&#xD;
+[xUnit.net 00:00:11.59]       Actual:   null&#xD;
+[xUnit.net 00:00:11.59]       Stack Trace:&#xD;
+[xUnit.net 00:00:11.59]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(338,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.MoveFixture.AssertRejectedUnchangedAsync[T](Func`1 action)&#xD;
+[xUnit.net 00:00:11.59]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:11.59]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\DoctorFolderMoveSafetyTests.cs(22,0): at AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(LocalFileState state, Int32 day)&#xD;
+[xUnit.net 00:00:11.59]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:11.61]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:22.7253833+02:00">
+        <Text>[xUnit.net 00:00:08.82]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(state: Live) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:22.9902804+02:00">
+        <Text>[xUnit.net 00:00:09.09]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Unsaved_tracked_protection_is_not_persisted_or_bypassed(state: Prepared) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:23.3846725+02:00">
+        <Text>[xUnit.net 00:00:09.48]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_One_protected_version_rejects_the_entire_mixed_folder [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:23.9226223+02:00">
+        <Text>[xUnit.net 00:00:10.02]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(state: Live) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:24.3502989+02:00">
+        <Text>[xUnit.net 00:00:10.45]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Persisted_protection_is_checked_even_when_the_context_is_stale(state: Prepared) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:24.6957002+02:00">
+        <Text>[xUnit.net 00:00:10.79]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Prepared, day: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:25.0006265+02:00">
+        <Text>[xUnit.net 00:00:11.10]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Live, day: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:25.2519902+02:00">
+        <Text>[xUnit.net 00:00:11.35]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Prepared, day: 2) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-03T14:14:25.4931956+02:00">
+        <Text>[xUnit.net 00:00:11.59]     AVSystem.Core.Tests.DoctorFolderMoveSafetyTests.QA001_Protected_folder_is_rejected_without_mutation(state: Live, day: 2) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
