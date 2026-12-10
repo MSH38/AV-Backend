@@ -33,8 +33,6 @@ public sealed class EventsView : StackPanel
         showDetails = model?.ActiveEvent != null;
         Children.Add(catalog); Children.Add(details);
         var heading = new DockPanel { Margin = new(0, 0, 0, 17) };
-        var create = EventsDesign.Button("Create event", () => Task.CompletedTask, "primary", "plus"); create.IsEnabled = false;
-        create.ToolTip = "Unavailable in the read-only static catalog."; DockPanel.SetDock(create, Dock.Right); heading.Children.Add(create);
         var title = EventsDesign.Text("Events", 25, 800); title.LineHeight = 33.75;
         var headingDescription = EventsDesign.Text("Prepare, synchronize, and operate events across your hall setups.", 12, 400, EventsDesign.Muted); headingDescription.TextWrapping = TextWrapping.Wrap;
         heading.Children.Add(EventsDesign.Stack(title, EventsDesign.Gap(headingDescription, 5)));
