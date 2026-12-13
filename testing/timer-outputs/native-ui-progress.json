@@ -1,0 +1,22 @@
+[
+    {
+        "test":  "Receiver has real display inventory and no local timer/audio controls",
+        "passed":  true
+    },
+    {
+        "test":  "Manual pinned-certificate pairing establishes authenticated UI exchange",
+        "passed":  true
+    },
+    {
+        "test":  "Media Server controls pause/resume/reset; receiver only renders acknowledged state",
+        "passed":  true
+    },
+    {
+        "test":  "Disconnect keeps authority running and marks receiver estimate stale; reconnect does not restart",
+        "passed":  true
+    },
+    {
+        "test":  "Physical output remains opt-in and receiver display inventory is returned to controller",
+        "passed":  true
+    }
+]

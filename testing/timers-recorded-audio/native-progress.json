@@ -1,0 +1,38 @@
+[
+    {
+        "test":  "Digital MP3 file decodes and loops; Stop Sound stops preview",
+        "passed":  true
+    },
+    {
+        "test":  "Mechanical WAV recording decodes offline from bundled file",
+        "passed":  true
+    },
+    {
+        "test":  "Independent volume changes and saves",
+        "passed":  true
+    },
+    {
+        "test":  "Browse imports and decodes custom DigitalAlarm.mp3",
+        "passed":  true
+    },
+    {
+        "test":  "Browse imports and decodes custom MechanicalAlarm.wav",
+        "passed":  true
+    },
+    {
+        "test":  "Automatic alarm loops across navigation; Stop Alarm leaves expiry unchanged",
+        "passed":  true
+    },
+    {
+        "test":  "Reset and event context changes stop real-file playback",
+        "passed":  true
+    },
+    {
+        "test":  "Preference selection and volume survive actual application restart",
+        "passed":  true
+    },
+    {
+        "test":  "Silent mode suppresses automatic sound, but explicit preview remains available",
+        "passed":  true
+    }
+]

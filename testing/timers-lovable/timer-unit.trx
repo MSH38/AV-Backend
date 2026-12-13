@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ca6aadb5-742b-4dd2-952a-3479f2941010" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-10 14:39:57" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T14:39:57.9436482+02:00" queuing="2026-12-10T14:39:57.9436487+02:00" start="2026-12-10T14:39:50.9669843+02:00" finish="2026-12-10T14:39:58.1843224+02:00" />
+  <TestSettings name="default" id="431f39cd-6bf6-46a4-b63a-2be2d8f201a7">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-10_14_39_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d8dd0dbf-c2b7-4244-be65-ccc72312b008" testId="20d4f788-f25b-4401-c521-b3507dad405f" testName="AVSystem.Core.Tests.PresentationTimerTests.Repeated_commands_are_safe" computerName="DESKTOP-T92CH15" duration="00:00:00.0044351" startTime="2026-12-10T14:39:57.8873601+02:00" endTime="2026-12-10T14:39:57.8873606+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8dd0dbf-c2b7-4244-be65-ccc72312b008" />
+    <UnitTestResult executionId="803a9aa3-e3ff-40a3-8a7b-291b4de94cb0" testId="30060def-920b-a9c2-015d-cc8d9fd3b545" testName="AVSystem.Core.Tests.PresentationTimerTests.Invalid_settings_leave_original_state_untouched" computerName="DESKTOP-T92CH15" duration="00:00:00.0085111" startTime="2026-12-10T14:39:58.0393418+02:00" endTime="2026-12-10T14:39:58.0393424+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="803a9aa3-e3ff-40a3-8a7b-291b4de94cb0" />
+    <UnitTestResult executionId="d91b7ff2-1ad0-4d6f-96b0-5cada173d63b" testId="8b1a5b93-b368-261f-7809-29b080184ff5" testName="AVSystem.Core.Tests.PresentationTimerTests.Unrelated_catalog_refresh_does_not_reset_running_timer" computerName="DESKTOP-T92CH15" duration="00:00:00.1369270" startTime="2026-12-10T14:39:58.0301444+02:00" endTime="2026-12-10T14:39:58.0301448+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d91b7ff2-1ad0-4d6f-96b0-5cada173d63b" />
+    <UnitTestResult executionId="f8b8be89-e25f-49b7-9e2d-e379a0aed398" testId="165f1a43-fe5f-7c0b-3a1c-f7c30f57b845" testName="AVSystem.Core.Tests.PresentationTimerTests.Resume_excludes_paused_time" computerName="DESKTOP-T92CH15" duration="00:00:00.0003844" startTime="2026-12-10T14:39:58.0306677+02:00" endTime="2026-12-10T14:39:58.0306680+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8b8be89-e25f-49b7-9e2d-e379a0aed398" />
+    <UnitTestResult executionId="37508eef-e26f-4858-8e09-b366e9397c3b" testId="f47829a3-739e-8619-deb3-6c709f7013ce" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 299, expected: Normal)" computerName="DESKTOP-T92CH15" duration="00:00:00.0006172" startTime="2026-12-10T14:39:57.8848036+02:00" endTime="2026-12-10T14:39:57.8848038+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37508eef-e26f-4858-8e09-b366e9397c3b" />
+    <UnitTestResult executionId="65a37664-a2c2-4a12-ba9e-b5a0a49831fc" testId="5d661d84-7594-ac6d-22a5-af738d45e246" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 539, expected: Warning)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000220" startTime="2026-12-10T14:39:57.8857932+02:00" endTime="2026-12-10T14:39:57.8857933+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="65a37664-a2c2-4a12-ba9e-b5a0a49831fc" />
+    <UnitTestResult executionId="5a4b3a70-071e-4aa9-9053-d0a2bee772fd" testId="653c0032-50e2-54c3-faa6-14a5a2ec6017" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 300, expected: Warning)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000216" startTime="2026-12-10T14:39:57.8857213+02:00" endTime="2026-12-10T14:39:57.8857214+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a4b3a70-071e-4aa9-9053-d0a2bee772fd" />
+    <UnitTestResult executionId="411461d2-e62f-41e1-acb6-d95146170764" testId="d8ff226e-ee6d-9a33-9204-bc1b2d2c25ee" testName="AVSystem.Core.Tests.PresentationTimerTests.Selection_never_starts_and_expiry_never_switches_talk" computerName="DESKTOP-T92CH15" duration="00:00:00.0040099" startTime="2026-12-10T14:39:58.0439525+02:00" endTime="2026-12-10T14:39:58.0439529+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="411461d2-e62f-41e1-acb6-d95146170764" />
+    <UnitTestResult executionId="ed41b565-608f-491c-b6ac-83d51e18a167" testId="83eebe3f-fe30-5d7e-90d2-4871cc6cb003" testName="AVSystem.Core.Tests.PresentationTimerTests.Pause_freezes_at_fractional_elapsed_time" computerName="DESKTOP-T92CH15" duration="00:00:00.0003052" startTime="2026-12-10T14:39:58.0397700+02:00" endTime="2026-12-10T14:39:58.0397703+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed41b565-608f-491c-b6ac-83d51e18a167" />
+    <UnitTestResult executionId="c448b61c-dbc0-4651-8068-6dbf8879913c" testId="21505637-7b7a-2079-36b1-47d35e814b8d" testName="AVSystem.Core.Tests.PresentationTimerTests.Manual_preview_never_claims_delivery_or_changes_timer" computerName="DESKTOP-T92CH15" duration="00:00:00.0225128" startTime="2026-12-10T14:39:58.0666320+02:00" endTime="2026-12-10T14:39:58.0666325+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c448b61c-dbc0-4651-8068-6dbf8879913c" />
+    <UnitTestResult executionId="ff5fcb11-8e1c-42ec-aa5a-3fcd14090ed5" testId="6db9c241-1699-e211-2c6c-e8d6c9bbba70" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 599, expected: Critical)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000309" startTime="2026-12-10T14:39:57.8855716+02:00" endTime="2026-12-10T14:39:57.8855717+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ff5fcb11-8e1c-42ec-aa5a-3fcd14090ed5" />
+    <UnitTestResult executionId="d82dc490-2e1b-47a3-be5b-37b29c1467d5" testId="6872e090-eca5-b7cd-5a5c-285b07267465" testName="AVSystem.Core.Tests.PresentationTimerTests.Custom_thresholds_are_applied" computerName="DESKTOP-T92CH15" duration="00:00:00.0004243" startTime="2026-12-10T14:39:58.0700203+02:00" endTime="2026-12-10T14:39:58.0700204+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d82dc490-2e1b-47a3-be5b-37b29c1467d5" />
+    <UnitTestResult executionId="a53c0165-aea2-41fa-8a55-2eec6f7194cb" testId="5019ed6c-9d4e-f503-12d8-e4a07af0b46d" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 600, expected: Expired)" computerName="DESKTOP-T92CH15" duration="00:00:00.5717871" startTime="2026-12-10T14:39:57.8788594+02:00" endTime="2026-12-10T14:39:57.8789565+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a53c0165-aea2-41fa-8a55-2eec6f7194cb" />
+    <UnitTestResult executionId="5c3edb50-c57c-4be1-8078-5602795babc0" testId="5329fcf2-4ddb-2087-c55f-f592d8761047" testName="AVSystem.Core.Tests.PresentationTimerTests.No_render_ticks_required_while_minimized_or_navigation_away" computerName="DESKTOP-T92CH15" duration="00:00:00.0039228" startTime="2026-12-10T14:39:57.8859478+02:00" endTime="2026-12-10T14:39:57.8859480+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c3edb50-c57c-4be1-8078-5602795babc0" />
+    <UnitTestResult executionId="9da8e6b4-d887-46c0-a992-46711ddede6d" testId="ffecd633-11d3-afa0-927d-4b2d8724e49d" testName="AVSystem.Core.Tests.PresentationTimerTests.Reset_stops_and_clears_manual_cue" computerName="DESKTOP-T92CH15" duration="00:00:00.0009118" startTime="2026-12-10T14:39:57.9177996+02:00" endTime="2026-12-10T14:39:57.9177999+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9da8e6b4-d887-46c0-a992-46711ddede6d" />
+    <UnitTestResult executionId="b3bb5565-bde2-42d7-8c2e-9a3842661163" testId="e26de4db-9cf7-de3b-32cc-5d89a5a4a1f2" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 540, expected: Critical)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000227" startTime="2026-12-10T14:39:57.8856500+02:00" endTime="2026-12-10T14:39:57.8856501+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3bb5565-bde2-42d7-8c2e-9a3842661163" />
+    <UnitTestResult executionId="fa59b3ff-3390-447a-bdbb-bd143601ee66" testId="296955f6-9f99-0321-8611-52d988d4f445" testName="AVSystem.Core.Tests.PresentationTimerTests.Expiry_is_terminal_and_never_negative" computerName="DESKTOP-T92CH15" duration="00:00:00.0044542" startTime="2026-12-10T14:39:57.9179147+02:00" endTime="2026-12-10T14:39:57.9179148+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa59b3ff-3390-447a-bdbb-bd143601ee66" />
+    <UnitTestResult executionId="68581087-09cc-4053-8f45-f80a66834b6e" testId="eecd9965-6015-4f1d-f16e-068d1a0588ed" testName="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 0, expected: Normal)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000257" startTime="2026-12-10T14:39:57.8858465+02:00" endTime="2026-12-10T14:39:57.8858470+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68581087-09cc-4053-8f45-f80a66834b6e" />
+    <UnitTestResult executionId="26b60ddd-a459-449f-b818-51de74c6f0d0" testId="fc71256f-6251-e43f-0e52-6e6b0842f8df" testName="AVSystem.Core.Tests.PresentationTimerTests.Start_uses_configured_duration_and_does_not_restart_running_timer" computerName="DESKTOP-T92CH15" duration="00:00:00.0004308" startTime="2026-12-10T14:39:58.0671896+02:00" endTime="2026-12-10T14:39:58.0671901+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="26b60ddd-a459-449f-b818-51de74c6f0d0" />
+    <UnitTestResult executionId="889f9cca-25bf-4d10-acbf-48e504b3a10f" testId="3184852e-3156-a3b6-74cc-d067bafb8ae2" testName="AVSystem.Core.Tests.PresentationTimerTests.Event_talk_and_cleared_context_reset_single_authority_and_retain_settings" computerName="DESKTOP-T92CH15" duration="00:00:00.0019023" startTime="2026-12-10T14:39:58.0701186+02:00" endTime="2026-12-10T14:39:58.0701187+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="889f9cca-25bf-4d10-acbf-48e504b3a10f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 539, expected: Warning)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="5d661d84-7594-ac6d-22a5-af738d45e246">
+      <Execution id="65a37664-a2c2-4a12-ba9e-b5a0a49831fc" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.No_render_ticks_required_while_minimized_or_navigation_away" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="5329fcf2-4ddb-2087-c55f-f592d8761047">
+      <Execution id="5c3edb50-c57c-4be1-8078-5602795babc0" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="No_render_ticks_required_while_minimized_or_navigation_away" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Custom_thresholds_are_applied" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="6872e090-eca5-b7cd-5a5c-285b07267465">
+      <Execution id="d82dc490-2e1b-47a3-be5b-37b29c1467d5" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Custom_thresholds_are_applied" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Resume_excludes_paused_time" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="165f1a43-fe5f-7c0b-3a1c-f7c30f57b845">
+      <Execution id="f8b8be89-e25f-49b7-9e2d-e379a0aed398" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Resume_excludes_paused_time" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 540, expected: Critical)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="e26de4db-9cf7-de3b-32cc-5d89a5a4a1f2">
+      <Execution id="b3bb5565-bde2-42d7-8c2e-9a3842661163" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 599, expected: Critical)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="6db9c241-1699-e211-2c6c-e8d6c9bbba70">
+      <Execution id="ff5fcb11-8e1c-42ec-aa5a-3fcd14090ed5" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Manual_preview_never_claims_delivery_or_changes_timer" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="21505637-7b7a-2079-36b1-47d35e814b8d">
+      <Execution id="c448b61c-dbc0-4651-8068-6dbf8879913c" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Manual_preview_never_claims_delivery_or_changes_timer" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 0, expected: Normal)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="eecd9965-6015-4f1d-f16e-068d1a0588ed">
+      <Execution id="68581087-09cc-4053-8f45-f80a66834b6e" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 299, expected: Normal)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="f47829a3-739e-8619-deb3-6c709f7013ce">
+      <Execution id="37508eef-e26f-4858-8e09-b366e9397c3b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Pause_freezes_at_fractional_elapsed_time" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="83eebe3f-fe30-5d7e-90d2-4871cc6cb003">
+      <Execution id="ed41b565-608f-491c-b6ac-83d51e18a167" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Pause_freezes_at_fractional_elapsed_time" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Start_uses_configured_duration_and_does_not_restart_running_timer" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="fc71256f-6251-e43f-0e52-6e6b0842f8df">
+      <Execution id="26b60ddd-a459-449f-b818-51de74c6f0d0" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Start_uses_configured_duration_and_does_not_restart_running_timer" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Expiry_is_terminal_and_never_negative" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="296955f6-9f99-0321-8611-52d988d4f445">
+      <Execution id="fa59b3ff-3390-447a-bdbb-bd143601ee66" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Expiry_is_terminal_and_never_negative" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Reset_stops_and_clears_manual_cue" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="ffecd633-11d3-afa0-927d-4b2d8724e49d">
+      <Execution id="9da8e6b4-d887-46c0-a992-46711ddede6d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Reset_stops_and_clears_manual_cue" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Unrelated_catalog_refresh_does_not_reset_running_timer" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="8b1a5b93-b368-261f-7809-29b080184ff5">
+      <Execution id="d91b7ff2-1ad0-4d6f-96b0-5cada173d63b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Unrelated_catalog_refresh_does_not_reset_running_timer" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Selection_never_starts_and_expiry_never_switches_talk" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="d8ff226e-ee6d-9a33-9204-bc1b2d2c25ee">
+      <Execution id="411461d2-e62f-41e1-acb6-d95146170764" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Selection_never_starts_and_expiry_never_switches_talk" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Invalid_settings_leave_original_state_untouched" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="30060def-920b-a9c2-015d-cc8d9fd3b545">
+      <Execution id="803a9aa3-e3ff-40a3-8a7b-291b4de94cb0" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Invalid_settings_leave_original_state_untouched" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 300, expected: Warning)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="653c0032-50e2-54c3-faa6-14a5a2ec6017">
+      <Execution id="5a4b3a70-071e-4aa9-9053-d0a2bee772fd" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Event_talk_and_cleared_context_reset_single_authority_and_retain_settings" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="3184852e-3156-a3b6-74cc-d067bafb8ae2">
+      <Execution id="889f9cca-25bf-4d10-acbf-48e504b3a10f" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Event_talk_and_cleared_context_reset_single_authority_and_retain_settings" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Repeated_commands_are_safe" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="20d4f788-f25b-4401-c521-b3507dad405f">
+      <Execution id="d8dd0dbf-c2b7-4244-be65-ccc72312b008" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Repeated_commands_are_safe" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.PresentationTimerTests.Exact_default_cue_boundaries(seconds: 600, expected: Expired)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timerslovable\avsystem.core.tests.dll" id="5019ed6c-9d4e-f503-12d8-e4a07af0b46d">
+      <Execution id="a53c0165-aea2-41fa-8a55-2eec6f7194cb" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersLovable\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.PresentationTimerTests" name="Exact_default_cue_boundaries" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="20d4f788-f25b-4401-c521-b3507dad405f" executionId="d8dd0dbf-c2b7-4244-be65-ccc72312b008" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="30060def-920b-a9c2-015d-cc8d9fd3b545" executionId="803a9aa3-e3ff-40a3-8a7b-291b4de94cb0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b1a5b93-b368-261f-7809-29b080184ff5" executionId="d91b7ff2-1ad0-4d6f-96b0-5cada173d63b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="165f1a43-fe5f-7c0b-3a1c-f7c30f57b845" executionId="f8b8be89-e25f-49b7-9e2d-e379a0aed398" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f47829a3-739e-8619-deb3-6c709f7013ce" executionId="37508eef-e26f-4858-8e09-b366e9397c3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d661d84-7594-ac6d-22a5-af738d45e246" executionId="65a37664-a2c2-4a12-ba9e-b5a0a49831fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="653c0032-50e2-54c3-faa6-14a5a2ec6017" executionId="5a4b3a70-071e-4aa9-9053-d0a2bee772fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8ff226e-ee6d-9a33-9204-bc1b2d2c25ee" executionId="411461d2-e62f-41e1-acb6-d95146170764" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83eebe3f-fe30-5d7e-90d2-4871cc6cb003" executionId="ed41b565-608f-491c-b6ac-83d51e18a167" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21505637-7b7a-2079-36b1-47d35e814b8d" executionId="c448b61c-dbc0-4651-8068-6dbf8879913c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6db9c241-1699-e211-2c6c-e8d6c9bbba70" executionId="ff5fcb11-8e1c-42ec-aa5a-3fcd14090ed5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6872e090-eca5-b7cd-5a5c-285b07267465" executionId="d82dc490-2e1b-47a3-be5b-37b29c1467d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5019ed6c-9d4e-f503-12d8-e4a07af0b46d" executionId="a53c0165-aea2-41fa-8a55-2eec6f7194cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5329fcf2-4ddb-2087-c55f-f592d8761047" executionId="5c3edb50-c57c-4be1-8078-5602795babc0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ffecd633-11d3-afa0-927d-4b2d8724e49d" executionId="9da8e6b4-d887-46c0-a992-46711ddede6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e26de4db-9cf7-de3b-32cc-5d89a5a4a1f2" executionId="b3bb5565-bde2-42d7-8c2e-9a3842661163" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="296955f6-9f99-0321-8611-52d988d4f445" executionId="fa59b3ff-3390-447a-bdbb-bd143601ee66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eecd9965-6015-4f1d-f16e-068d1a0588ed" executionId="68581087-09cc-4053-8f45-f80a66834b6e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fc71256f-6251-e43f-0e52-6e6b0842f8df" executionId="26b60ddd-a459-449f-b818-51de74c6f0d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3184852e-3156-a3b6-74cc-d067bafb8ae2" executionId="889f9cca-25bf-4d10-acbf-48e504b3a10f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="20" executed="20" passed="20" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:01.34]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.49]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.50]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:02.37]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

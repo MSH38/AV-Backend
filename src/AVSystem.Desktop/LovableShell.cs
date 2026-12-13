@@ -216,8 +216,8 @@ public sealed class LovableShell : Grid
             Children.Clear(); ColumnDefinitions.Clear(); ColumnDefinitions.Add(new() { Width = new(Small ? 72 : Narrow ? 205 : 226) }); ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
             Children.Add(BuildSidebar());
             var content = V(BuildNavbar());
-            if (!online && vm.CurrentPageKey != "events") content.Children.Add(new Border { Background = B(WarningSoft), Padding = new(22, 12, 22, 12), Child = H(10, I("wifi", 16, Warning), T("Offline mode · Synchronized presentations remain available. Transfers are queued until reconnection.", 12, Warning)) });
-            if (vm.Events?.ActiveEvent != null && vm.CurrentPageKey is not ("events" or "av-operator"))
+            if (!online && vm.CurrentPageKey is not ("events" or "timers")) content.Children.Add(new Border { Background = B(WarningSoft), Padding = new(22, 12, 22, 12), Child = H(10, I("wifi", 16, Warning), T("Offline mode · Synchronized presentations remain available. Transfers are queued until reconnection.", 12, Warning)) });
+            if (vm.Events?.ActiveEvent != null && vm.CurrentPageKey is not ("events" or "av-operator" or "timers"))
                 content.Children.Add(T("TEST DATA — STATIC API: active event is session-only. This demo page is not connected to its data.", 12, Warning));
             var main = BuildOverview(); main.Margin = new(Pad, Compact ? 20 : Mobile ? 18 : ActualWidth >= 1600 ? 30 : Narrow ? 22 : 26, Pad, 20); main.MaxWidth = 1800 - 2 * Pad; content.Children.Add(main);
             workspace = new ScrollViewer { Content = content, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, CanContentScroll = false };
@@ -234,7 +234,7 @@ public sealed class LovableShell : Grid
         var top = V(brand);
         if (!Small)
         {
-            var operatorPage = vm!.CurrentPageKey is "av-operator" or "events";
+            var operatorPage = vm!.CurrentPageKey is "av-operator" or "events" or "timers";
             var head = Between(H(8, I("building2", 14, SideText), T(operatorPage ? "No hall authorized" : hall, 11, SideText, 700)), I("chevrons-up-down", 12, SideText));
             var body = V(head, Space(T(operatorPage ? "Assignments unavailable" : vm.CurrentEventText, 9, SideMuted), 8), Space(H(4, new Ellipse { Width = 6, Height = 6, Fill = B(operatorPage ? Warning : Success) }, T(operatorPage ? "Identity service unavailable" : online ? "Local network connected" : "Offline · local files available", 9, SideMuted)), 8));
             top.Children.Add(new Border { Child = body, Margin = new(15, 0, 15, 18), Padding = new(12), BorderThickness = new(1), BorderBrush = B(SideAccent), Background = B("#1C2030"), CornerRadius = new(6) });
@@ -244,7 +244,7 @@ public sealed class LovableShell : Grid
         AutomationProperties.SetName(collapse, collapsed ? "Expand sidebar" : "Collapse sidebar");
         collapse.Content = I(collapsed ? "chevron-right" : "chevron-left", 16, SideMuted);
         bottom.Children.Add(Space(Between(Small ? new Border() : T("TECHNITE v1.0.0", 9, SideMuted), collapse), 0, 0, 16));
-        var operatorWorkspace = vm!.CurrentPageKey is "av-operator" or "events";
+        var operatorWorkspace = vm!.CurrentPageKey is "av-operator" or "events" or "timers";
         var profile = Small ? H(0, Avatar(operatorWorkspace ? "?" : "MA")) : H(8, Avatar(operatorWorkspace ? "?" : "MA"), V(T(operatorWorkspace ? "Not authenticated" : "Mohamed Ali", 11, SideText, 700), Space(T(operatorWorkspace ? "No operator role loaded" : "Media Server Operator", 9, SideMuted), 4)));
         var profileButton = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator\nLocal operator session · No authentication connected"), kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
         if (operatorWorkspace) profileButton.IsEnabled = false;
@@ -271,6 +271,8 @@ public sealed class LovableShell : Grid
     }
     private UIElement BuildNavbar()
     {
+        if (vm!.CurrentPageKey == "timers")
+            return new Border { Height = 66, Background = Brushes.White, Padding = new(16, 8, 16, 8), Child = T("Timers & Cues · Media Server authority · Explicit local and paired receiver outputs", 12) };
         if (vm!.CurrentPageKey == "events" || vm.Events?.ActiveEvent != null && vm.CurrentPageKey != "av-operator")
             return new Border { MinHeight = 66, Background = Brushes.White, Padding = new(20, 12, 20, 12),
                 Child = V(T("Workspace › " + vm.CurrentPageTitle, 13), T(vm.Events?.ActiveEvent is { } selected
@@ -333,6 +335,7 @@ public sealed class LovableShell : Grid
     private StackPanel BuildOverview()
     {
         if (vm!.CurrentPageKey == "events") return V(new AVSystem.Desktop.Views.EventsView(vm.Events));
+        if (vm!.CurrentPageKey == "timers") return V(new AVSystem.Desktop.Views.TimersView(vm.Timers, vm.TimerAudio, vm.TimerOutputs));
         if (vm!.CurrentPageKey == "av-operator") return new AVSystem.Desktop.Views.AvOperatorView(vm.AvOperator);
         var title = V(T(vm!.CurrentPageKey == "overview" ? "Control Room Overview" : vm.CurrentPageTitle, Mobile ? 21 : 25, Fg, 800, Mobile ? 28.35 : 33.75), Space(T(vm.CurrentPageDescription, 12, Muted), 5));
         if (vm.CurrentPageKey != "overview") return V(title);

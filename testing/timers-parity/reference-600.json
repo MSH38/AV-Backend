@@ -1,0 +1,399 @@
+{
+  "width": 600,
+  "height": 1000,
+  "dpr": 1,
+  "elements": {
+    ".page-heading": [
+      {
+        "text": "Timers & CuesSaved event configuration and temporary live-session overrides.Save configuration",
+        "rect": {
+          "x": 84,
+          "y": 84,
+          "width": 489,
+          "height": 98.34375,
+          "top": 84,
+          "right": 573,
+          "bottom": 182.34375,
+          "left": 84
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "15px"
+      }
+    ],
+    ".control-grid": [
+      {
+        "text": "Saved event configurationEvent settingsDefault duration (minutes)Warning threshold (minutes)Target logical screenPodium ScreenChairperson ScreenMain ScreenOvertime behaviorCount upHold at zeroSound behaviorSilentWarning chimeWarning and end chimeTimer colorsNormalWarningOvertimeFlash during overtimeConfirm timer stop and resetLive timerRunning12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 minTemporary live overrideLive onlySaved duration: 20 minutes · Current live changes do not modify event settings.Extend 5 minReset override",
+        "rect": {
+          "x": 84,
+          "y": 205.34375,
+          "width": 489,
+          "height": 958,
+          "top": 205.34375,
+          "right": 573,
+          "bottom": 1163.34375,
+          "left": 84
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "18px"
+      }
+    ],
+    ".panel": [
+      {
+        "text": "Saved event configurationEvent settingsDefault duration (minutes)Warning threshold (minutes)Target logical screenPodium ScreenChairperson ScreenMain ScreenOvertime behaviorCount upHold at zeroSound behaviorSilentWarning chimeWarning and end chimeTimer colorsNormalWarningOvertimeFlash during overtimeConfirm timer stop and reset",
+        "rect": {
+          "x": 84,
+          "y": 205.34375,
+          "width": 489,
+          "height": 510,
+          "top": 205.34375,
+          "right": 573,
+          "bottom": 715.34375,
+          "left": 84
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Live timerRunning12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 min",
+        "rect": {
+          "x": 84,
+          "y": 733.34375,
+          "width": 489,
+          "height": 267,
+          "top": 733.34375,
+          "right": 573,
+          "bottom": 1000.34375,
+          "left": 84
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "oklch(0.235 0.025 265)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Temporary live overrideLive onlySaved duration: 20 minutes · Current live changes do not modify event settings.Extend 5 minReset override",
+        "rect": {
+          "x": 84,
+          "y": 1020.34375,
+          "width": 489,
+          "height": 143,
+          "top": 1020.34375,
+          "right": 573,
+          "bottom": 1163.34375,
+          "left": 84
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".panel-heading": [
+      {
+        "text": "Saved event configurationEvent settings",
+        "rect": {
+          "x": 85,
+          "y": 206.34375,
+          "width": 487,
+          "height": 47,
+          "top": 206.34375,
+          "right": 572,
+          "bottom": 253.34375,
+          "left": 85
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "12px",
+        "gap": "10px"
+      },
+      {
+        "text": "Live timerRunning",
+        "rect": {
+          "x": 85,
+          "y": 734.34375,
+          "width": 487,
+          "height": 47,
+          "top": 734.34375,
+          "right": 572,
+          "bottom": 781.34375,
+          "left": 85
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "12px",
+        "gap": "10px"
+      },
+      {
+        "text": "Temporary live overrideLive only",
+        "rect": {
+          "x": 85,
+          "y": 1021.34375,
+          "width": 487,
+          "height": 47,
+          "top": 1021.34375,
+          "right": 572,
+          "bottom": 1068.34375,
+          "left": 85
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "12px",
+        "gap": "10px"
+      }
+    ],
+    ".panel-body": [
+      {
+        "text": "Default duration (minutes)Warning threshold (minutes)Target logical screenPodium ScreenChairperson ScreenMain ScreenOvertime behaviorCount upHold at zeroSound behaviorSilentWarning chimeWarning and end chimeTimer colorsNormalWarningOvertimeFlash during overtimeConfirm timer stop and reset",
+        "rect": {
+          "x": 85,
+          "y": 253.34375,
+          "width": 487,
+          "height": 461,
+          "top": 253.34375,
+          "right": 572,
+          "bottom": 714.34375,
+          "left": 85
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "15px",
+        "gap": "16px"
+      },
+      {
+        "text": "12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 min",
+        "rect": {
+          "x": 85,
+          "y": 781.34375,
+          "width": 487,
+          "height": 218,
+          "top": 781.34375,
+          "right": 572,
+          "bottom": 999.34375,
+          "left": 85
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "12px 23px 18px",
+        "gap": "normal"
+      },
+      {
+        "text": "Saved duration: 20 minutes · Current live changes do not modify event settings.Extend 5 minReset override",
+        "rect": {
+          "x": 85,
+          "y": 1068.34375,
+          "width": 487,
+          "height": 94,
+          "top": 1068.34375,
+          "right": 572,
+          "bottom": 1162.34375,
+          "left": 85
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "15px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-panel": [
+      {
+        "text": "Live timerRunning12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 min",
+        "rect": {
+          "x": 84,
+          "y": 733.34375,
+          "width": 489,
+          "height": 267,
+          "top": 733.34375,
+          "right": 573,
+          "bottom": 1000.34375,
+          "left": 84
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "oklch(0.235 0.025 265)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-digits": [
+      {
+        "text": "12:34",
+        "rect": {
+          "x": 108,
+          "y": 797.34375,
+          "width": 441,
+          "height": 77.5,
+          "top": 797.34375,
+          "right": 549,
+          "bottom": 874.84375,
+          "left": 108
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-label": [
+      {
+        "text": "REMAINING TIME",
+        "rect": {
+          "x": 108,
+          "y": 874.84375,
+          "width": 441,
+          "height": 15,
+          "top": 874.84375,
+          "right": 549,
+          "bottom": 889.84375,
+          "left": 108
+        },
+        "color": "oklch(0.67 0.025 263)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "10px / 15px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-controls": [
+      {
+        "text": "1 minPause1 min",
+        "rect": {
+          "x": 108,
+          "y": 949.34375,
+          "width": 441,
+          "height": 32,
+          "top": 949.34375,
+          "right": 549,
+          "bottom": 981.34375,
+          "left": 108
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "7px"
+      }
+    ],
+    ".field": [
+      {
+        "text": "",
+        "rect": {
+          "x": 100,
+          "y": 293.34375,
+          "width": 220.5,
+          "height": 38,
+          "top": 293.34375,
+          "right": 320.5,
+          "bottom": 331.34375,
+          "left": 100
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px / 18px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 336.5,
+          "y": 293.34375,
+          "width": 220.5,
+          "height": 38,
+          "top": 293.34375,
+          "right": 557,
+          "bottom": 331.34375,
+          "left": 336.5
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px / 18px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "Podium ScreenChairperson ScreenMain Screen",
+        "rect": {
+          "x": 100,
+          "y": 372.34375,
+          "width": 457,
+          "height": 39,
+          "top": 372.34375,
+          "right": 557,
+          "bottom": 411.34375,
+          "left": 100
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "Count upHold at zero",
+        "rect": {
+          "x": 100,
+          "y": 452.34375,
+          "width": 457,
+          "height": 39,
+          "top": 452.34375,
+          "right": 557,
+          "bottom": 491.34375,
+          "left": 100
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "SilentWarning chimeWarning and end chime",
+        "rect": {
+          "x": 100,
+          "y": 532.34375,
+          "width": 457,
+          "height": 39,
+          "top": 532.34375,
+          "right": 557,
+          "bottom": 571.34375,
+          "left": 100
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      }
+    ]
+  },
+  "colors": {
+    "--timer": "oklch(0.235 0.025 265)",
+    "--sidebar-foreground": "oklch(0.95 0.008 250)",
+    "--sidebar-muted": "oklch(0.67 0.025 263)",
+    "--sidebar-accent": "oklch(0.32 0.032 270)",
+    "--primary": "oklch(0.43 0.075 210)",
+    "--foreground": "oklch(0.25 0.027 265)",
+    "--muted-foreground": "oklch(0.55 0.023 255)",
+    "--border": "oklch(0.906 0.009 250)",
+    "--warning": "oklch(0.58 0.125 77)",
+    "--success": "oklch(0.48 0.11 161)"
+  }
+}

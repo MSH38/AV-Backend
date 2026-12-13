@@ -1,0 +1,36 @@
+{
+  "physicalDeliveryVerified": false,
+  "displays": [
+    {
+      "Id": "\\\\?\\DISPLAY#BOE08A5#4\u00268d5772a\u00260\u0026UID265988#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+      "Name": "\\\\.\\DISPLAY1 \u2014 Generic PnP Monitor (1920 \u00D7 1080)",
+      "Left": 0,
+      "Top": 0,
+      "Width": 1920,
+      "Height": 1080,
+      "Primary": true,
+      "Mirrored": false,
+      "LogicalId": "00000000-0000-0000-0000-000000000000",
+      "Authorized": false,
+      "Presenter": true
+    }
+  ],
+  "results": [
+    {
+      "test": "Off-desktop output did not steal foreground focus",
+      "passed": true
+    },
+    {
+      "test": "Actual WPF renderer shows countdown, flashing and stale state",
+      "passed": true
+    },
+    {
+      "test": "Authoritative visibility hides output",
+      "passed": true
+    },
+    {
+      "test": "Removed assigned fixture closes without fallback; explicit reauthorization required",
+      "passed": true
+    }
+  ]
+}

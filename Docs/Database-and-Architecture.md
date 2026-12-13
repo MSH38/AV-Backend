@@ -2,11 +2,19 @@
 
 ## Approved decision authority and implementation hold
 
+Scope update, 2026-12-10: later explicit user instructions authorize the Timers & Cues increment. DEC-004 records Media Server timer authority. References below to the implementation hold must not be read as requiring reapproval of that authorized timer work; unrelated development and production migration changes remain outside scope.
+
 The [architecture decision register](Architecture-Decisions.md) records explicitly approved DEC-001 (Laravel owns the AV Cloud API and production PostgreSQL schema/migrations; .NET owns WPF and local SQLite), DEC-002 (Talk 0..N Presentations, each Presentation belongs to one Talk initially and can have multiple immutable Versions, explicit default selection), and DEC-003 (implementation hold). DEC-001/002 are approved designs, not implemented changes.
 
 These decisions supersede conflicting historical recommendations below, including conditional Laravel ownership and unqualified EF Core cloud migration ownership. Existing migrations and databases must not be modified. No source/API/schema/WPF implementation may resume until manual testing is completed and the project owner explicitly authorizes it. Use the [manual testing checklist](Manual-Testing-Checklist.md) for current-functionality review.
 
 ## Decisions
+
+### Media Server / Podium authority correction — 2026-12-10
+
+[DEC-004](Architecture-Decisions.md#dec-004--media-server-operational-authority-and-podium-independence) supersedes older specifications that place authoritative timer control on the Podium. The Media Server/AV Operator is the single operational timer authority; the existing local timer remains the basis of control. Podium receivers render received state and may interpolate between updates, but must reconcile to Media Server state and must not create competing authoritative sessions.
+
+Podium staff retain normal independent local presentation operation. Timer outputs require real display enumeration and explicit manual logical-role assignments, support multiple destinations, and must not interfere with or steal focus from audience presentation playback. No display role or capture isolation is inferred from Windows numbering. Remote control remains subject to authorization; this correction is not evidence that transport, receivers, display isolation or remote input already work.
 
 - Cloud database: PostgreSQL.
 - Local database: one SQLite database per event package, named with the event name and year.

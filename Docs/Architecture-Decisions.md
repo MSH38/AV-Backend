@@ -2,6 +2,8 @@
 
 Recorded: 2026-12-02. Authority: explicit project-owner approval in the Phase 0 Decision Update.
 
+Updated: 2026-12-10. DEC-004 records the project owner's explicit Media Server / Podium architectural correction. It supersedes conflicting timer-authority statements in earlier specifications.
+
 These decisions supersede conflicting recommendations in earlier documents. Approval of a design is not evidence of implementation. Existing source, migrations and databases remain unchanged.
 
 ## DEC-001 — Backend Ownership
@@ -33,7 +35,7 @@ Current gap: cloud presentations still relate to event speakers without an expli
 
 ## DEC-003 — Implementation Hold
 
-Status: **Approved; active now.**
+Status: **Approved historical hold; unrelated development remains on hold.** Later explicit user instructions authorize scoped Timers & Cues work; see DEC-004. The original terms below are retained as the historical decision, not as a request to reapprove already authorized timer work.
 
 - Record DEC-001 and DEC-002 as approved design decisions.
 - Do not implement these decisions yet.
@@ -43,6 +45,44 @@ Status: **Approved; active now.**
 Current permitted activity: inspect existing behavior and prepare/maintain architecture and manual-testing documentation. This update does not authorize new integration, migration execution, transfer enablement, fixes, dependency changes or feature development.
 
 Manual testing uses the [current-functionality checklist](Manual-Testing-Checklist.md). A reported defect is evidence for review, not permission to fix it. Test completion alone does not lift the hold.
+
+## DEC-004 — Media Server operational authority and Podium independence
+
+Status: **Approved architectural correction, 2026-12-10.** Authority: the project owner's explicit "Approved Architectural Clarification — Media Server and Podium Responsibilities" instruction.
+
+### Media Server authority
+
+- The Media Server running the AV Operator application is the central controller and single authoritative source of operational timer state.
+- Preserve the existing Media Server local timer as the basis of control. Do not create a competing authoritative Podium timer session.
+- The Media Server owns duration, start/pause/resume/reset, add/subtract time, warning/critical thresholds, flashing, alarms and acknowledgment, visibility, and selected output routing.
+- Central event, agenda, speaker, presentation and synchronization management, device supervision, live control, and authorized Podium monitoring/intervention are Media Server responsibilities. This does not change DEC-001's Laravel/PostgreSQL ownership.
+- Remote viewing, keyboard/mouse control and presentation intervention are architectural responsibilities, not claims of existing functionality or authorization to implement unrelated remote-control features in the timer increment.
+
+### Podium independence
+
+- A physically present Podium operator must remain able to open PowerPoint/PDF/video files, browse event folders, start/end presentations, change slides, and use the local keyboard/mouse normally.
+- Routine presentation operation must not depend on per-action Media Server intervention.
+- A Podium timer receiver renders Media Server state on assigned displays. It may interpolate remaining time between messages, but must reconcile to Media Server state; interpolation is not independent timer authority.
+
+### Display routing and presentation isolation
+
+- Supported output destinations are the operator preview, directly attached monitors/projectors/dedicated timer displays, Podium presenter displays, and other explicitly assigned remote displays; multiple selected outputs may render simultaneously.
+- Enumerate real physical displays and let the operator assign logical roles manually. Windows display numbers do not establish presenter/audience roles. Logical identities remain distinct from physical mappings.
+- Audience presentation, presenter timer and Podium operator desktop are independent outputs. Timer rendering must not replace, minimize, close, interrupt or steal focus from the active presentation.
+- Render only on explicitly assigned physical displays. Do not silently fall back to an unassigned output when a target disconnects.
+- Display enumeration alone does not establish audience/OBS isolation or prove remote rendering. Connection, receipt, rendering and physical display verification must remain distinguishable.
+
+Supersedes: the earlier technical specification's requirement that the Podium own authoritative timer state. Podium persistence or cached snapshots, if later implemented, must not transfer authority away from the Media Server.
+
+### Continued isolation, communication and audio requirements
+
+- A disconnected or changed assigned display must be reported, never replaced automatically by another display. Local presentation operation must remain unaffected.
+- LAN communication retains mutually authenticated WebSockets, identified devices, acknowledgments, state versions, heartbeat/connection monitoring, reconnection and rejection of duplicate/outdated state.
+- During a connection failure the Media Server remains authoritative; the receiver may estimate the last received state, visibly marked stale. Reconnection reconciles rather than restarts the timer.
+- Remote assistance is future work requiring authentication, authorization, visible session indicators, local termination and audit logging. It must not lock/log out the local operator. No remote input endpoints are authorized by this timer increment.
+- Recorded/custom alarm audio, volume, preview and stop controls remain local to the Media Server. Podium receivers and presenter outputs are visual only.
+
+Implementation status (2026-12-13): scoped timer delivery now includes explicit local physical-display routing, a visual-only Podium receiver, pinned-certificate mutual TLS WebSockets, versioned snapshots/acknowledgments, stale estimation and reconnect reconciliation. Trust and routing choices are session-only; local device identities persist in the current-user certificate store. Remote desktop/input, durable enrollment/auditing and actual two-PC/display isolation verification are not implemented or proven. See the [timer output verification record](../testing/timer-outputs/README.md). Unrelated development, schemas and production migrations remain outside scope.
 
 ## Remaining contract work — not newly approved
 

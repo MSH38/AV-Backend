@@ -1,0 +1,467 @@
+[
+    {
+        "name":  "",
+        "type":  "ControlType.Image",
+        "enabled":  true
+    },
+    {
+        "name":  "Collapse sidebar",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Operator profile",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "?",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true
+    },
+    {
+        "name":  "Overview",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Events",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Live Control",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Agenda",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Presentations",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Speakers",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Devices",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Synchronization",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Readiness",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "OBS \u0026 Outputs",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Recovery",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Audit Log",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Users \u0026 Roles",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Settings",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "AV Operator",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Pane",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues · Local operator controls only · Presenter delivery unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Apply timer settings",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Apply timer settings",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Timers \u0026 Cues",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Configure event timer behavior and control live visual cues.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "TEST DATA — Technite Medical Innovation Summit 2027 / Safer Clinical Decisions",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Presenter Cue Delivery — Unavailable",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Context changed: local timer stopped and reset. Press Start explicitly. Playback was not changed.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Session only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Event timer configuration",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Duration (seconds)",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Duration (seconds)",
+        "type":  "ControlType.Edit",
+        "enabled":  true
+    },
+    {
+        "name":  "Warning (seconds)",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Warning (seconds)",
+        "type":  "ControlType.Edit",
+        "enabled":  true
+    },
+    {
+        "name":  "Critical (seconds)",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Critical (seconds)",
+        "type":  "ControlType.Edit",
+        "enabled":  true
+    },
+    {
+        "name":  "Target logical screen",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "AV Operator preview only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Overtime behavior",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Hold at zero",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Sound behavior",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Silent",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Timer colors",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Normal",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Warning",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Critical / Expired",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Reset before editing settings. Defaults: warning at 05:00, critical at 01:00.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Settings are retained for this context in memory only, not saved to an event package.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Live timer",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "25:00",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "READY — NORMAL",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Elapsed: 0.0 seconds",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ProgressBar",
+        "enabled":  true
+    },
+    {
+        "name":  "Target: AV Operator preview only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Start timer",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Start timer",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Pause timer",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Pause timer",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Resume timer",
+        "type":  "ControlType.Button",
+        "enabled":  false
+    },
+    {
+        "name":  "Resume timer",
+        "type":  "ControlType.Text",
+        "enabled":  false
+    },
+    {
+        "name":  "Reset timer",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Reset timer",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview only",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Temporary live override",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Temporary visual cues do not change timer settings or presentation playback.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "LOCAL CUE PREVIEW ONLY",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "NORMAL (timer)",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview NORMAL",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview NORMAL",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview WARNING",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview WARNING",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview CRITICAL",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview CRITICAL",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview EXPIRED",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Preview EXPIRED",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Clear manual cue",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "Clear manual cue",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "Nothing is sent to a presenter. No projector or OBS output. Reset restores duration; it never changes playback.",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.ScrollBar",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Thumb",
+        "enabled":  true
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Button",
+        "enabled":  true
+    }
+]

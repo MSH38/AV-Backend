@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="fc495f7c-a88a-4bfe-87a7-ce7ccc795561" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-13 11:09:15" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T11:09:15.9298767+02:00" queuing="2026-12-13T11:09:15.9298776+02:00" start="2026-12-13T11:09:00.2105511+02:00" finish="2026-12-13T11:09:25.6006277+02:00" />
+  <TestSettings name="default" id="479c5224-235a-4bee-9047-421c5d29e788">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-13_11_09_15" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="920952f5-5450-438b-bd47-2a0c9ff0d9ca" testId="6e863a39-be98-fdf7-d05c-e97b42f226e9" testName="AVSystem.Core.Tests.TimerTransportTests.No_certificate_or_wrong_certificate_cannot_connect(wrong: False)" computerName="DESKTOP-T92CH15" duration="00:00:03.6661184" startTime="2026-12-13T11:09:17.9122617+02:00" endTime="2026-12-13T11:09:17.9122622+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="920952f5-5450-438b-bd47-2a0c9ff0d9ca" />
+    <UnitTestResult executionId="b07100d6-262c-474a-adb4-d3151014d71c" testId="2a7e55db-cd6a-e04e-fddb-f5014665e8cb" testName="AVSystem.Core.Tests.TimerDeliveryTests.Negative_time_and_invalid_thresholds_are_rejected" computerName="DESKTOP-T92CH15" duration="00:00:00.0021541" startTime="2026-12-13T11:09:15.0819950+02:00" endTime="2026-12-13T11:09:15.0819956+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b07100d6-262c-474a-adb4-d3151014d71c" />
+    <UnitTestResult executionId="0c7cc5be-9558-4f67-922d-7c92039bbbf4" testId="28630e99-48dc-8379-73ee-c2a22396205a" testName="AVSystem.Core.Tests.TimerDeliveryTests.Replica_estimates_locally_but_does_not_become_authority_when_disconnected" computerName="DESKTOP-T92CH15" duration="00:00:00.0794938" startTime="2026-12-13T11:09:15.0259548+02:00" endTime="2026-12-13T11:09:15.0259557+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c7cc5be-9558-4f67-922d-7c92039bbbf4" />
+    <UnitTestResult executionId="9e281715-8a44-4762-ba39-2f01b4b9d507" testId="1db99436-75ae-a7a4-aec1-cf550182e8e6" testName="AVSystem.Core.Tests.TimerDeliveryTests.Wrong_identity_scope_protocol_and_old_or_duplicate_versions_are_rejected" computerName="DESKTOP-T92CH15" duration="00:00:00.0424679" startTime="2026-12-13T11:09:15.0704454+02:00" endTime="2026-12-13T11:09:15.0704462+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e281715-8a44-4762-ba39-2f01b4b9d507" />
+    <UnitTestResult executionId="e7ba08e0-afe2-4c41-8427-0d9b4a36fb6e" testId="9c614add-4915-655c-7af9-2fd5fb554f80" testName="AVSystem.Core.Tests.TimerDeliveryTests.Paused_projection_does_not_advance_and_visibility_is_authoritative" computerName="DESKTOP-T92CH15" duration="00:00:00.0050651" startTime="2026-12-13T11:09:15.0767224+02:00" endTime="2026-12-13T11:09:15.0767231+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7ba08e0-afe2-4c41-8427-0d9b4a36fb6e" />
+    <UnitTestResult executionId="a134ba90-db49-4d0c-bf4a-238aaeb1cd35" testId="1d4ba7c4-5bc9-1c96-88f4-df9cd8557475" testName="AVSystem.Core.Tests.TimerTransportTests.No_certificate_or_wrong_certificate_cannot_connect(wrong: True)" computerName="DESKTOP-T92CH15" duration="00:00:02.9652816" startTime="2026-12-13T11:09:20.8802565+02:00" endTime="2026-12-13T11:09:20.8802572+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a134ba90-db49-4d0c-bf4a-238aaeb1cd35" />
+    <UnitTestResult executionId="7e934451-defe-43c4-839f-6b85c22b5a5d" testId="be3c2dd0-e97a-4d10-8169-56b514aa6c8c" testName="AVSystem.Core.Tests.TimerDeliveryTests.Reconnection_reconciles_remaining_time_without_restarting_timer" computerName="DESKTOP-T92CH15" duration="00:00:00.0011640" startTime="2026-12-13T11:09:15.0793993+02:00" endTime="2026-12-13T11:09:15.0794020+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e934451-defe-43c4-839f-6b85c22b5a5d" />
+    <UnitTestResult executionId="f9ce9f4f-ced0-478e-bed4-b0c57e0c7db5" testId="83febe06-29b6-6f28-0ca4-886b8b717956" testName="AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate" computerName="DESKTOP-T92CH15" duration="00:00:02.3747987" startTime="2026-12-13T11:09:25.3724977+02:00" endTime="2026-12-13T11:09:25.3724994+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9ce9f4f-ced0-478e-bed4-b0c57e0c7db5">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Net.WebSockets.WebSocketException : Unable to connect to the remote server&#xD;
+---- System.Net.Http.HttpRequestException : The SSL connection could not be established, see inner exception.&#xD;
+-------- System.IO.IOException : Received an unexpected EOF or 0 bytes from the transport stream.</Message>
+          <StackTrace>   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)&#xD;
+   at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)&#xD;
+   at AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate() in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\TimerTransportTests.cs:line 24&#xD;
+   at AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate() in D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\TimerTransportTests.cs:line 28&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at System.Net.Http.ConnectHelper.EstablishSslConnectionAsync(SslClientAuthenticationOptions sslOptions, HttpRequestMessage request, Boolean async, Stream stream, CancellationToken cancellationToken)&#xD;
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)&#xD;
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)&#xD;
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)&#xD;
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)&#xD;
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)&#xD;
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)&#xD;
+   at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)&#xD;
+----- Inner Stack Trace -----&#xD;
+   at System.Net.Security.SslStream.ReceiveHandshakeFrameAsync[TIOAdapter](CancellationToken cancellationToken)&#xD;
+   at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)&#xD;
+   at System.Net.Http.ConnectHelper.EstablishSslConnectionAsync(SslClientAuthenticationOptions sslOptions, HttpRequestMessage request, Boolean async, Stream stream, CancellationToken cancellationToken)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2f78a44f-9c22-4a60-9377-1de04e7087c4" testId="81dc458e-d7f1-bcbd-5513-e3ca05f158ee" testName="AVSystem.Core.Tests.TimerTransportTests.Wrong_server_pin_is_rejected_by_sender" computerName="DESKTOP-T92CH15" duration="00:00:02.0527585" startTime="2026-12-13T11:09:22.9355082+02:00" endTime="2026-12-13T11:09:22.9355086+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f78a44f-9c22-4a60-9377-1de04e7087c4" />
+    <UnitTestResult executionId="3d003e4a-5a78-41d8-ad88-17a31dfaf6ab" testId="cf763fb5-4f76-3734-a63c-e3668814148b" testName="AVSystem.Core.Tests.TimerDeliveryTests.Session_cannot_change_inside_connection_but_can_change_after_authenticated_reconnect" computerName="DESKTOP-T92CH15" duration="00:00:00.6834766" startTime="2026-12-13T11:09:14.9456911+02:00" endTime="2026-12-13T11:09:14.9478908+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d003e4a-5a78-41d8-ad88-17a31dfaf6ab" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.TimerDeliveryTests.Reconnection_reconciles_remaining_time_without_restarting_timer" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="be3c2dd0-e97a-4d10-8169-56b514aa6c8c">
+      <Execution id="7e934451-defe-43c4-839f-6b85c22b5a5d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerDeliveryTests" name="Reconnection_reconciles_remaining_time_without_restarting_timer" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="83febe06-29b6-6f28-0ca4-886b8b717956">
+      <Execution id="f9ce9f4f-ced0-478e-bed4-b0c57e0c7db5" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTransportTests" name="Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerDeliveryTests.Negative_time_and_invalid_thresholds_are_rejected" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="2a7e55db-cd6a-e04e-fddb-f5014665e8cb">
+      <Execution id="b07100d6-262c-474a-adb4-d3151014d71c" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerDeliveryTests" name="Negative_time_and_invalid_thresholds_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerDeliveryTests.Replica_estimates_locally_but_does_not_become_authority_when_disconnected" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="28630e99-48dc-8379-73ee-c2a22396205a">
+      <Execution id="0c7cc5be-9558-4f67-922d-7c92039bbbf4" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerDeliveryTests" name="Replica_estimates_locally_but_does_not_become_authority_when_disconnected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTransportTests.No_certificate_or_wrong_certificate_cannot_connect(wrong: True)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="1d4ba7c4-5bc9-1c96-88f4-df9cd8557475">
+      <Execution id="a134ba90-db49-4d0c-bf4a-238aaeb1cd35" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTransportTests" name="No_certificate_or_wrong_certificate_cannot_connect" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTransportTests.No_certificate_or_wrong_certificate_cannot_connect(wrong: False)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="6e863a39-be98-fdf7-d05c-e97b42f226e9">
+      <Execution id="920952f5-5450-438b-bd47-2a0c9ff0d9ca" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTransportTests" name="No_certificate_or_wrong_certificate_cannot_connect" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerDeliveryTests.Paused_projection_does_not_advance_and_visibility_is_authoritative" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="9c614add-4915-655c-7af9-2fd5fb554f80">
+      <Execution id="e7ba08e0-afe2-4c41-8427-0d9b4a36fb6e" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerDeliveryTests" name="Paused_projection_does_not_advance_and_visibility_is_authoritative" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerDeliveryTests.Wrong_identity_scope_protocol_and_old_or_duplicate_versions_are_rejected" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="1db99436-75ae-a7a4-aec1-cf550182e8e6">
+      <Execution id="9e281715-8a44-4762-ba39-2f01b4b9d507" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerDeliveryTests" name="Wrong_identity_scope_protocol_and_old_or_duplicate_versions_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTransportTests.Wrong_server_pin_is_rejected_by_sender" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="81dc458e-d7f1-bcbd-5513-e3ca05f158ee">
+      <Execution id="2f78a44f-9c22-4a60-9377-1de04e7087c4" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTransportTests" name="Wrong_server_pin_is_rejected_by_sender" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerDeliveryTests.Session_cannot_change_inside_connection_but_can_change_after_authenticated_reconnect" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="cf763fb5-4f76-3734-a63c-e3668814148b">
+      <Execution id="3d003e4a-5a78-41d8-ad88-17a31dfaf6ab" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerDeliveryTests" name="Session_cannot_change_inside_connection_but_can_change_after_authenticated_reconnect" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6e863a39-be98-fdf7-d05c-e97b42f226e9" executionId="920952f5-5450-438b-bd47-2a0c9ff0d9ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a7e55db-cd6a-e04e-fddb-f5014665e8cb" executionId="b07100d6-262c-474a-adb4-d3151014d71c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="28630e99-48dc-8379-73ee-c2a22396205a" executionId="0c7cc5be-9558-4f67-922d-7c92039bbbf4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1db99436-75ae-a7a4-aec1-cf550182e8e6" executionId="9e281715-8a44-4762-ba39-2f01b4b9d507" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c614add-4915-655c-7af9-2fd5fb554f80" executionId="e7ba08e0-afe2-4c41-8427-0d9b4a36fb6e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d4ba7c4-5bc9-1c96-88f4-df9cd8557475" executionId="a134ba90-db49-4d0c-bf4a-238aaeb1cd35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be3c2dd0-e97a-4d10-8169-56b514aa6c8c" executionId="7e934451-defe-43c4-839f-6b85c22b5a5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83febe06-29b6-6f28-0ca4-886b8b717956" executionId="f9ce9f4f-ced0-478e-bed4-b0c57e0c7db5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81dc458e-d7f1-bcbd-5513-e3ca05f158ee" executionId="2f78a44f-9c22-4a60-9377-1de04e7087c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf763fb5-4f76-3734-a63c-e3668814148b" executionId="3d003e4a-5a78-41d8-ad88-17a31dfaf6ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="10" executed="10" passed="9" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:03.12]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:03.41]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:03.43]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:14.70]       System.Net.WebSockets.WebSocketException : Unable to connect to the remote server&#xD;
+[xUnit.net 00:00:14.70]       ---- System.Net.Http.HttpRequestException : The SSL connection could not be established, see inner exception.&#xD;
+[xUnit.net 00:00:14.70]       -------- System.IO.IOException : Received an unexpected EOF or 0 bytes from the transport stream.&#xD;
+[xUnit.net 00:00:14.70]       Stack Trace:&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\TimerTransportTests.cs(24,0): at AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate()&#xD;
+[xUnit.net 00:00:14.70]         D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\TimerTransportTests.cs(28,0): at AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate()&#xD;
+[xUnit.net 00:00:14.70]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:14.70]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.Http.ConnectHelper.EstablishSslConnectionAsync(SslClientAuthenticationOptions sslOptions, HttpRequestMessage request, Boolean async, Stream stream, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)&#xD;
+[xUnit.net 00:00:14.70]            at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.70]            at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)&#xD;
+[xUnit.net 00:00:14.70]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:14.71]            at System.Net.Security.SslStream.ReceiveHandshakeFrameAsync[TIOAdapter](CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.71]            at System.Net.Security.SslStream.ForceAuthenticationAsync[TIOAdapter](Boolean receiveFirst, Byte[] reAuthenticationData, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.71]            at System.Net.Http.ConnectHelper.EstablishSslConnectionAsync(SslClientAuthenticationOptions sslOptions, HttpRequestMessage request, Boolean async, Stream stream, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:14.71]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-T92CH15" outcome="Error" timestamp="2026-12-13T11:09:25.3636520+02:00">
+        <Text>[xUnit.net 00:00:14.70]     AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

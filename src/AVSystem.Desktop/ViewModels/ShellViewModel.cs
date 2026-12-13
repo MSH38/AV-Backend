@@ -31,6 +31,11 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     {
         AvOperator = avOperator;
         Events = events;
+        Timers = new AVSystem.Core.Timers.TimerWorkspace(events);
+        TimerAudio = new TimerAudioController(Timers.Timer);
+        TimerOutputs = new AVSystem.Desktop.Timers.TimerOutputController(Timers);
+        if (System.Windows.Application.Current is { } app) app.Exit += (_, _) => TimerAudio.Dispose();
+        if (System.Windows.Application.Current is { } outputApp) outputApp.Exit += (_, _) => TimerOutputs.Dispose();
         if (events != null) events.PropertyChanged += (_, e) => {
             if (e.PropertyName == nameof(events.ActiveEvent)) PropertyChanged?.Invoke(this, new(nameof(CurrentEventText)));
         };
@@ -61,6 +66,9 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     public ICommand NavigateCommand { get; }
     public AvOperatorViewModel AvOperator { get; }
     public AVSystem.Core.Events.EventCatalogWorkspace? Events { get; }
+    public AVSystem.Core.Timers.TimerWorkspace Timers { get; }
+    public TimerAudioController TimerAudio { get; }
+    public AVSystem.Desktop.Timers.TimerOutputController TimerOutputs { get; }
     public string CurrentPageTitle { get => _currentPageTitle; private set => SetField(ref _currentPageTitle, value); }
     public string CurrentPageDescription { get => _currentPageDescription; private set => SetField(ref _currentPageDescription, value); }
     public string CurrentPageKey { get => _currentPageKey; private set => SetField(ref _currentPageKey, value); }
@@ -88,7 +96,7 @@ public sealed class ShellViewModel : INotifyPropertyChanged
             "synchronization" => "Download progress, checksums, retries, and failures will appear here.",
             "readiness" => "The event readiness checklist will appear here.",
             "outputs" => "OBS scenes and logical presentation outputs will appear here.",
-            "timers" => "Live timers and cue controls will appear here.",
+            "timers" => "Local presentation timer and operator-only visual cue preview.",
             "recovery" => "Recovery package export and restore will appear here.",
             "audit" => "Local audit events waiting for cloud submission will appear here.",
             "users" => "Users, roles, and permissions will appear here.",

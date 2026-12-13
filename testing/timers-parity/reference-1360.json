@@ -1,0 +1,399 @@
+{
+  "width": 1360,
+  "height": 1000,
+  "dpr": 1,
+  "elements": {
+    ".page-heading": [
+      {
+        "text": "Timers & CuesSaved event configuration and temporary live-session overrides.Save configuration",
+        "rect": {
+          "x": 256,
+          "y": 92,
+          "width": 1074,
+          "height": 56.75,
+          "top": 92,
+          "right": 1330,
+          "bottom": 148.75,
+          "left": 256
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "15px"
+      }
+    ],
+    ".control-grid": [
+      {
+        "text": "Saved event configurationEvent settingsDefault duration (minutes)Warning threshold (minutes)Target logical screenPodium ScreenChairperson ScreenMain ScreenOvertime behaviorCount upHold at zeroSound behaviorSilentWarning chimeWarning and end chimeTimer colorsNormalWarningOvertimeFlash during overtimeConfirm timer stop and resetLive timerRunning12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 minTemporary live overrideLive onlySaved duration: 20 minutes · Current live changes do not modify event settings.Extend 5 minReset override",
+        "rect": {
+          "x": 256,
+          "y": 171.75,
+          "width": 1074,
+          "height": 530,
+          "top": 171.75,
+          "right": 1330,
+          "bottom": 701.75,
+          "left": 256
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "18px"
+      }
+    ],
+    ".panel": [
+      {
+        "text": "Saved event configurationEvent settingsDefault duration (minutes)Warning threshold (minutes)Target logical screenPodium ScreenChairperson ScreenMain ScreenOvertime behaviorCount upHold at zeroSound behaviorSilentWarning chimeWarning and end chimeTimer colorsNormalWarningOvertimeFlash during overtimeConfirm timer stop and reset",
+        "rect": {
+          "x": 256,
+          "y": 171.75,
+          "width": 641.875,
+          "height": 530,
+          "top": 171.75,
+          "right": 897.875,
+          "bottom": 701.75,
+          "left": 256
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Live timerRunning12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 min",
+        "rect": {
+          "x": 915.875,
+          "y": 171.75,
+          "width": 414.109375,
+          "height": 277,
+          "top": 171.75,
+          "right": 1329.984375,
+          "bottom": 448.75,
+          "left": 915.875
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "oklch(0.235 0.025 265)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Temporary live overrideLive onlySaved duration: 20 minutes · Current live changes do not modify event settings.Extend 5 minReset override",
+        "rect": {
+          "x": 915.875,
+          "y": 468.75,
+          "width": 414.109375,
+          "height": 179,
+          "top": 468.75,
+          "right": 1329.984375,
+          "bottom": 647.75,
+          "left": 915.875
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".panel-heading": [
+      {
+        "text": "Saved event configurationEvent settings",
+        "rect": {
+          "x": 257,
+          "y": 172.75,
+          "width": 639.875,
+          "height": 57,
+          "top": 172.75,
+          "right": 896.875,
+          "bottom": 229.75,
+          "left": 257
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "17px 19px",
+        "gap": "10px"
+      },
+      {
+        "text": "Live timerRunning",
+        "rect": {
+          "x": 916.875,
+          "y": 172.75,
+          "width": 412.109375,
+          "height": 57,
+          "top": 172.75,
+          "right": 1328.984375,
+          "bottom": 229.75,
+          "left": 916.875
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "17px 19px",
+        "gap": "10px"
+      },
+      {
+        "text": "Temporary live overrideLive only",
+        "rect": {
+          "x": 916.875,
+          "y": 469.75,
+          "width": 412.109375,
+          "height": 57,
+          "top": 469.75,
+          "right": 1328.984375,
+          "bottom": 526.75,
+          "left": 916.875
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "17px 19px",
+        "gap": "10px"
+      }
+    ],
+    ".panel-body": [
+      {
+        "text": "Default duration (minutes)Warning threshold (minutes)Target logical screenPodium ScreenChairperson ScreenMain ScreenOvertime behaviorCount upHold at zeroSound behaviorSilentWarning chimeWarning and end chimeTimer colorsNormalWarningOvertimeFlash during overtimeConfirm timer stop and reset",
+        "rect": {
+          "x": 257,
+          "y": 229.75,
+          "width": 639.875,
+          "height": 471,
+          "top": 229.75,
+          "right": 896.875,
+          "bottom": 700.75,
+          "left": 257
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "20px",
+        "gap": "16px"
+      },
+      {
+        "text": "12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 min",
+        "rect": {
+          "x": 916.875,
+          "y": 229.75,
+          "width": 412.109375,
+          "height": 218,
+          "top": 229.75,
+          "right": 1328.984375,
+          "bottom": 447.75,
+          "left": 916.875
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "12px 23px 18px",
+        "gap": "normal"
+      },
+      {
+        "text": "Saved duration: 20 minutes · Current live changes do not modify event settings.Extend 5 minReset override",
+        "rect": {
+          "x": 916.875,
+          "y": 526.75,
+          "width": 412.109375,
+          "height": 120,
+          "top": 526.75,
+          "right": 1328.984375,
+          "bottom": 646.75,
+          "left": 916.875
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "20px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-panel": [
+      {
+        "text": "Live timerRunning12:34REMAINING TIMEElapsed 07:26Duration 20:001 minPause1 min",
+        "rect": {
+          "x": 915.875,
+          "y": 171.75,
+          "width": 414.109375,
+          "height": 277,
+          "top": 171.75,
+          "right": 1329.984375,
+          "bottom": 448.75,
+          "left": 915.875
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "oklch(0.235 0.025 265)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-digits": [
+      {
+        "text": "12:34",
+        "rect": {
+          "x": 939.875,
+          "y": 245.75,
+          "width": 366.109375,
+          "height": 77.5,
+          "top": 245.75,
+          "right": 1305.984375,
+          "bottom": 323.25,
+          "left": 939.875
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-label": [
+      {
+        "text": "REMAINING TIME",
+        "rect": {
+          "x": 939.875,
+          "y": 323.25,
+          "width": 366.109375,
+          "height": 15,
+          "top": 323.25,
+          "right": 1305.984375,
+          "bottom": 338.25,
+          "left": 939.875
+        },
+        "color": "oklch(0.67 0.025 263)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "10px / 15px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ],
+    ".timer-controls": [
+      {
+        "text": "1 minPause1 min",
+        "rect": {
+          "x": 939.875,
+          "y": 397.75,
+          "width": 366.109375,
+          "height": 32,
+          "top": 397.75,
+          "right": 1305.984375,
+          "bottom": 429.75,
+          "left": 939.875
+        },
+        "color": "oklch(0.95 0.008 250)",
+        "background": "rgba(0, 0, 0, 0)",
+        "font": "13px / 19.5px Manrope, sans-serif",
+        "padding": "0px",
+        "gap": "7px"
+      }
+    ],
+    ".field": [
+      {
+        "text": "",
+        "rect": {
+          "x": 277,
+          "y": 274.75,
+          "width": 291.9375,
+          "height": 38,
+          "top": 274.75,
+          "right": 568.9375,
+          "bottom": 312.75,
+          "left": 277
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px / 18px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "",
+        "rect": {
+          "x": 584.9375,
+          "y": 274.75,
+          "width": 291.9375,
+          "height": 38,
+          "top": 274.75,
+          "right": 876.875,
+          "bottom": 312.75,
+          "left": 584.9375
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px / 18px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "Podium ScreenChairperson ScreenMain Screen",
+        "rect": {
+          "x": 277,
+          "y": 353.75,
+          "width": 599.875,
+          "height": 39,
+          "top": 353.75,
+          "right": 876.875,
+          "bottom": 392.75,
+          "left": 277
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "Count upHold at zero",
+        "rect": {
+          "x": 277,
+          "y": 433.75,
+          "width": 599.875,
+          "height": 39,
+          "top": 433.75,
+          "right": 876.875,
+          "bottom": 472.75,
+          "left": 277
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      },
+      {
+        "text": "SilentWarning chimeWarning and end chime",
+        "rect": {
+          "x": 277,
+          "y": 513.75,
+          "width": 599.875,
+          "height": 39,
+          "top": 513.75,
+          "right": 876.875,
+          "bottom": 552.75,
+          "left": 277
+        },
+        "color": "oklch(0.25 0.027 265)",
+        "background": "oklch(1 0 0)",
+        "font": "600 12px Manrope, sans-serif",
+        "padding": "9px 11px",
+        "gap": "normal"
+      }
+    ]
+  },
+  "colors": {
+    "--timer": "oklch(0.235 0.025 265)",
+    "--sidebar-foreground": "oklch(0.95 0.008 250)",
+    "--sidebar-muted": "oklch(0.67 0.025 263)",
+    "--sidebar-accent": "oklch(0.32 0.032 270)",
+    "--primary": "oklch(0.43 0.075 210)",
+    "--foreground": "oklch(0.25 0.027 265)",
+    "--muted-foreground": "oklch(0.55 0.023 255)",
+    "--border": "oklch(0.906 0.009 250)",
+    "--warning": "oklch(0.58 0.125 77)",
+    "--success": "oklch(0.48 0.11 161)"
+  }
+}

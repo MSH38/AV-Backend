@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8a4ab02f-c1cf-43e6-a95a-089e4ef4a2ee" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-13 11:13:50" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-13T11:13:50.7207647+02:00" queuing="2026-12-13T11:13:50.7207653+02:00" start="2026-12-13T11:13:39.4835373+02:00" finish="2026-12-13T11:13:50.7448559+02:00" />
+  <TestSettings name="default" id="19c9070f-0014-48e1-ac64-df8fb1a380dc">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-13_11_13_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8b60b21a-2194-4225-acac-9fa83b0c7f52" testId="83febe06-29b6-6f28-0ca4-886b8b717956" testName="AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate" computerName="DESKTOP-T92CH15" duration="00:00:03.9126266" startTime="2026-12-13T11:13:50.5112064+02:00" endTime="2026-12-13T11:13:50.5112389+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b60b21a-2194-4225-acac-9fa83b0c7f52" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.TimerTransportTests.Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timeroutputs\avsystem.core.tests.dll" id="83febe06-29b6-6f28-0ca4-886b8b717956">
+      <Execution id="8b60b21a-2194-4225-acac-9fa83b0c7f52" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTransportTests" name="Actual_mutual_TLS_socket_applies_and_acknowledges_state_and_rejects_duplicate" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="83febe06-29b6-6f28-0ca4-886b8b717956" executionId="8b60b21a-2194-4225-acac-9fa83b0c7f52" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:02.24]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:03.13]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:03.15]   Starting:    AVSystem.Core.Tests&#xD;
+dbug: Microsoft.Extensions.Hosting.Internal.Host[1]&#xD;
+      Hosting starting&#xD;
+info: Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware[9]&#xD;
+      Certificate with thumbprint DCC582E024F178A153430A0D436A81D153496198 lacks the subjectAlternativeName (SAN) extension and may not be accepted by browsers.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: https://127.0.0.1:59052&#xD;
+dbug: Microsoft.AspNetCore.Hosting.Diagnostics[13]&#xD;
+      Loaded hosting startup assembly testhost&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Production&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimerOutputs&#xD;
+dbug: Microsoft.Extensions.Hosting.Internal.Host[2]&#xD;
+      Hosting started&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Connections[39]&#xD;
+      Connection id "0HNQOV5J60MLB" accepted.&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Connections[1]&#xD;
+      Connection id "0HNQOV5J60MLB" started.&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Https.Internal.HttpsConnectionMiddleware[3]&#xD;
+      Connection 0HNQOV5J60MLB established using the following protocol: Tls13&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET https://127.0.0.1:59052/timer - - -&#xD;
+dbug: Microsoft.AspNetCore.HostFiltering.HostFilteringMiddleware[0]&#xD;
+      Wildcard detected, all requests with hosts will be allowed.&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets[6]&#xD;
+      Connection id "0HNQOV5J60MLB" received FIN.&#xD;
+dbug: Microsoft.Extensions.Hosting.Internal.Host[3]&#xD;
+      Hosting stopping&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets[7]&#xD;
+      Connection id "0HNQOV5J60MLB" sending FIN because: "The Socket transport's send loop completed gracefully."&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Connections[10]&#xD;
+      Connection id "0HNQOV5J60MLB" disconnecting.&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET https://127.0.0.1:59052/timer - 101 - - 297.7565ms&#xD;
+dbug: Microsoft.AspNetCore.Server.Kestrel.Connections[2]&#xD;
+      Connection id "0HNQOV5J60MLB" stopped.&#xD;
+dbug: Microsoft.Extensions.Hosting.Internal.Host[4]&#xD;
+      Hosting stopped&#xD;
+[xUnit.net 00:00:07.23]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

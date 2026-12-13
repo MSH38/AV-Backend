@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="71433a94-b935-445b-b196-8593cebb6b13" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-10 16:22:16" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T16:22:16.8653988+02:00" queuing="2026-12-10T16:22:16.8653992+02:00" start="2026-12-10T16:22:11.0695280+02:00" finish="2026-12-10T16:22:16.8717504+02:00" />
+  <TestSettings name="default" id="5e262ab6-b624-4c8e-ad3c-3109b8d05dd2">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-10_16_22_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="899ba262-a038-4773-a3d2-3713fcf19ae3" testId="eefec80c-eb06-ce5f-dae3-94658e80cd1f" testName="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;abc&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.0011641" startTime="2026-12-10T16:22:16.7402709+02:00" endTime="2026-12-10T16:22:16.7402710+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="899ba262-a038-4773-a3d2-3713fcf19ae3" />
+    <UnitTestResult executionId="34e2324d-4e90-44b9-a019-999fa810784a" testId="8de268de-67f3-eb9c-1fac-42e429ce06f4" testName="AVSystem.Core.Tests.TimerTimeInputTests.Minutes_accept_whole_and_fractional_values(input: &quot;10&quot;, seconds: 600)" computerName="DESKTOP-T92CH15" duration="00:00:00.3260419" startTime="2026-12-10T16:22:16.7334189+02:00" endTime="2026-12-10T16:22:16.7334620+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34e2324d-4e90-44b9-a019-999fa810784a" />
+    <UnitTestResult executionId="f318bf34-88d9-4646-809b-7c816ba50add" testId="e3b106d5-0178-5c50-9978-1e1624297596" testName="AVSystem.Core.Tests.TimerTimeInputTests.Switching_units_preserves_unsaved_values" computerName="DESKTOP-T92CH15" duration="00:00:00.0072426" startTime="2026-12-10T16:22:16.7443612+02:00" endTime="2026-12-10T16:22:16.7443616+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f318bf34-88d9-4646-809b-7c816ba50add" />
+    <UnitTestResult executionId="dc79f63c-ccb2-4fc5-b3a1-10083330252c" testId="a0140e0b-cb0a-d131-6da2-cf360256d9d2" testName="AVSystem.Core.Tests.TimerTimeInputTests.Minutes_accept_whole_and_fractional_values(input: &quot;1.5&quot;, seconds: 90)" computerName="DESKTOP-T92CH15" duration="00:00:00.0005888" startTime="2026-12-10T16:22:16.7383515+02:00" endTime="2026-12-10T16:22:16.7383517+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc79f63c-ccb2-4fc5-b3a1-10083330252c" />
+    <UnitTestResult executionId="b8edb5b5-3eda-4bd1-b69b-9cc76221d466" testId="413eda89-28de-6d46-06fc-8e40161ef711" testName="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;NaN&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000563" startTime="2026-12-10T16:22:16.7403457+02:00" endTime="2026-12-10T16:22:16.7403458+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8edb5b5-3eda-4bd1-b69b-9cc76221d466" />
+    <UnitTestResult executionId="a44bc7aa-0b16-40e8-a880-a10159babeb1" testId="909895af-cd76-b267-24b2-f4844fb56197" testName="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;0&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.0003663" startTime="2026-12-10T16:22:16.7401785+02:00" endTime="2026-12-10T16:22:16.7401787+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a44bc7aa-0b16-40e8-a880-a10159babeb1" />
+    <UnitTestResult executionId="f64a76da-6639-4faa-a380-5342450595fe" testId="9a7a9867-5c8e-226d-e250-acbf250b5cc3" testName="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;-1&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.0012936" startTime="2026-12-10T16:22:16.7399081+02:00" endTime="2026-12-10T16:22:16.7399082+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f64a76da-6639-4faa-a380-5342450595fe" />
+    <UnitTestResult executionId="62122314-36fc-47fb-8453-f1fc6b18eb34" testId="0825e8fb-f267-b76c-fac0-267ed630d39b" testName="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;1441&quot;)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000690" startTime="2026-12-10T16:22:16.7403110+02:00" endTime="2026-12-10T16:22:16.7403115+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62122314-36fc-47fb-8453-f1fc6b18eb34" />
+    <UnitTestResult executionId="28b30d7d-551f-436f-a05f-d781cc7ee32d" testId="01a34fe3-d53e-7cb7-6dda-9ac56d470a8a" testName="AVSystem.Core.Tests.TimerTimeInputTests.Minutes_accept_whole_and_fractional_values(input: &quot;0.5&quot;, seconds: 30)" computerName="DESKTOP-T92CH15" duration="00:00:00.0000217" startTime="2026-12-10T16:22:16.7396956+02:00" endTime="2026-12-10T16:22:16.7396961+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28b30d7d-551f-436f-a05f-d781cc7ee32d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;abc&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="eefec80c-eb06-ce5f-dae3-94658e80cd1f">
+      <Execution id="899ba262-a038-4773-a3d2-3713fcf19ae3" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Invalid_minutes_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Minutes_accept_whole_and_fractional_values(input: &quot;0.5&quot;, seconds: 30)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="01a34fe3-d53e-7cb7-6dda-9ac56d470a8a">
+      <Execution id="28b30d7d-551f-436f-a05f-d781cc7ee32d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Minutes_accept_whole_and_fractional_values" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Switching_units_preserves_unsaved_values" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="e3b106d5-0178-5c50-9978-1e1624297596">
+      <Execution id="f318bf34-88d9-4646-809b-7c816ba50add" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Switching_units_preserves_unsaved_values" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;0&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="909895af-cd76-b267-24b2-f4844fb56197">
+      <Execution id="a44bc7aa-0b16-40e8-a880-a10159babeb1" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Invalid_minutes_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;-1&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="9a7a9867-5c8e-226d-e250-acbf250b5cc3">
+      <Execution id="f64a76da-6639-4faa-a380-5342450595fe" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Invalid_minutes_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;NaN&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="413eda89-28de-6d46-06fc-8e40161ef711">
+      <Execution id="b8edb5b5-3eda-4bd1-b69b-9cc76221d466" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Invalid_minutes_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Minutes_accept_whole_and_fractional_values(input: &quot;1.5&quot;, seconds: 90)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="a0140e0b-cb0a-d131-6da2-cf360256d9d2">
+      <Execution id="dc79f63c-ccb2-4fc5-b3a1-10083330252c" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Minutes_accept_whole_and_fractional_values" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Invalid_minutes_are_rejected(text: &quot;1441&quot;)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="0825e8fb-f267-b76c-fac0-267ed630d39b">
+      <Execution id="62122314-36fc-47fb-8453-f1fc6b18eb34" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Invalid_minutes_are_rejected" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.TimerTimeInputTests.Minutes_accept_whole_and_fractional_values(input: &quot;10&quot;, seconds: 600)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\timersminutes\avsystem.core.tests.dll" id="8de268de-67f3-eb9c-1fac-42e429ce06f4">
+      <Execution id="34e2324d-4e90-44b9-a019-999fa810784a" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\TimersMinutes\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.TimerTimeInputTests" name="Minutes_accept_whole_and_fractional_values" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="eefec80c-eb06-ce5f-dae3-94658e80cd1f" executionId="899ba262-a038-4773-a3d2-3713fcf19ae3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8de268de-67f3-eb9c-1fac-42e429ce06f4" executionId="34e2324d-4e90-44b9-a019-999fa810784a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3b106d5-0178-5c50-9978-1e1624297596" executionId="f318bf34-88d9-4646-809b-7c816ba50add" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a0140e0b-cb0a-d131-6da2-cf360256d9d2" executionId="dc79f63c-ccb2-4fc5-b3a1-10083330252c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="413eda89-28de-6d46-06fc-8e40161ef711" executionId="b8edb5b5-3eda-4bd1-b69b-9cc76221d466" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="909895af-cd76-b267-24b2-f4844fb56197" executionId="a44bc7aa-0b16-40e8-a880-a10159babeb1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a7a9867-5c8e-226d-e250-acbf250b5cc3" executionId="f64a76da-6639-4faa-a380-5342450595fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0825e8fb-f267-b76c-fac0-267ed630d39b" executionId="62122314-36fc-47fb-8453-f1fc6b18eb34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01a34fe3-d53e-7cb7-6dda-9ac56d470a8a" executionId="28b30d7d-551f-436f-a05f-d781cc7ee32d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.6)&#xD;
+[xUnit.net 00:00:00.98]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.11]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.12]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:01.53]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
