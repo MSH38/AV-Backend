@@ -20,5 +20,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="TimerContent\Assets\timer.js" LogicalName="TimerContent.timer.js" />
+    <EmbeddedResource Include="TimerContent\Assets\timer.css" LogicalName="TimerContent.timer.css" />
+    <EmbeddedResource Include="..\AVSystem.Desktop\Assets\Fonts\Manrope-700.ttf" LogicalName="TimerContent.manrope.ttf" />
+    <EmbeddedResource Include="..\AVSystem.Desktop\Assets\Fonts\OFL.txt" LogicalName="TimerContent.font-license.txt" />
+  </ItemGroup>
 
 </Project>

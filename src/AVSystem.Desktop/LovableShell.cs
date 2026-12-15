@@ -503,7 +503,8 @@ public sealed class LovableShell : Grid
         var description = T("Read-only OBS visibility and physical monitor inventory. Production control remains in OBS Studio.", 12, Muted);
         description.TextWrapping = TextWrapping.Wrap;
         obsMonitoringHost = new Border { Child = BuildObsMonitoringPanels() };
-        return V(T("OBS & Outputs", Mobile ? 21 : 25, Fg, 800), Space(description, 5), Space(obsSettingsView, 20), Space(obsMonitoringHost, 22));
+        return V(T("OBS & Outputs", Mobile ? 21 : 25, Fg, 800), Space(description, 5),
+            Space(new AVSystem.Desktop.Views.TimerSourcesView(vm!.TimerSources), 20), Space(obsSettingsView, 20), Space(obsMonitoringHost, 22));
     }
 
     private Border ObsConnectionBadge() => Pill(obsMonitor.Snapshot.IsFresh ? "OBS connected" : "OBS unavailable / stale", obsMonitor.Snapshot.IsFresh ? "success" : "warning");

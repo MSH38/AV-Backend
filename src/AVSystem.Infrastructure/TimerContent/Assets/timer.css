@@ -1,0 +1,9 @@
+@font-face { font-family: TimerManrope; src: url('/assets/manrope.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+body { display: flex; align-items: center; justify-content: center; font-family: TimerManrope, sans-serif; }
+#frame { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; }
+#digits { color: #ffffff; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#cue { font-size: min(28px, 5vw, 12vh); min-height: 1.4em; }
+#stale { color: #ffcc66; font-size: min(24px, 4vw, 10vh); background: #181e2a; padding: 4px 10px; }
+[hidden] { display: none !important; }
+body[data-role="audience"] #frame { visibility: hidden; }
