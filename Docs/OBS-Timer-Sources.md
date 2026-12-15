@@ -133,6 +133,7 @@ part of the product commit. Failed observer attempts are retained locally rather
 than rewritten as passes. No credentials, machine-specific settings, diagnostic
 binaries or redundant captures belong in the scoped product commit.
 
+
 Integration commit: `feat(obs): add authoritative timer browser sources and in-app setup guide`.
 
 Phase 1 commit `2a7d9df` remains preserved. The approved Phase 2 implementation
@@ -148,6 +149,7 @@ both Copy URL buttons, dynamic applied dimensions (including ignoring unsaved
 edits), readable 800 px and 1250 px layouts, and retained expansion after resizing
 and navigation. The inspection instance did not start a competing content service
 or interrupt the operator's existing paused timer.
+
 
 ## Remaining acceptance follow-ups
 
