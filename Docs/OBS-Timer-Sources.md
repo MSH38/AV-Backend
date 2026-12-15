@@ -133,11 +133,12 @@ part of the product commit. Failed observer attempts are retained locally rather
 than rewritten as passes. No credentials, machine-specific settings, diagnostic
 binaries or redundant captures belong in the scoped product commit.
 
-Recommended commit: `feat(obs): provide authoritative local timer browser sources`.
 
-Phase 1 commit `2a7d9df` is integrated into local main. Phase 2 is delivered on the
-isolated OBS integration branch; publishing that branch does not merge Phase 2
-into main or approve Phase 3.
+Integration commit: `feat(obs): add authoritative timer browser sources and in-app setup guide`.
+
+Phase 1 commit `2a7d9df` remains preserved. The approved Phase 2 implementation
+including the in-app setup guide is integrated into local main as a scoped commit.
+This final integration is local only; it does not approve Phase 3.
 
 ### Setup guide verification
 
@@ -148,3 +149,29 @@ both Copy URL buttons, dynamic applied dimensions (including ignoring unsaved
 edits), readable 800 px and 1250 px layouts, and retained expansion after resizing
 and navigation. The inspection instance did not start a competing content service
 or interrupt the operator's existing paused timer.
+
+
+## Remaining acceptance follow-ups
+
+- Physical WPF timer displays and actual monitor/output routing require hardware
+  acceptance; no assigned physical display was available during software tests.
+- Paired two-PC Podium delivery and presentation coexistence require the actual
+  Podium, network and presentation hardware. Existing authenticated delivery is
+  preserved, not replaced by OBS.
+- Audible alarm playback, absence of duplicated audible alarms and private/audience
+  production routing isolation require operator verification on the target setup.
+- Network-disconnected operation and OBS cold Browser Source first-frame timing
+  remain explicit follow-ups; local assets and loopback-only serving are verified.
+- Long-duration memory monitoring remains open: compare managed heap, private
+  bytes, working set, allocation/GC behavior, thread/handle counts and warm-up
+  versus steady-state trends. Existing soak evidence is retained; memory growth
+  alone is not proof of a leak. No forced garbage collection workaround is used.
+
+Finalization reuses the existing actual OBS acceptance evidence rather than
+repeating the full manual test sequence. Diagnostics, screenshots, credentials,
+access tokens, binaries and machine-specific configuration are excluded from Git.
+
+Final original-checkout validation: solution build passed with zero warnings and
+zero errors; 213 .NET tests passed with four existing skips and zero failures;
+four JavaScript tests passed with zero failures. The full suites ran once for
+this final integration. Existing actual OBS evidence was reused.
