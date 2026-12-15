@@ -30,6 +30,22 @@ public sealed class LovableShell : Grid
     private double lastWidth, lastHeight;
     private ShellViewModel? vm;
     private ScrollViewer? workspace;
+    private readonly AVSystem.Infrastructure.Obs.ObsMonitor obsMonitor = new();
+    private readonly System.Windows.Threading.DispatcherTimer obsRefresh = new() { Interval = TimeSpan.FromMilliseconds(250) };
+    private readonly ObsConnectionController obsConnection;
+    private readonly AVSystem.Desktop.Views.ObsConnectionSettingsView obsSettingsView;
+    private AVSystem.Infrastructure.Obs.ObsSnapshot? displayedObs;
+    private bool obsWasFresh;
+    private Border? obsMonitoringHost, obsNavbarHost;
+    private TextBlock? obsFreshnessText;
+    private readonly List<Action<AVSystem.Infrastructure.Obs.ObsSnapshot>> obsTextUpdates = [];
+    private readonly List<Action<AVSystem.Infrastructure.Obs.ObsSnapshot>> obsOverviewUpdates = [];
+    private Border? obsOverviewBadge;
+    private AVSystem.Infrastructure.Obs.ObsSnapshot? obsPanelSnapshot;
+    private static bool SameObsStructure(AVSystem.Infrastructure.Obs.ObsSnapshot a, AVSystem.Infrastructure.Obs.ObsSnapshot b) =>
+        a.Connected == b.Connected && a.ConnectionEpoch == b.ConnectionEpoch && a.Scenes.SequenceEqual(b.Scenes) && a.Capabilities.SequenceEqual(b.Capabilities) && a.Monitors.SequenceEqual(b.Monitors) &&
+        a.Sources.Select(x => (x.Scene, x.Name, x.Kind, x.ItemId)).SequenceEqual(b.Sources.Select(x => (x.Scene, x.Name, x.Kind, x.ItemId))) &&
+        a.Inputs.Select(x => (x.Name, x.Kind)).SequenceEqual(b.Inputs.Select(x => (x.Name, x.Kind)));
     private bool Compact => ActualHeight <= 950 && ActualWidth > 1000;
     private bool Narrow => ActualWidth <= 1250;
     private bool Mobile => ActualWidth <= 720;
@@ -44,7 +60,44 @@ public sealed class LovableShell : Grid
         Resources.Add(typeof(Button), ButtonStyle());
         Resources.Add(typeof(ScrollBar), ScrollbarStyle());
         Resources.Add(SystemParameters.VerticalScrollBarWidthKey, 15.0);
+        obsConnection = new(obsMonitor);
+        obsConnection.Load();
+        obsSettingsView = new(obsConnection, obsMonitor);
         Loaded += (_, _) => Rebuild();
+        Loaded += (_, _) => obsRefresh.Start();
+        Unloaded += async (_, _) =>
+        {
+            obsRefresh.Stop();
+            await obsConnection.StopAsync();
+        };
+        obsRefresh.Tick += (_, _) =>
+        {
+            var previous = displayedObs;
+            displayedObs = obsMonitor.Snapshot;
+            var freshnessChanged = obsWasFresh != displayedObs.IsFresh;
+            obsWasFresh = displayedObs.IsFresh;
+            if (vm?.CurrentPageKey == "outputs" && obsMonitoringHost is { IsLoaded: true })
+            {
+                // Refresh data/age without detaching the connection form or its focused input.
+                if (obsPanelSnapshot == null || !SameObsStructure(obsPanelSnapshot, displayedObs) || freshnessChanged)
+                {
+                    obsMonitoringHost.Child = BuildObsMonitoringPanels();
+                    if (obsNavbarHost != null) obsNavbarHost.Child = ObsConnectionBadge();
+                }
+                else
+                {
+                    if (previous != displayedObs) foreach (var update in obsTextUpdates) update(displayedObs);
+                    else if (obsFreshnessText != null) obsFreshnessText.Text = ObsFreshnessValue(displayedObs);
+                    obsPanelSnapshot = displayedObs;
+                }
+            }
+            else if (vm?.CurrentPageKey == "overview")
+            {
+                if (previous != displayedObs || freshnessChanged) foreach (var update in obsOverviewUpdates) update(displayedObs);
+                if ((previous?.Connected != displayedObs.Connected || freshnessChanged) && obsOverviewBadge != null)
+                    obsOverviewBadge.Child = ObsConnectionBadge();
+            }
+        };
         DataContextChanged += (_, e) =>
         {
             if (vm != null) vm.PropertyChanged -= PageChanged;
@@ -213,10 +266,15 @@ public sealed class LovableShell : Grid
         try
         {
             lastWidth = ActualWidth; lastHeight = ActualHeight; var oldOffset = workspace?.VerticalOffset ?? 0;
+            if (obsSettingsView.Parent is Panel oldObsPanel) oldObsPanel.Children.Remove(obsSettingsView);
+            else if (obsSettingsView.Parent is Border oldObsBorder) oldObsBorder.Child = null;
+            // Release controls and snapshot closures from the previous page/layout.
+            obsTextUpdates.Clear(); obsOverviewUpdates.Clear(); obsPanelSnapshot = null;
+            obsMonitoringHost = null; obsNavbarHost = null; obsOverviewBadge = null; obsFreshnessText = null;
             Children.Clear(); ColumnDefinitions.Clear(); ColumnDefinitions.Add(new() { Width = new(Small ? 72 : Narrow ? 205 : 226) }); ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
             Children.Add(BuildSidebar());
             var content = V(BuildNavbar());
-            if (!online && vm.CurrentPageKey is not ("events" or "timers")) content.Children.Add(new Border { Background = B(WarningSoft), Padding = new(22, 12, 22, 12), Child = H(10, I("wifi", 16, Warning), T("Offline mode · Synchronized presentations remain available. Transfers are queued until reconnection.", 12, Warning)) });
+            if (!online && vm.CurrentPageKey is not ("events" or "timers" or "outputs")) content.Children.Add(new Border { Background = B(WarningSoft), Padding = new(22, 12, 22, 12), Child = H(10, I("wifi", 16, Warning), T("Offline mode · Synchronized presentations remain available. Transfers are queued until reconnection.", 12, Warning)) });
             if (vm.Events?.ActiveEvent != null && vm.CurrentPageKey is not ("events" or "av-operator" or "timers"))
                 content.Children.Add(T("TEST DATA — STATIC API: active event is session-only. This demo page is not connected to its data.", 12, Warning));
             var main = BuildOverview(); main.Margin = new(Pad, Compact ? 20 : Mobile ? 18 : ActualWidth >= 1600 ? 30 : Narrow ? 22 : 26, Pad, 20); main.MaxWidth = 1800 - 2 * Pad; content.Children.Add(main);
@@ -234,7 +292,7 @@ public sealed class LovableShell : Grid
         var top = V(brand);
         if (!Small)
         {
-            var operatorPage = vm!.CurrentPageKey is "av-operator" or "events" or "timers";
+            var operatorPage = vm!.CurrentPageKey is "av-operator" or "events" or "timers" or "outputs";
             var head = Between(H(8, I("building2", 14, SideText), T(operatorPage ? "No hall authorized" : hall, 11, SideText, 700)), I("chevrons-up-down", 12, SideText));
             var body = V(head, Space(T(operatorPage ? "Assignments unavailable" : vm.CurrentEventText, 9, SideMuted), 8), Space(H(4, new Ellipse { Width = 6, Height = 6, Fill = B(operatorPage ? Warning : Success) }, T(operatorPage ? "Identity service unavailable" : online ? "Local network connected" : "Offline · local files available", 9, SideMuted)), 8));
             top.Children.Add(new Border { Child = body, Margin = new(15, 0, 15, 18), Padding = new(12), BorderThickness = new(1), BorderBrush = B(SideAccent), Background = B("#1C2030"), CornerRadius = new(6) });
@@ -244,7 +302,7 @@ public sealed class LovableShell : Grid
         AutomationProperties.SetName(collapse, collapsed ? "Expand sidebar" : "Collapse sidebar");
         collapse.Content = I(collapsed ? "chevron-right" : "chevron-left", 16, SideMuted);
         bottom.Children.Add(Space(Between(Small ? new Border() : T("TECHNITE v1.0.0", 9, SideMuted), collapse), 0, 0, 16));
-        var operatorWorkspace = vm!.CurrentPageKey is "av-operator" or "events" or "timers";
+        var operatorWorkspace = vm!.CurrentPageKey is "av-operator" or "events" or "timers" or "outputs";
         var profile = Small ? H(0, Avatar(operatorWorkspace ? "?" : "MA")) : H(8, Avatar(operatorWorkspace ? "?" : "MA"), V(T(operatorWorkspace ? "Not authenticated" : "Mohamed Ali", 11, SideText, 700), Space(T(operatorWorkspace ? "No operator role loaded" : "Media Server Operator", 9, SideMuted), 4)));
         var profileButton = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator\nLocal operator session · No authentication connected"), kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
         if (operatorWorkspace) profileButton.IsEnabled = false;
@@ -271,6 +329,12 @@ public sealed class LovableShell : Grid
     }
     private UIElement BuildNavbar()
     {
+        if (vm!.CurrentPageKey == "outputs")
+        {
+            obsNavbarHost = new Border { Child = ObsConnectionBadge() };
+            return new Border { MinHeight = 66, Background = Brushes.White, Padding = new(20, 12, 20, 12),
+                Child = Between(T("Workspace › OBS & Outputs", 13), obsNavbarHost) };
+        }
         if (vm!.CurrentPageKey == "timers")
             return new Border { Height = 66, Background = Brushes.White, Padding = new(16, 8, 16, 8), Child = T("Timers & Cues · Media Server authority · Explicit local and paired receiver outputs", 12) };
         if (vm!.CurrentPageKey == "events" || vm.Events?.ActiveEvent != null && vm.CurrentPageKey != "av-operator")
@@ -338,6 +402,7 @@ public sealed class LovableShell : Grid
         if (vm!.CurrentPageKey == "timers") return V(new AVSystem.Desktop.Views.TimersView(vm.Timers, vm.TimerAudio, vm.TimerOutputs));
         if (vm!.CurrentPageKey == "av-operator") return new AVSystem.Desktop.Views.AvOperatorView(vm.AvOperator);
         var title = V(T(vm!.CurrentPageKey == "overview" ? "Control Room Overview" : vm.CurrentPageTitle, Mobile ? 21 : 25, Fg, 800, Mobile ? 28.35 : 33.75), Space(T(vm.CurrentPageDescription, 12, Muted), 5));
+        if (vm.CurrentPageKey == "outputs") return BuildObsOutputs();
         if (vm.CurrentPageKey != "overview") return V(title);
         var actions = H(8); if (!Narrow) actions.Children.Add(Space(H(6, I("refresh-cw", 12), T("Last sync 10:02:18", 10, Muted)), right: 8)); actions.Children.Add(Btn("Readiness check", "shield-check", () => Nav("readiness"))); actions.Children.Add(Space(Btn("Open live control", "radio", () => Nav("live-control"), "primary"), left: 8));
         var p = V(Space(Mobile ? V(title, Space(actions, 15)) : Between(title, actions), bottom: Compact ? 17 : 23));
@@ -416,10 +481,117 @@ public sealed class LovableShell : Grid
     }
     private Border BuildObs()
     {
-        var p = V(); string[] labels = ["OBS application", "Program scene", "Preview scene", "Last update"], values = ["Running", "Main Stage", "Speaker + Slides", "10:07:24"];
-        for (int i = 0; i < 4; i++) p.Children.Add(Space(Between(T(labels[i], 11, Muted), T(values[i], 11, i == 0 ? Success : Fg, 600)), i == 0 ? 0 : 12));
+        var state = obsMonitor.Snapshot;
+        var p = V(); string[] labels = ["OBS connection", "Program scene", "Preview scene", "Streaming", "Recording", "Last update (UTC)"];
+        Func<AVSystem.Infrastructure.Obs.ObsSnapshot, string>[] values = [s => s.IsFresh ? "Connected" : "Unavailable / stale", s => s.Program ?? "Unknown", s => s.Preview ?? "Not available", s => s.Streaming?.ToString() ?? "Unknown", s => s.Recording?.ToString() ?? "Unknown", s => s.UpdatedAt?.ToString("HH:mm:ss") ?? "Never"];
+        for (int i = 0; i < labels.Length; i++)
+        {
+            var value = values[i]; var text = T(value(state), 11, Fg, 600);
+            obsOverviewUpdates.Add(next => { var content = value(next); if (text.Text != content) text.Text = content; });
+            p.Children.Add(Space(Between(T(labels[i], 11, Muted), text), i == 0 ? 0 : 12));
+        }
         p.Children.Add(Space(new Border { Padding = new(0, 12, 0, 0), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(Line), Child = Between(T("Status monitoring only", 9, Muted), Link("Details", "outputs")) }, 20));
-        return Card(V(PanelHeading("OBS status", "radio", Pill("Connected")), new Border { Padding = new(BodyPad), Child = p }));
+        obsOverviewBadge = new Border { Child = ObsConnectionBadge() };
+        return Card(V(PanelHeading("OBS status", "radio", obsOverviewBadge), new Border { Padding = new(BodyPad), Child = p }));
+    }
+
+    private StackPanel BuildObsOutputs()
+    {
+        // Keep field values (including masked, unsaved input) across monitoring refresh/navigation.
+        if (obsSettingsView.Parent is Panel previousParent) previousParent.Children.Remove(obsSettingsView);
+        else if (obsSettingsView.Parent is Border previousBorder) previousBorder.Child = null;
+        var description = T("Read-only OBS visibility and physical monitor inventory. Production control remains in OBS Studio.", 12, Muted);
+        description.TextWrapping = TextWrapping.Wrap;
+        obsMonitoringHost = new Border { Child = BuildObsMonitoringPanels() };
+        return V(T("OBS & Outputs", Mobile ? 21 : 25, Fg, 800), Space(description, 5), Space(obsSettingsView, 20), Space(obsMonitoringHost, 22));
+    }
+
+    private Border ObsConnectionBadge() => Pill(obsMonitor.Snapshot.IsFresh ? "OBS connected" : "OBS unavailable / stale", obsMonitor.Snapshot.IsFresh ? "success" : "warning");
+
+    private static string ObsFreshnessValue(AVSystem.Infrastructure.Obs.ObsSnapshot state)
+    {
+        var age = state.UpdatedAt is { } at ? $"{Math.Max(0, (DateTimeOffset.UtcNow - at).TotalSeconds):0}s since last successful snapshot" : "No successful snapshot";
+        return (state.Connected ? state.IsFresh ? "Fresh · " : "Stale · " : "Disconnected · ") + age;
+    }
+
+    private StackPanel BuildObsMonitoringPanels()
+    {
+        var s = obsMonitor.Snapshot;
+        obsPanelSnapshot = s;
+        obsTextUpdates.Clear();
+        static void Set(TextBlock text, string value) { if (text.Text != value) text.Text = value; }
+        TextBlock Bound(Func<AVSystem.Infrastructure.Obs.ObsSnapshot, string> value, double size = 12, string color = Fg, int weight = 400)
+        {
+            var text = T(value(s), size, color, weight); text.TextWrapping = TextWrapping.Wrap;
+            obsTextUpdates.Add(next => Set(text, value(next))); return text;
+        }
+        static string Bool(bool? value, string yes, string no) => value.HasValue ? value.Value ? yes : no : "Unknown";
+        static string N(double? value, string unit = "") => value is { } number ? number.ToString("0.##", CultureInfo.InvariantCulture) + unit : "Unknown";
+        TextBlock Copy(string value, double size = 12, string color = Fg, int weight = 400)
+        { var text = T(value, size, color, weight); text.TextWrapping = TextWrapping.Wrap; return text; }
+        Border Panel(string title, string icon, UIElement body, UIElement? badge = null) =>
+            Card(V(PanelHeading(title, icon, badge ?? new Border()), new Border { Padding = new(BodyPad), Child = body }));
+        StackPanel Fields(params (string Label, Func<AVSystem.Infrastructure.Obs.ObsSnapshot, string> Value)[] fields)
+        {
+            var panel = V();
+            foreach (var (label, value) in fields)
+            {
+                var grid = new Grid(); grid.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) }); grid.ColumnDefinitions.Add(new() { Width = new(1.3, GridUnitType.Star) });
+                grid.Children.Add(Copy(label, 11, Muted)); var text = Bound(value, 11, Fg, 600); text.Margin = new(12, 0, 0, 0); Grid.SetColumn(text, 1); grid.Children.Add(text);
+                if (label == "Freshness") obsFreshnessText = text;
+                panel.Children.Add(Space(grid, panel.Children.Count == 0 ? 0 : 12));
+            }
+            return panel;
+        }
+        UIElement Table(string[] headers, Func<AVSystem.Infrastructure.Obs.ObsSnapshot, IEnumerable<string[]>> source)
+        {
+            var rows = source(s).ToArray();
+            var cells = new List<TextBlock>();
+            obsTextUpdates.Add(next => { var values = source(next).SelectMany(row => row).ToArray(); for (var i = 0; i < Math.Min(values.Length, cells.Count); i++) Set(cells[i], values[i]); });
+            var grid = new Grid();
+            for (var c = 0; c < headers.Length; c++) grid.ColumnDefinitions.Add(new() { Width = new(1, GridUnitType.Star) });
+            var all = new[] { headers }.Concat(rows).ToArray();
+            for (var r = 0; r < all.Length; r++)
+            {
+                grid.RowDefinitions.Add(new() { Height = GridLength.Auto });
+                for (var c = 0; c < headers.Length; c++)
+                {
+                    var cell = new Border { Padding = new(8, 10, 8, 10), Background = r == 0 ? B(Bg) : Brushes.Transparent, BorderBrush = B(Line), BorderThickness = new(0, 0, 0, 1), Child = Copy(all[r][c], 11, r == 0 ? Muted : Fg, r == 0 ? 650 : 400) };
+                    if (r > 0) cells.Add((TextBlock)cell.Child);
+                    Grid.SetColumn(cell, c); Grid.SetRow(cell, r); grid.Children.Add(cell);
+                }
+            }
+            return rows.Length == 0 ? V(grid, Space(Copy(s.Connected ? "No entries reported. Check monitoring notices for unsupported requests." : "Unknown — OBS is disconnected.", 11, Muted), 12)) : grid;
+        }
+        var page = V();
+        var connection = Panel("OBS connection", "radio", Fields(
+            ("OBS version", s => s.ObsVersion ?? "Unknown"), ("WebSocket version", s => s.WebSocketVersion ?? "Unknown"),
+            ("Authentication", s => s.Connected ? s.Authenticated ? "Authenticated" : "Server authentication disabled" : "Not established"),
+            ("RPC version", s => s.RpcVersion?.ToString() ?? "Unknown"),
+            ("Last successful update", s => s.UpdatedAt?.ToString("yyyy-MM-dd HH:mm:ss 'UTC'") ?? "Never"),
+            ("Freshness", s => ObsFreshnessValue(s)),
+            ("Connection details", s => s.Message)), Pill(s.Connected ? s.IsFresh ? "Connected" : "Stale" : "Disconnected", s.IsFresh ? "success" : "warning"));
+        var program = Panel("Program state", "monitor", V(
+            new Border { Background = B(Sidebar), CornerRadius = new(6), Padding = new(20), Child = V(Copy("PROGRAM", 10, SideMuted, 700), Space(Bound(s => s.Program ?? "Unknown", 22, SideText, 750), 10), Space(Copy("State monitoring only · no video preview", 11, SideMuted), 10)) },
+            Space(Fields(("Preview scene", s => s.Preview ?? (s.StudioMode == false ? "Not available — Studio Mode off" : "Unknown")),
+                ("Studio Mode", s => Bool(s.StudioMode, "Enabled", "Disabled")),
+                ("Streaming", s => Bool(s.Streaming, "Active", "Inactive")), ("Recording", s => Bool(s.Recording, "Active", "Inactive")),
+                ("Recording paused", s => Bool(s.RecordingPaused, "Yes", "No"))), 18)));
+        page.Children.Add(Mobile || ActualWidth < 1100 ? V(connection, Space(program, 18)) : Columns([1, 1], 18, connection, program));
+        page.Children.Add(Space(Panel("OBS performance", "activity", Fields(
+            ("CPU / memory", s => $"{N(s.Statistics?.CpuPercent, "%")} / {N(s.Statistics?.MemoryMb, " MB")}"),
+            ("Active FPS / render time", s => $"{N(s.Statistics?.Fps)} / {N(s.Statistics?.RenderMs, " ms")}"),
+            ("Render skipped / total frames", s => $"{N(s.Statistics?.RenderSkipped)} / {N(s.Statistics?.RenderTotal)}"),
+            ("Output skipped / total frames", s => $"{N(s.Statistics?.OutputSkipped)} / {N(s.Statistics?.OutputTotal)}"),
+            ("Available recording disk", s => N(s.Statistics?.DiskMb, " MB")))), 18));
+        page.Children.Add(Space(Panel("Scene inventory", "list-ordered", Table(["Scene", "Program", "Preview"], s => s.Scenes.Select(x => new[] { x, x == s.Program ? "Current" : "—", x == s.Preview ? "Current" : "—" }))), 18));
+        page.Children.Add(Space(Panel("Sources & visibility", "files", V(Copy("Visibility is the enabled flag of each scene/group item, not proof of audience routing or on-air pixels.", 11, Muted), Space(Table(["Scene / group", "Source", "Kind / item ID", "Visible"], s => s.Sources.Select(x => new[] { x.Scene, x.Name, $"{x.Kind ?? "Unknown"} / {x.ItemId?.ToString() ?? "?"}", Bool(x.Visible, "Enabled", "Hidden") })), 10))), 18));
+        page.Children.Add(Space(Panel("Input inventory & audio", "volume-2", V(Copy("Volume and mute are observed settings, not a signal-level meter. Non-audio inputs have no audio status.", 11, Muted), Space(Table(["Input / kind", "Audio status", "Mute", "Volume"], s => s.Inputs.Select(x => new[] { x.Name + " · " + x.Kind, x.AudioStatus, Bool(x.Muted, "Muted", "Unmuted"), x.VolumeMultiplier == 0 ? "−∞ dB (0%)" : N(x.VolumeDb, " dB") + (x.VolumeMultiplier is { } mul ? $" ({mul * 100:0.#}%)" : "") })), 10))), 18));
+        page.Children.Add(Space(Panel("Available physical monitors", "tv", V(Table(["Monitor", "Index", "Resolution"], s => s.Monitors.Select(x => new[] { x.Name, x.Index?.ToString() ?? "Unknown", x.Width is not null && x.Height is not null ? $"{x.Width} × {x.Height}" : "Unknown" })), Space(Copy("Detected by OBS. Physical presence does not establish Main, Chairperson or Podium output assignments or health; those mappings remain unknown.", 11, Muted), 12))), 18));
+        page.Children.Add(Space(Panel("Runtime capabilities", "shield-check", V(Copy(s.Connected ? $"{s.Capabilities.Count} server-supported requests. AV System uses only its fixed monitoring allowlist." : "Unknown — connect to OBS to discover supported requests.", 11, Muted), Space(Copy(string.Join(" · ", s.Capabilities.Order(StringComparer.Ordinal)), 11), 12))), 18));
+        page.Children.Add(Space(Panel("Monitoring notices", "triangle-alert", Bound(s => s.Issues.Count == 0 ? s.Connected ? "No monitoring request errors reported." : s.Message : string.Join("\n", s.Issues), 11, s.Issues.Count == 0 && s.Connected ? Muted : Warning)), 18));
+        page.Children.Add(Space(Copy("State changes arrive through OBS events; performance refreshes every 5 seconds and inventory reconciles every 60 seconds. No scene, source, audio, streaming, recording or production-output commands are available here.", 11, Muted), 16));
+        return page;
     }
     private Border BuildOutputs()
     {
