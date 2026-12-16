@@ -22,7 +22,7 @@ public sealed record PairState(bool Approved);
 public sealed record PendingDevice(DeviceCandidate Candidate, DateTimeOffset RequestedUtc);
 
 // Management-only mutual TLS. Unknown certificates may request local approval, never use trusted routes.
-public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role, DeviceRegistry registry, Func<DeviceTelemetry?>? telemetry = null) : IAsyncDisposable
+public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role, DeviceRegistry registry, Func<DeviceTelemetry?>? telemetry = null, Func<int?>? screenPort = null) : IAsyncDisposable
 {
     private readonly object gate = new();
     private readonly Dictionary<string, (PendingDevice Peer, string Ticket)> pending = [];
@@ -31,6 +31,7 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
     private sealed record PeerPoll(string Endpoint, CancellationTokenSource Cancel, Task Task);
     private readonly Dictionary<string, PeerPoll> pollers = [];
     private readonly DeviceHealthCache health = new();
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> screenPorts = new();
     private WebApplication? host;
     private Task? maintenance;
     private int disposed;
@@ -38,6 +39,11 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
     public DeviceRole Role => role;
     public DeviceRegistry Registry => registry;
     public DeviceHealthReading Health(string id) => registry.Trusted(id) ? health.Read(id) : new(null, false, "Not trusted", null, null, null);
+    public Uri? ScreenEndpoint(string id)
+    {
+        var peer = registry.Snapshot().FirstOrDefault(p => p.Device.Id == id && !p.Revoked && p.Device.Role == DeviceRole.Podium);
+        return peer != null && registry.Trusted(id) && screenPorts.TryGetValue(id, out var port) ? new UriBuilder(DeviceRegistry.Address(peer.Endpoint)) { Port = port }.Uri : null;
+    }
     public Uri? Address { get; private set; }
     public DeviceDescriptor Description => new(Id, registry.Name, role, Address?.Port ?? 7445);
     public string Status { get; private set; } = "Stopped. No management listener is active.";
@@ -97,7 +103,7 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
         app.MapGet("/d1/heartbeat", async (HttpContext context) => {
             var cert = await context.Connection.GetClientCertificateAsync();
             if (cert == null || !registry.Trusted(TimerIdentity.Id(cert))) return Results.Unauthorized();
-            registry.Seen(TimerIdentity.Id(cert)); return Results.Json(Description with { Health = telemetry?.Invoke() });
+            registry.Seen(TimerIdentity.Id(cert)); return Results.Json(Description with { Health = telemetry?.Invoke(), ScreenPort = role == DeviceRole.Podium ? screenPort?.Invoke() : null });
         });
         app.MapPost("/d1/revoke", async (HttpContext context) => {
             var cert = await context.Connection.GetClientCertificateAsync();
@@ -226,6 +232,7 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
                 remote.Validate(); remote.Health?.Validate();
                 if (!registry.Trusted(peer.Device.Id)) break;
                 registry.Seen(peer.Device.Id, remote);
+                if (remote.ScreenPort is > 0 and <= 65535) screenPorts[peer.Device.Id] = remote.ScreenPort.Value; else screenPorts.TryRemove(peer.Device.Id, out _);
                 if (remote.Health != null) health.Record(peer.Device.Id, remote.Health, watch.Elapsed.TotalMilliseconds);
                 else health.Remove(peer.Device.Id); // D1 peers remain connected, but report health as unavailable.
             }

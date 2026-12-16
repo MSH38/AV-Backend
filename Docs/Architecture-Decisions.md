@@ -92,6 +92,10 @@ The project owner explicitly authorized Device Management D1: LAN discovery, man
 
 The owner authorized D2 device health monitoring over the existing authenticated D1 connection: real host/device identity, endpoint/role, latency/last seen, CPU/RAM, local disk availability, display resolutions, application version, PowerPoint process presence and freshness. No simulated health, remote viewing/input, presentation transfer or new operational authority is approved. See [D2 measurements, verification and hardware limits](Devices-D2.md).
 
+### Scoped D3 authorization - 2026-12-16
+
+The owner authorized on-demand remote screen viewing from Media Server to paired Podiums, with separate local screen consent, physical-monitor selection, local termination, independent media transport, resource limits and freshness/recovery indicators. This does not authorize remote keyboard/mouse input, file transfers, another Windows session, presentation interruption or OBS production control. Screen consent is session-only and does not follow automatically from pairing. See [D3 transport, verification and hardware limits](Devices-D3.md).
+
 ## Remaining contract work — not newly approved
 
 The previous Phase 0 proposals remain proposals except where DEC-001/002 explicitly settle them. Outstanding details include company identity/device enrollment, authenticated assignments, stable Technite talk/session mappings, Cloud/LAN wire contracts, offline grants, validation limits, Auto fallback, durable transfer/audit persistence, reconciliation and multi-day folder placement. None may be implemented during DEC-003.

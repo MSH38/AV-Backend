@@ -12,6 +12,13 @@ public sealed class DevicesController : IDisposable
     private DeviceManagement? management;
     private WindowsDeviceTelemetry? telemetry;
     private readonly DeviceRole role;
+    private readonly ScreenPermission screenPermission = new();
+    private readonly SemaphoreSlim shareLock = new(1, 1);
+    private ScreenViewHost? screenHost;
+    private string? screenPeer;
+    private readonly List<ScreenViewClient> viewers = [];
+    public string ScreenStatus => screenHost == null || !screenPermission.Granted ? "Screen viewing is OFF. Pairing does not grant permission." :
+        $"SCREEN VIEWING PERMISSION ON — {screenHost.Active} active viewer(s), {screenHost.Frames} captured replies, {screenHost.PayloadBytes} payload bytes. Only explicitly selected monitors are authorized. Terminate locally at any time.";
     private DateTimeOffset started;
     public DeviceRegistry? Registry { get; private set; }
     public DeviceRole Role => role;
@@ -31,6 +38,9 @@ public sealed class DevicesController : IDisposable
     {
         this.role = role;
         try { Registry = new(role); } catch (Exception e) when (e is System.IO.IOException or System.Text.Json.JsonException or UnauthorizedAccessException or ArgumentException) { Status = "Device registry could not be loaded. No trust granted; repair local storage before starting."; }
+        if (Registry != null) Registry.AccessRevoked += id => {
+            if (id == screenPeer) { screenPermission.Revoke(); _ = Task.Run(StopScreenSharingAsync); }
+        };
     }
     public async Task StartAsync(string name, IPAddress bind, int port)
     {
@@ -45,7 +55,7 @@ public sealed class DevicesController : IDisposable
                 var displays = AVSystem.Desktop.Timers.PhysicalDisplays.Enumerate();
                 return displays.Count == 0 ? null : displays.Select(d => new DeviceDisplayTelemetry(d.Name, d.Width, d.Height, d.Primary)).ToArray();
             });
-            next = new(identity, role, Registry, telemetry.Read); await next.StartAsync(bind, port);
+            next = new(identity, role, Registry, telemetry.Read, () => screenPermission.Granted ? screenHost?.Address?.Port : null); await next.StartAsync(bind, port);
             management = next; next = null; Bind = bind; Port = management.Address!.Port; started = DateTimeOffset.UtcNow;
             try { discovery = new(); discovery.Start(bind, () => management!.Description); Status = "Management and LAN discovery listening. Untrusted announcements never grant access."; }
             catch (System.Net.Sockets.SocketException) { discovery = null; Status = "Secure management online; discovery UDP port unavailable. Use manual IP connection."; }
@@ -77,11 +87,47 @@ public sealed class DevicesController : IDisposable
         if (management != null) { await management.UnpairAsync(id); Status = management.Status; }
         else { Registry?.Revoke(id); Status = "Access revoked locally."; }
     }
+    public async Task AllowScreenSharingAsync(string peer, ScreenMonitor[] monitors, ScreenOptions options, int port)
+    {
+        if (role != DeviceRole.Podium || management == null || identity == null || Registry == null || !Registry.Trusted(peer) || !Registry.Snapshot().Any(p => p.Device.Id == peer && p.Device.Role == DeviceRole.MediaServer))
+            throw new InvalidOperationException("Start Podium management and select its paired Media Server first.");
+        options.Validate();
+        if (port is < 1 or > 65535 || port == Port) throw new ArgumentException("Choose an unused screen TLS port, separate from management and timers.");
+        await shareLock.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            screenPermission.Revoke(); if (screenHost != null) { await screenHost.DisposeAsync().ConfigureAwait(false); screenHost = null; }
+            var capture = new AVSystem.Desktop.Devices.PhysicalScreenCapture(screenPermission);
+            var next = new ScreenViewHost(Registry, screenPermission, capture.CaptureAsync);
+            try { await next.StartAsync(Bind, port, identity).ConfigureAwait(false); if (!Registry.Trusted(peer)) throw new UnauthorizedAccessException("Device was revoked."); screenPermission.Allow(peer, monitors, options); screenPeer = peer; screenHost = next; }
+            catch { await next.DisposeAsync().ConfigureAwait(false); throw; }
+        }
+        finally { shareLock.Release(); }
+    }
+    public async Task StopScreenSharingAsync()
+    {
+        screenPermission.Revoke(); await shareLock.WaitAsync().ConfigureAwait(false);
+        try { if (screenHost != null) await screenHost.DisposeAsync().ConfigureAwait(false); screenHost = null; screenPeer = null; }
+        finally { shareLock.Release(); }
+    }
+    public AVSystem.Desktop.Views.RemoteScreenWindow OpenRemoteView(string id)
+    {
+        if (role != DeviceRole.MediaServer || management == null || identity == null || Registry == null || !Registry.Trusted(id)) throw new InvalidOperationException("Start Media Server management and select a trusted Podium.");
+        var peer = Registry.Snapshot().Single(p => p.Device.Id == id && p.Device.Role == DeviceRole.Podium);
+        lock (viewers)
+        {
+            if (viewers.Count >= 4) throw new InvalidOperationException("Close a remote view before opening another (four-view budget).");
+            var ownedIdentity = new X509Certificate2(identity);
+            var client = new ScreenViewClient(ownedIdentity, id, () => management?.ScreenEndpoint(id), () => management != null && Registry.Trusted(id)); viewers.Add(client);
+            var window = new AVSystem.Desktop.Views.RemoteScreenWindow(client, peer.Device.Name);
+            window.Closed += (_, _) => { lock (viewers) viewers.Remove(client); ownedIdentity.Dispose(); }; return window;
+        }
+    }
     public string State(TrustedDevice peer) => peer.Revoked ? "Revoked" : Running && peer.LastSeenUtc >= started && DateTimeOffset.UtcNow - peer.LastSeenUtc < TimeSpan.FromSeconds(8) ? "Connected" : "Disconnected";
     public async Task StopAsync()
     {
         Busy = true;
-        try { if (discovery != null) await discovery.DisposeAsync(); discovery = null; if (management != null) await management.DisposeAsync(); management = null; if (telemetry != null) await telemetry.DisposeAsync(); telemetry = null; Status = "Stopped. Trust retained; all presence is disconnected. Presentation operation is unaffected."; }
+        try { ScreenViewClient[] open; lock (viewers) open = viewers.ToArray(); await Task.WhenAll(open.Select(v => v.StopAsync())); await StopScreenSharingAsync(); if (discovery != null) await discovery.DisposeAsync(); discovery = null; if (management != null) await management.DisposeAsync(); management = null; if (telemetry != null) await telemetry.DisposeAsync(); telemetry = null; Status = "Stopped. Trust retained; all presence is disconnected. Presentation operation is unaffected."; }
         finally { Busy = false; }
     }
     public void Dispose()

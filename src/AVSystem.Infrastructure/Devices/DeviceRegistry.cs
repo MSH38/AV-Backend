@@ -11,6 +11,8 @@ public sealed record DeviceDescriptor(string Id, string Name, DeviceRole Role, i
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public DeviceTelemetry? Health { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public int? ScreenPort { get; init; }
     public void Validate()
     {
         if (Protocol != 1 || !Enum.IsDefined(Role) || Port is < 1 or > 65535 || Id == null || Id.Length != 64 || Id.Any(c => !Uri.IsHexDigit(c)) ||
@@ -24,6 +26,7 @@ public sealed record DeviceRegistryData(int Version, string Name, TrustedDevice[
 // Only public identities and trust decisions are stored; private keys remain in the existing certificate store.
 public sealed class DeviceRegistry
 {
+    public event Action<string>? AccessRevoked;
     private readonly object gate = new();
     private readonly string path;
     private DeviceRegistryData data;
@@ -62,7 +65,7 @@ public sealed class DeviceRegistry
     }
     public void Trust(DeviceDescriptor device, string endpoint)
     {
-        device = device with { Health = null }; // Never persist volatile health as trusted identity metadata.
+        device = device with { Health = null, ScreenPort = null }; // Volatile observations and screen consent never become persisted trust.
         device.Validate(); _ = Address(endpoint);
         lock (gate)
         {
@@ -73,10 +76,11 @@ public sealed class DeviceRegistry
     public void Revoke(string id)
     {
         lock (gate) Save(data with { Devices = data.Devices.Select(d => d.Device.Id == id ? d with { Revoked = true } : d).ToArray() });
+        AccessRevoked?.Invoke(id);
     }
     public void Seen(string id, DeviceDescriptor? observed = null)
     {
-        if (observed != null) observed = observed with { Health = null };
+        if (observed != null) observed = observed with { Health = null, ScreenPort = null };
         lock (gate)
         {
             var found = data.Devices.FirstOrDefault(d => d.Device.Id == id && !d.Revoked);
