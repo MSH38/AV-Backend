@@ -1,4 +1,4 @@
-# Technite AV System architecture decision register
+﻿# Technite AV System architecture decision register
 
 Recorded: 2026-12-02. Authority: explicit project-owner approval in the Phase 0 Decision Update.
 
@@ -87,6 +87,10 @@ Implementation status (2026-12-13): scoped timer delivery now includes explicit 
 ### Scoped D1 authorization - 2026-12-16
 
 The project owner explicitly authorized Device Management D1: LAN discovery, manual IP fallback, stable certificate identity/name, Media Server/Podium roles, local secure approval, persistent trust, presence, multiple Podiums, reconnect and revocation. OBS Phases 1-3 remain preserved. This is not authorization for remote screen/input, presentation transfers, cloud/schema work or unrelated modules. D1 management trust persists; timer channels and physical display assignments still require their existing explicit setup. See [D1 implementation and hardware limits](Devices-D1.md).
+
+### Scoped D2 authorization - 2026-12-16
+
+The owner authorized D2 device health monitoring over the existing authenticated D1 connection: real host/device identity, endpoint/role, latency/last seen, CPU/RAM, local disk availability, display resolutions, application version, PowerPoint process presence and freshness. No simulated health, remote viewing/input, presentation transfer or new operational authority is approved. See [D2 measurements, verification and hardware limits](Devices-D2.md).
 
 ## Remaining contract work — not newly approved
 

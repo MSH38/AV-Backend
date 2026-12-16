@@ -10,6 +10,7 @@ public sealed class DevicesController : IDisposable
     private X509Certificate2? identity;
     private DeviceDiscovery? discovery;
     private DeviceManagement? management;
+    private WindowsDeviceTelemetry? telemetry;
     private readonly DeviceRole role;
     private DateTimeOffset started;
     public DeviceRegistry? Registry { get; private set; }
@@ -25,6 +26,7 @@ public sealed class DevicesController : IDisposable
     public IReadOnlyList<DeviceCandidate> Candidates { get; private set; } = [];
     public IReadOnlyList<PendingDevice> Pending => management?.Pending ?? [];
     public IReadOnlyList<DeviceCandidate> Awaiting => management?.AwaitingApproval ?? [];
+    public DeviceHealthReading Health(string id) => management?.Health(id) ?? new(null, false, "Offline — management stopped", null, null, null);
     public DevicesController(DeviceRole role = DeviceRole.MediaServer)
     {
         this.role = role;
@@ -39,14 +41,18 @@ public sealed class DevicesController : IDisposable
         {
             if (Registry == null) throw new InvalidOperationException("Registry unavailable.");
             Registry.Rename(name); identity ??= TimerIdentity.Local(role == DeviceRole.Podium ? "Podium" : "MediaServer");
-            next = new(identity, role, Registry); await next.StartAsync(bind, port);
+            telemetry = new(typeof(DevicesController).Assembly.GetName().Version?.ToString() ?? "Unknown", () => {
+                var displays = AVSystem.Desktop.Timers.PhysicalDisplays.Enumerate();
+                return displays.Count == 0 ? null : displays.Select(d => new DeviceDisplayTelemetry(d.Name, d.Width, d.Height, d.Primary)).ToArray();
+            });
+            next = new(identity, role, Registry, telemetry.Read); await next.StartAsync(bind, port);
             management = next; next = null; Bind = bind; Port = management.Address!.Port; started = DateTimeOffset.UtcNow;
             try { discovery = new(); discovery.Start(bind, () => management!.Description); Status = "Management and LAN discovery listening. Untrusted announcements never grant access."; }
             catch (System.Net.Sockets.SocketException) { discovery = null; Status = "Secure management online; discovery UDP port unavailable. Use manual IP connection."; }
         }
         catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or System.Security.Cryptography.CryptographicException or System.Net.Sockets.SocketException)
         { Status = "Could not start management: " + e.Message; }
-        finally { if (next != null) await next.DisposeAsync(); Busy = false; }
+        finally { if (next != null) await next.DisposeAsync(); if (management == null && telemetry != null) { await telemetry.DisposeAsync(); telemetry = null; } Busy = false; }
     }
     public void Rename(string name) { if (Registry == null) throw new InvalidOperationException("Registry unavailable."); Registry.Rename(name); }
     public async Task DiscoverAsync()
@@ -75,7 +81,7 @@ public sealed class DevicesController : IDisposable
     public async Task StopAsync()
     {
         Busy = true;
-        try { if (discovery != null) await discovery.DisposeAsync(); discovery = null; if (management != null) await management.DisposeAsync(); management = null; Status = "Stopped. Trust retained; all presence is disconnected. Presentation operation is unaffected."; }
+        try { if (discovery != null) await discovery.DisposeAsync(); discovery = null; if (management != null) await management.DisposeAsync(); management = null; if (telemetry != null) await telemetry.DisposeAsync(); telemetry = null; Status = "Stopped. Trust retained; all presence is disconnected. Presentation operation is unaffected."; }
         finally { Busy = false; }
     }
     public void Dispose()

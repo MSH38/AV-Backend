@@ -9,7 +9,8 @@ using AVSystem.Infrastructure.Devices;
 
 namespace AVSystem.Desktop.Views;
 
-public sealed record DeviceRow(string Id, string Name, string Role, string Endpoint, string Status, string LastSeen);
+public sealed record DeviceRow(string Id, string Name, string Role, string Endpoint, string Status, string LastSeen,
+    string Hostname, string Freshness, string Cpu, string Ram, string Latency);
 
 public sealed class DevicesView : StackPanel
 {
@@ -86,8 +87,16 @@ public sealed class DevicesView : StackPanel
         });
         var awaiting = EventsDesign.Text("", 11); awaiting.TextWrapping = TextWrapping.Wrap; form.Children.Add(awaiting);
         Label("Trusted device registry — management presence is not presentation/display readiness");
-        var devices = new DataGrid { IsReadOnly = true, AutoGenerateColumns = true, CanUserAddRows = false, MinHeight = 130, MaxHeight = 260, SelectionMode = DataGridSelectionMode.Single };
+        var devices = new DataGrid { IsReadOnly = true, AutoGenerateColumns = false, CanUserAddRows = false, MinHeight = 130, MaxHeight = 260, SelectionMode = DataGridSelectionMode.Single };
+        foreach (var column in new[] { ("Device", "Name"), ("Hostname", "Hostname"), ("Role", "Role"), ("Connection IP / port", "Endpoint"),
+            ("Connection", "Status"), ("Telemetry", "Freshness"), ("System CPU", "Cpu"), ("RAM used / total", "Ram"), ("HTTP round trip", "Latency"), ("Last seen UTC", "LastSeen") })
+            devices.Columns.Add(new DataGridTextColumn { Header = column.Item1, Binding = new System.Windows.Data.Binding(column.Item2), MaxWidth = 230 });
         AutomationProperties.SetName(devices, "Trusted devices"); form.Children.Add(devices);
+        Label("Selected device — authenticated, read-only health");
+        var healthDetails = EventsDesign.Text("Select a trusted device. Unknown metrics are never shown as zero or healthy.", 12);
+        healthDetails.TextWrapping = TextWrapping.Wrap; AutomationProperties.SetAutomationId(healthDetails, "RemoteDeviceHealthDetails"); form.Children.Add(healthDetails);
+        var healthNotice = EventsDesign.Text("CPU and RAM are whole-device OS measurements. PowerPoint running means its process exists, not that a presentation is live. Round trip measures this authenticated HTTP request, not one-way network latency. Display inventory does not prove audience/OBS isolation.", 11, 400, EventsDesign.Muted);
+        healthNotice.TextWrapping = TextWrapping.Wrap; form.Children.Add(EventsDesign.Gap(healthNotice, 8));
         Action("Unpair / revoke selected device", async () => {
             if (devices.SelectedItem is not DeviceRow peer) throw new InvalidOperationException("Select a trusted or revoked device first.");
             await controller.UnpairAsync(peer.Id);
@@ -107,11 +116,41 @@ public sealed class DevicesView : StackPanel
             var ps = controller.Pending; var pk = string.Join("|", ps.Select(p => p.Candidate.Device.Id));
             if (pk != pendingKey) { pendingKey = pk; pending.ItemsSource = ps; }
             awaiting.Text = string.Join("\n", controller.Awaiting.Select(p => "Waiting for local approval on " + p.Device.Name));
-            var rows = (controller.Registry?.Snapshot() ?? []).Select(p => new DeviceRow(p.Device.Id, p.Device.Name, p.Device.Role.ToString(), p.Endpoint, controller.State(p), p.LastSeenUtc?.ToString("yyyy-MM-dd HH:mm:ss 'UTC'") ?? "Never")).ToArray();
+            var rows = (controller.Registry?.Snapshot() ?? []).Select(p => {
+                var health = controller.Health(p.Device.Id); var sample = health.Sample;
+                return new DeviceRow(p.Device.Id, p.Device.Name, p.Device.Role == DeviceRole.MediaServer ? "Media Server" : "Podium", new Uri(p.Endpoint).Authority,
+                    controller.State(p), p.LastSeenUtc?.ToString("yyyy-MM-dd HH:mm:ss 'UTC'") ?? "Never", sample?.Hostname ?? "Unknown", health.Status,
+                    health.Fresh && sample?.CpuPercent is { } cpu ? $"{cpu:F1}%" : "Unknown", health.Fresh ? Memory(sample) : "Unknown (stale/offline)",
+                    health.RoundTripMilliseconds is { } rtt ? $"{rtt:F1} ms" : "Unknown");
+            }).ToArray();
             var rk = string.Join("|", rows.Select(r => r.ToString()));
-            if (rk != rowsKey) { rowsKey = rk; var id = (devices.SelectedItem as DeviceRow)?.Id; devices.ItemsSource = rows; devices.SelectedItem = rows.FirstOrDefault(r => r.Id == id); }
+            if (rk != rowsKey) { rowsKey = rk; var id = (devices.SelectedItem as DeviceRow)?.Id; devices.ItemsSource = rows; devices.SelectedItem = rows.FirstOrDefault(r => r.Id == id) ?? rows.FirstOrDefault(); }
+            if (devices.SelectedItem is DeviceRow selected)
+            {
+                var health = controller.Health(selected.Id); var sample = health.Sample;
+                var lines = new List<string> { $"{selected.Name} — {selected.Role} — {selected.Endpoint}", $"Connection: {selected.Status}; health: {health.Status}",
+                    $"Hostname (last reported): {sample?.Hostname ?? "Unknown"}; application version (last reported): {sample?.ApplicationVersion ?? "Unknown"}",
+                    $"Last seen: {selected.LastSeen}; health received: {health.ReceivedUtc?.ToString("yyyy-MM-dd HH:mm:ss 'UTC'") ?? "Never"}",
+                    $"Health reply age: {(health.AgeSeconds is { } age ? $"{age:F1} s" : "Unknown")}; HTTP round trip: {selected.Latency}" };
+                if (health.Fresh && sample != null)
+                {
+                    lines.Add($"System CPU: {selected.Cpu}; physical RAM used / total: {selected.Ram}");
+                    lines.Add("PowerPoint process: " + (sample.PowerPointRunning is { } running ? running ? "Running" : "Not running" : "Unknown"));
+                    lines.Add($"Remote sample: {sample.SampledUtc:yyyy-MM-dd HH:mm:ss} UTC; sequence {sample.Sequence}");
+                    var inventoryFresh = sample.InventoryUtc is { } inventory && sample.SampledUtc - inventory >= TimeSpan.Zero && sample.SampledUtc - inventory < TimeSpan.FromSeconds(30);
+                    lines.Add("Inventory sampled: " + (sample.InventoryUtc?.ToString("yyyy-MM-dd HH:mm:ss 'UTC'") ?? "Unavailable"));
+                    lines.Add("Local fixed disks: " + (inventoryFresh && sample.Disks != null ? string.Join("; ", sample.Disks.Select(d => $"{d.Name} available {GiB(d.AvailableBytes)} / {GiB(d.TotalBytes)}")) : "Unknown / stale"));
+                    lines.Add("Connected displays: " + (inventoryFresh && sample.Displays != null ? string.Join("; ", sample.Displays.Select(d => $"{d.Name}: {d.Width} × {d.Height}{(d.Primary ? " [primary]" : "")}")) : "Unknown / stale"));
+                    if (sample.Notes.Length != 0) lines.Add(sample.Notes);
+                }
+                else lines.Add("Live CPU, RAM, PowerPoint, disk and display values: Unknown — no fresh authenticated telemetry. Last-reported identity/version above are historical, not a live health claim.");
+                var detail = string.Join("\n", lines); if (healthDetails.Text != detail) healthDetails.Text = detail;
+            }
+            else healthDetails.Text = "No trusted device selected. No remote telemetry is available.";
         }
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) }; timer.Tick += (_, _) => Refresh();
         Loaded += (_, _) => { Refresh(); timer.Start(); }; Unloaded += (_, _) => timer.Stop();
     }
+    private static string GiB(long bytes) => $"{bytes / 1073741824d:F2} GiB";
+    private static string Memory(DeviceTelemetry? sample) => sample?.RamUsedBytes is { } used && sample.RamTotalBytes is { } total ? $"{GiB(used)} / {GiB(total)}" : "Unknown";
 }

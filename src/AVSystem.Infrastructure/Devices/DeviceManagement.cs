@@ -22,18 +22,22 @@ public sealed record PairState(bool Approved);
 public sealed record PendingDevice(DeviceCandidate Candidate, DateTimeOffset RequestedUtc);
 
 // Management-only mutual TLS. Unknown certificates may request local approval, never use trusted routes.
-public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role, DeviceRegistry registry) : IAsyncDisposable
+public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role, DeviceRegistry registry, Func<DeviceTelemetry?>? telemetry = null) : IAsyncDisposable
 {
     private readonly object gate = new();
     private readonly Dictionary<string, (PendingDevice Peer, string Ticket)> pending = [];
     private readonly Dictionary<string, (DeviceCandidate Candidate, string Ticket)> outgoing = [];
     private readonly CancellationTokenSource stopping = new();
+    private sealed record PeerPoll(string Endpoint, CancellationTokenSource Cancel, Task Task);
+    private readonly Dictionary<string, PeerPoll> pollers = [];
+    private readonly DeviceHealthCache health = new();
     private WebApplication? host;
     private Task? maintenance;
     private int disposed;
     public string Id => TimerIdentity.Id(identity);
     public DeviceRole Role => role;
     public DeviceRegistry Registry => registry;
+    public DeviceHealthReading Health(string id) => registry.Trusted(id) ? health.Read(id) : new(null, false, "Not trusted", null, null, null);
     public Uri? Address { get; private set; }
     public DeviceDescriptor Description => new(Id, registry.Name, role, Address?.Port ?? 7445);
     public string Status { get; private set; } = "Stopped. No management listener is active.";
@@ -93,12 +97,12 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
         app.MapGet("/d1/heartbeat", async (HttpContext context) => {
             var cert = await context.Connection.GetClientCertificateAsync();
             if (cert == null || !registry.Trusted(TimerIdentity.Id(cert))) return Results.Unauthorized();
-            registry.Seen(TimerIdentity.Id(cert)); return Results.Json(Description);
+            registry.Seen(TimerIdentity.Id(cert)); return Results.Json(Description with { Health = telemetry?.Invoke() });
         });
         app.MapPost("/d1/revoke", async (HttpContext context) => {
             var cert = await context.Connection.GetClientCertificateAsync();
             if (cert == null || !registry.Trusted(TimerIdentity.Id(cert))) return Results.Unauthorized();
-            var id = TimerIdentity.Id(cert); registry.Revoke(id); lock (gate) { pending.Remove(id); outgoing.Remove(id); }
+            var id = TimerIdentity.Id(cert); registry.Revoke(id); health.Remove(id); lock (gate) { pending.Remove(id); outgoing.Remove(id); }
             return Results.NoContent();
         });
         try { await app.StartAsync(cancellationToken).ConfigureAwait(false); host = app; Address = new(app.Urls.Single()); maintenance = Task.Run(() => MaintainAsync(stopping.Token)); Status = "Management online. Discovery never grants trust or timer/output permissions."; }
@@ -128,7 +132,7 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
             var id = TimerIdentity.Id(cert); observed?.Invoke(id);
             return TimerIdentity.Trusted(cert, expected ?? id);
         };
-        return new(handler) { Timeout = TimeSpan.FromSeconds(3), MaxResponseContentBufferSize = 8192 };
+        return new(handler) { Timeout = TimeSpan.FromSeconds(3), MaxResponseContentBufferSize = 65536 };
     }
     public async Task<DeviceCandidate> ProbeAsync(string endpoint, CancellationToken cancellationToken = default)
     {
@@ -137,7 +141,7 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
         var description = await client.GetFromJsonAsync<DeviceDescriptor>(new Uri(address, "d1/identity"), cancellationToken) ?? throw new InvalidDataException("No compatible device.");
         description.Validate();
         if (description.Id != observed || description.Id == Id || description.Role == role || description.Port != address.Port) throw new InvalidDataException("Device identity, role or endpoint does not match.");
-        return new(description, address.AbsoluteUri);
+        return new(description with { Health = null }, address.AbsoluteUri);
     }
     public async Task RequestPairAsync(DeviceCandidate peer, CancellationToken cancellationToken = default)
     {
@@ -156,7 +160,7 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
     {
         var peer = registry.Snapshot().FirstOrDefault(d => d.Device.Id == id);
         // Revoke locally first, even when the remote endpoint is offline.
-        registry.Revoke(id); lock (gate) { pending.Remove(id); outgoing.Remove(id); }
+        registry.Revoke(id); health.Remove(id); lock (gate) { pending.Remove(id); outgoing.Remove(id); }
         if (peer == null) return;
         try { using var client = Client(id); using var response = await client.PostAsync(new Uri(DeviceRegistry.Address(peer.Endpoint), "d1/revoke"), null); }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException) { }
@@ -189,16 +193,43 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
                 }
                 catch (Exception e) when (e is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or IOException) { }
             }
-            foreach (var peer in registry.Snapshot().Where(d => !d.Revoked))
-            {
-                try
+            // One sequential, reusable connection per peer; an offline Podium cannot stall another Podium.
+            var peers = registry.Snapshot().Where(d => !d.Revoked && registry.Trusted(d.Device.Id)).ToDictionary(d => d.Device.Id);
+            foreach (var id in pollers.Keys.ToArray())
+                if (!peers.TryGetValue(id, out var peer) || peer.Endpoint != pollers[id].Endpoint || pollers[id].Task.IsCompleted)
+                { var old = pollers[id]; old.Cancel.Cancel(); await old.Task.ConfigureAwait(false); old.Cancel.Dispose(); pollers.Remove(id); if (!peers.ContainsKey(id)) health.Remove(id); }
+            foreach (var peer in peers.Values)
+                if (!pollers.ContainsKey(peer.Device.Id))
                 {
-                    using var client = Client(peer.Device.Id);
-                    var remote = await client.GetFromJsonAsync<DeviceDescriptor>(new Uri(DeviceRegistry.Address(peer.Endpoint), "d1/heartbeat"), ct);
-                    if (remote?.Id == peer.Device.Id && registry.Trusted(peer.Device.Id)) registry.Seen(peer.Device.Id, remote);
+                    var cancel = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    pollers[peer.Device.Id] = new(peer.Endpoint, cancel, Task.Run(() => PollPeerAsync(peer, cancel.Token)));
                 }
-                catch (Exception e) when (e is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or IOException) { }
+            try { await Task.Delay(2000, ct); } catch (OperationCanceledException) { }
+        }
+        foreach (var poll in pollers.Values) poll.Cancel.Cancel();
+        await Task.WhenAll(pollers.Values.Select(p => p.Task)).ConfigureAwait(false);
+        foreach (var poll in pollers.Values) poll.Cancel.Dispose();
+        pollers.Clear();
+    }
+    private async Task PollPeerAsync(TrustedDevice peer, CancellationToken ct)
+    {
+        using var client = Client(peer.Device.Id);
+        var endpoint = new Uri(DeviceRegistry.Address(peer.Endpoint), "d1/heartbeat");
+        while (!ct.IsCancellationRequested && registry.Trusted(peer.Device.Id))
+        {
+            try
+            {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                var remote = await client.GetFromJsonAsync<DeviceDescriptor>(endpoint, ct);
+                watch.Stop();
+                if (remote?.Id != peer.Device.Id) throw new InvalidDataException("Heartbeat identity mismatch.");
+                remote.Validate(); remote.Health?.Validate();
+                if (!registry.Trusted(peer.Device.Id)) break;
+                registry.Seen(peer.Device.Id, remote);
+                if (remote.Health != null) health.Record(peer.Device.Id, remote.Health, watch.Elapsed.TotalMilliseconds);
+                else health.Remove(peer.Device.Id); // D1 peers remain connected, but report health as unavailable.
             }
+            catch (Exception e) when (e is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or IOException) { health.Failed(peer.Device.Id); }
             try { await Task.Delay(2000, ct); } catch (OperationCanceledException) { }
         }
     }

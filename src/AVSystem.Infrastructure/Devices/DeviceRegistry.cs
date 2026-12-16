@@ -9,6 +9,8 @@ public enum DeviceRole { MediaServer, Podium }
 /// <summary>Public, versioned identity metadata; never a grant of authority or display access.</summary>
 public sealed record DeviceDescriptor(string Id, string Name, DeviceRole Role, int Port, int Protocol = 1)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public DeviceTelemetry? Health { get; init; }
     public void Validate()
     {
         if (Protocol != 1 || !Enum.IsDefined(Role) || Port is < 1 or > 65535 || Id == null || Id.Length != 64 || Id.Any(c => !Uri.IsHexDigit(c)) ||
@@ -60,6 +62,7 @@ public sealed class DeviceRegistry
     }
     public void Trust(DeviceDescriptor device, string endpoint)
     {
+        device = device with { Health = null }; // Never persist volatile health as trusted identity metadata.
         device.Validate(); _ = Address(endpoint);
         lock (gate)
         {
@@ -73,6 +76,7 @@ public sealed class DeviceRegistry
     }
     public void Seen(string id, DeviceDescriptor? observed = null)
     {
+        if (observed != null) observed = observed with { Health = null };
         lock (gate)
         {
             var found = data.Devices.FirstOrDefault(d => d.Device.Id == id && !d.Revoked);
