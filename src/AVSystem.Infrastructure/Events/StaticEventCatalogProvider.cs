@@ -23,32 +23,41 @@ public sealed class StaticEventCatalogProvider : IEventCatalogProvider
 
     private static ImmutableArray<CatalogEvent> CreateEvents() => [
         Build("TEST-EVT-001", "Technite Medical Innovation Summit 2027", new(2027, 3, 15), 3,
-            "Cairo, Egypt", ["Main Hall", "Hall B"], ["Dr. Lina Farouk", "Dr. Sami Nader", "Dr. Mira Selim", "Dr. Tarek Bahri"],
-            ["Clinical Discovery", "Diagnostics Workshop", "Care Pathways", "Imaging Research", "Future Medicine", "Clinical Roundtable"],
-            ["Safer Clinical Decisions", "Portable Diagnostics", "Research at the Bedside", "Accessible Imaging", "Connected Care Plans", "Diagnostic Study Design", "Precision Care Models", "Patient Experience Research", "Future Clinical Tools", "Community Care Networks", "Measuring Care Outcomes", "Clinical Collaboration"], false),
+            "Cairo, Egypt", ["Main Hall", "Hall B"], ["Dr. Lina Farouk", "د. سامي نادر", "Dr. Mira Selim", "د. طارق البحيري", "Professor Alexandra Noor El-Masry Henderson", "د. مريم عبد الرحمن الشافعي", "Dr. Karim Waleed", "د. سلمى ربيع"],
+            ["Clinical Discovery", "Diagnostics Workshop", "مسارات الرعاية المبنية على الدليل", "Imaging Research", "Future Medicine", "Clinical Roundtable"],
+            ["Safer Clinical Decisions", "Portable Diagnostics", "البحث العلمي عند سرير المريض", "Accessible Imaging", "Connected Care Plans", "Diagnostic Study Design", "Precision Care Models", "Patient Experience Research: Designing Multilingual, Accessible, Patient-Centred Pathways Across Community and Specialist Services", "الأدوات السريرية المستقبلية: تقييم التقنيات الحديثة وتطبيق نتائج البحث العلمي في المستشفيات والمراكز الصحية متعددة التخصصات", "Community Care Networks", "Measuring Care Outcomes", "Clinical Collaboration"], false),
         Build("TEST-EVT-002", "Technite Healthcare Technology Forum 2027", new(2027, 5, 20), 2,
-            "Alexandria, Egypt", ["Conference Hall A", "Workshop Hall"], ["Dr. Noor Rami", "Dr. Adam Zaki", "Dr. Dalia Fawzi", "Dr. Basel Hani"],
-            ["Digital Care Platforms", "Prototype Workshop", "Health Data Methods", "Discussion without Slides"],
-            ["Designing Care Interfaces", "Wearable Research Methods", "Clinical Data Quality", "Device Usability Labs", "Responsible Health Analytics", "Interoperability Studies", "Technology Ethics Dialogue", "Open Discussion on Care Technology"], true)
+            "Alexandria, Egypt", ["Conference Hall A", "Workshop Hall"], ["د. نور رامي", "Dr. Adam Zaki", "د. داليا فوزي", "Dr. Basel Hani", "Professor Jonathan Elias Montgomery Ashford", "د. ياسمين مصطفى عبد اللطيف", "Dr. Omar Safwan", "د. هناء عادل"],
+            ["Digital Care Platforms", "Prototype Workshop", "منهجيات البيانات الصحية", "Discussion without Slides"],
+            ["Designing Care Interfaces", "Wearable Research Methods", "Clinical Data Quality", "مختبرات سهولة استخدام الأجهزة الطبية", "Responsible Health Analytics", "Interoperability Studies", "Technology Ethics Dialogue", "Open Discussion on Care Technology"], true)
     ];
     private static CatalogEvent Build(string id, string name, DateOnly start, int duration, string location,
         string[] hallNames, string[] speakerNames, string[] sessionTitles, string[] talkTitles, bool forum)
     {
         var days = Enumerable.Range(1, duration).Select(d => new CatalogDay($"{id}-DAY-{d:00}", d, start.AddDays(d - 1))).ToImmutableArray();
         var halls = hallNames.Select((h, i) => new CatalogHall($"{id}-HALL-{i + 1:00}", h)).ToImmutableArray();
-        var speakers = speakerNames.Select((s, i) => new CatalogSpeaker($"{id}-SPK-{i + 1:00}", s)).ToImmutableArray();
-        var sessions = sessionTitles.Select((s, i) => new CatalogSession($"{id}-SES-{i + 1:00}", days[i / 2].Id, halls[i % 2].Id, s)).ToImmutableArray();
+        var speakers = speakerNames.Select((s, i) => new CatalogSpeaker($"{id}-SPK-{i + 1:00}", s,
+            i == 7 ? null : new[] { "Consultant", "أستاذ مساعد", "Senior Research Fellow", "استشاري", "Professor", "مدرس", "Clinical Lecturer" }[i % 7],
+            i is 6 or 7 ? null : new[] { "Fictional Nile Horizon Research Institute", "معهد آفاق الطب الافتراضي", "Fictional Eastshore University", "مركز الابتكار الصحي الافتراضي" }[i % 4],
+            i == 7 ? null : new[] { "Clinical Medicine", "طب القلب", "Diagnostic Imaging", "الصحة الرقمية", "Translational Research", "المعلوماتية الصحية", "Medical Education" }[i % 7])).ToImmutableArray();
+        var sessions = sessionTitles.Select((s, i) => new CatalogSession($"{id}-SES-{i + 1:00}", days[i / 2].Id, halls[i % 2].Id, s,
+            [speakers[(i + 4) % speakers.Length].Id], [speakers[(i + 5) % speakers.Length].Id])).ToImmutableArray();
         var talks = talkTitles.Select((title, i) => {
             var talkId = $"{id}-TALK-{i + 1:00}";
             // Each session has two talks; speaker 1 recurs on successive days.
             var speaker = speakers[i % speakers.Length];
+            // Primary speaker IDs are preserved; invited co-speakers include a recurring speaker across days.
+            ImmutableArray<string> coSpeakers = i % 3 == 1
+                ? [speakers[(i + 3) % speakers.Length].Id, speakers[0].Id]
+                : [];
+            coSpeakers = coSpeakers.Where(x => x != speaker.Id).Distinct().ToImmutableArray();
             var presentationCount = forum && i >= 6 ? 0 : forum && i == 0 ? 2 : 1;
             var presentations = Enumerable.Range(1, presentationCount).Select(p => {
                 var pid = $"{talkId}-PRES-{p:00}";
                 return new CatalogPresentation(pid, p == 1 ? title + " — Research Slides" : title + " — Case Studies",
                     p == 2 ? [] : [new CatalogVersion(pid + "-VER-01", 1), new CatalogVersion(pid + "-VER-02", 2)]);
             }).ToImmutableArray();
-            return new CatalogTalk(talkId, sessions[i / 2].Id, speaker.Id, title, new TimeOnly(9 + i / 2 % 2 * 2, i % 2 * 30), 25, presentations);
+            return new CatalogTalk(talkId, sessions[i / 2].Id, speaker.Id, title, new TimeOnly(9 + i / 2 % 2 * 2, i % 2 * 30), new[] { 20, 25, 30, 15 }[i % 4], presentations, coSpeakers);
         }).ToImmutableArray();
         return new(id, name, 2027, start, start.AddDays(duration - 1), "Africa/Cairo", location, "Upcoming", days, halls, sessions, speakers, talks);
     }

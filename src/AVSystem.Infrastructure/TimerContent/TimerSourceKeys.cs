@@ -8,6 +8,7 @@ namespace AVSystem.Infrastructure.TimerContent;
 public sealed class TimerSourceKeys
 {
     private readonly string presenter, audience;
+    private string speaker = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
     private TimerSourceKeys(string presenter, string audience) { this.presenter = presenter; this.audience = audience; }
     public static TimerSourceKeys Generate() => new(Convert.ToHexString(RandomNumberGenerator.GetBytes(32)), Convert.ToHexString(RandomNumberGenerator.GetBytes(32)));
     public override string ToString() => "Protected timer source capabilities";
@@ -15,7 +16,20 @@ public sealed class TimerSourceKeys
     public bool Authorize(bool isPresenter, string value) => value.Length == 64 &&
         CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(value), Encoding.ASCII.GetBytes(isPresenter ? presenter : audience));
 
+    public string SpeakerUrl(Uri address) => new Uri(address, "speaker").AbsoluteUri + "#token=" + SpeakerToken;
+    private string SpeakerToken => speaker;
+    public bool AuthorizeSpeaker(string value) => value.Length == 64 && CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(value), Encoding.ASCII.GetBytes(SpeakerToken));
+
     public static TimerSourceKeys LoadOrCreate(string? file = null)
+    {
+        file ??= Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "AVSystem", "TimerSources", "access.bin");
+        var keys = LoadPair(file);
+        // Independent DPAPI-protected capability; existing timer credentials and URLs are untouched.
+        keys.speaker = LoadPair(file + ".speaker").presenter;
+        return keys;
+    }
+
+    private static TimerSourceKeys LoadPair(string? file)
     {
         if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("Persistent source keys require Windows DPAPI.");
         file ??= Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "AVSystem", "TimerSources", "access.bin");

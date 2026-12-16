@@ -14,6 +14,12 @@ public sealed class TimerSourcesController : IDisposable
     private readonly TimerOutputController outputs;
     private readonly DispatcherTimer publisher = new() { Interval = TimeSpan.FromMilliseconds(100) };
     private TimerContentHost? host;
+    public AVSystem.Core.Speakers.SpeakerContent Speakers { get; } = new();
+    public string SpeakerUrl => host?.SpeakerUrl ?? "";
+    public AVSystem.Core.Events.CatalogEvent? SpeakerEvent { get; set; }
+    public AVSystem.Core.Events.CatalogTalk? SpeakerTalk { get; set; }
+    public string? SpeakerFilterId { get; set; }
+    public bool SpeakerGuideExpanded { get; set; }
     public TimerBrowserContent Content { get; } = new();
     public bool Running => host != null;
     public bool Busy { get; private set; }
@@ -30,7 +36,7 @@ public sealed class TimerSourcesController : IDisposable
         this.workspace = workspace; this.outputs = outputs;
         publisher.Tick += (_, _) => Publish();
     }
-    private void Publish() => Content.Publish(workspace.Timer.Read(), outputs.Visible);
+    private void Publish() { Content.Publish(workspace.Timer.Read(), outputs.Visible); Speakers.Heartbeat(); }
 
     public async Task StartAsync(int port)
     {
@@ -40,7 +46,7 @@ public sealed class TimerSourcesController : IDisposable
         try
         {
             if (port is < 1 or > 65535) throw new ArgumentOutOfRangeException(nameof(port));
-            starting = new(Content, TimerSourceKeys.LoadOrCreate());
+            starting = new(Content, TimerSourceKeys.LoadOrCreate(), Speakers);
             Publish();
             await starting.StartAsync(port);
             host = starting; starting = null; Port = port;
@@ -55,7 +61,7 @@ public sealed class TimerSourcesController : IDisposable
     public async Task StopAsync()
     {
         if (Busy) return;
-        Busy = true; publisher.Stop();
+        Busy = true; publisher.Stop(); Speakers.Invalidate();
         var previous = host; host = null;
         try { if (previous != null) await previous.DisposeAsync(); }
         finally { Busy = false; Status = "Stopped — presenter sources become stale; audience sources hide. The authoritative timer is unchanged."; }

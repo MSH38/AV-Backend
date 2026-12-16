@@ -10,12 +10,13 @@ using Microsoft.Extensions.Logging;
 namespace AVSystem.Infrastructure.TimerContent;
 
 /// <summary>Offline loopback content only. No timer commands, OBS commands, LAN listeners or audio.</summary>
-public sealed class TimerContentHost(TimerBrowserContent content, TimerSourceKeys keys) : IAsyncDisposable
+public sealed class TimerContentHost(TimerBrowserContent content, TimerSourceKeys keys, AVSystem.Core.Speakers.SpeakerContent? speakers = null) : IAsyncDisposable
 {
     private WebApplication? app;
     public Uri? Address { get; private set; }
     public string SourceUrl(bool presenter) => Address is { } address ? keys.SourceUrl(address, presenter) : "";
 
+    public string SpeakerUrl => Address is { } address ? keys.SpeakerUrl(address) : "";
     public async Task StartAsync(int port = 4460, CancellationToken cancellationToken = default)
     {
         if (app != null) throw new InvalidOperationException("Timer sources already running.");
@@ -46,6 +47,15 @@ public sealed class TimerContentHost(TimerBrowserContent content, TimerSourceKey
             await next(context);
         });
         MapTimerContent(host);
+        host.MapGet("/speaker", () => TypedResults.Content("<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Public speaker</title><link rel=\"stylesheet\" href=\"/assets/speaker.css\"><script defer src=\"/assets/speaker.js\"></script></head><body><main id=\"speaker\" hidden></main></body></html>", "text/html; charset=utf-8"));
+        host.MapGet("/speaker/state", (HttpContext context) =>
+        {
+            var auth = context.Request.Headers.Authorization.ToString();
+            if (!auth.StartsWith("Bearer ", StringComparison.Ordinal) || !keys.AuthorizeSpeaker(auth[7..])) return Results.Unauthorized();
+            return Results.Json(speakers?.Read() ?? new AVSystem.Core.Speakers.SpeakerSample(null, new(), true));
+        });
+        host.MapGet("/assets/speaker.js", () => TypedResults.Bytes(Asset("speaker.js"), "text/javascript; charset=utf-8"));
+        host.MapGet("/assets/speaker.css", () => TypedResults.Bytes(Asset("speaker.css"), "text/css; charset=utf-8"));
         try
         {
             await host.StartAsync(cancellationToken).ConfigureAwait(false);

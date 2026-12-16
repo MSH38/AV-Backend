@@ -6,6 +6,46 @@ namespace AVSystem.Core.Tests;
 public sealed class EventCatalogTests
 {
     private readonly StaticEventCatalogProvider provider = new();
+    [Fact] public async Task Rich_fictional_fixture_covers_phase3_metadata_and_all_participants()
+    {
+        var events = await provider.GetEventsAsync(new());
+        Assert.Equal(16, events.Sum(e => e.Speakers.Length));
+        foreach (var e in events)
+        {
+            Assert.Contains(e.Speakers, s => s.Name.Any(c => c is >= '\u0600' and <= '\u06ff'));
+            Assert.Contains(e.Speakers, s => s.Title != null && s.Affiliation != null && s.Specialty != null);
+            Assert.Contains(e.Speakers, s => s.Title == null && s.Affiliation == null && s.Specialty == null);
+            Assert.Contains(e.Speakers, s => s.Name.Length > 40);
+            Assert.All(e.Sessions, session =>
+            {
+                Assert.NotEmpty(session.ChairpersonIds); Assert.NotEmpty(session.ModeratorIds);
+                Assert.All(session.ChairpersonIds.Concat(session.ModeratorIds), id => Assert.Contains(e.Speakers, s => s.Id == id));
+            });
+            Assert.Contains(e.Talks, t => t.SpeakerIds.Count() > 1);
+            Assert.All(e.Talks, t =>
+            {
+                Assert.InRange(t.DurationMinutes, 15, 30);
+                Assert.All(t.SpeakerIds, id => Assert.Contains(e.Speakers, s => s.Id == id));
+            });
+            Assert.Contains(e.Speakers, s => e.Talks.Where(t => t.SpeakerIds.Contains(s.Id)).Select(t => t.SessionId).Distinct().Count() > 1);
+        }
+        Assert.Contains(events.SelectMany(e => e.Talks), t => t.Title.Length > 100);
+    }
+
+    [Fact] public async Task Co_speaker_can_be_selected_and_published_without_leaking_other_participants()
+    {
+        var e = (await provider.GetEventAsync("TEST-EVT-001"))!;
+        var talk = e.Talks.First(t => t.SpeakerIds.Count() > 1);
+        var id = talk.AdditionalSpeakerIds[0];
+        var c = new AVSystem.Core.Speakers.SpeakerContent();
+        c.Select(e, talk, id); c.Publish(); c.Heartbeat();
+        var published = c.Read().Speaker;
+        Assert.Equal(e.Speakers.Single(s => s.Id == id).Name, published!.Name);
+        Assert.Equal(talk.Title, published.Lecture);
+        c.Select(e, e.Talks[0], e.Speakers[7].Id);
+        Assert.Null(c.Selected); Assert.Equal(published, c.Read().Speaker);
+        c.Clear(); Assert.Null(c.Read().Speaker);
+    }
     [Fact] public async Task Exactly_two_fictional_events_have_expected_metadata()
     {
         var all = await provider.GetEventsAsync(new());

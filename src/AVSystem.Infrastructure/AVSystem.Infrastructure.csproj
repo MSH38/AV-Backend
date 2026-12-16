@@ -21,6 +21,8 @@
   </PropertyGroup>
   <ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="TimerContent\Assets\speaker.js" LogicalName="TimerContent.speaker.js" />
+    <EmbeddedResource Include="TimerContent\Assets\speaker.css" LogicalName="TimerContent.speaker.css" />
     <EmbeddedResource Include="TimerContent\Assets\timer.js" LogicalName="TimerContent.timer.js" />
     <EmbeddedResource Include="TimerContent\Assets\timer.css" LogicalName="TimerContent.timer.css" />
     <EmbeddedResource Include="..\AVSystem.Desktop\Assets\Fonts\Manrope-700.ttf" LogicalName="TimerContent.manrope.ttf" />

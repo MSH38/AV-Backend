@@ -186,7 +186,13 @@ public sealed class TimerBrowserContentTests
             Assert.False(Encoding.ASCII.GetString(File.ReadAllBytes(file)).Contains(token));
             Assert.True(second.Authorize(true, token)); Assert.False(second.Authorize(false, token));
             Assert.False(second.ToString().Contains(token));
+            Assert.True(first.SpeakerUrl(address) == second.SpeakerUrl(address));
+            var speakerToken = new Uri(first.SpeakerUrl(address)).Fragment[7..];
+            Assert.False(Encoding.ASCII.GetString(File.ReadAllBytes(file + ".speaker")).Contains(speakerToken));
+            Assert.True(second.AuthorizeSpeaker(speakerToken));
+            Assert.False(second.Authorize(false, speakerToken));
+            Assert.False(second.AuthorizeSpeaker(token));
         }
-        finally { File.Delete(file); Directory.Delete(root); }
+        finally { File.Delete(file); File.Delete(file + ".speaker"); Directory.Delete(root); }
     }
 }
