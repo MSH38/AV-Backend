@@ -29,11 +29,13 @@ public sealed class ShellViewModel : INotifyPropertyChanged
 
     public ShellViewModel(AvOperatorViewModel avOperator, AVSystem.Core.Events.EventCatalogWorkspace? events = null)
     {
+        Devices = new DevicesController();
+        if (System.Windows.Application.Current is { } deviceApp) deviceApp.Exit += (_, _) => Devices.Dispose();
         AvOperator = avOperator;
         Events = events;
         Timers = new AVSystem.Core.Timers.TimerWorkspace(events);
         TimerAudio = new TimerAudioController(Timers.Timer);
-        TimerOutputs = new AVSystem.Desktop.Timers.TimerOutputController(Timers);
+        TimerOutputs = new AVSystem.Desktop.Timers.TimerOutputController(Timers, peer => Devices.Registry == null || Devices.Registry.Revoked(peer));
         TimerSources = new TimerSourcesController(Timers, TimerOutputs);
         if (System.Windows.Application.Current is { } app) app.Exit += (_, _) => TimerAudio.Dispose();
         if (System.Windows.Application.Current is { } outputApp) outputApp.Exit += (_, _) => TimerOutputs.Dispose();
@@ -72,6 +74,7 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     public TimerAudioController TimerAudio { get; }
     public AVSystem.Desktop.Timers.TimerOutputController TimerOutputs { get; }
     public TimerSourcesController TimerSources { get; }
+    public DevicesController Devices { get; }
     public string CurrentPageTitle { get => _currentPageTitle; private set => SetField(ref _currentPageTitle, value); }
     public string CurrentPageDescription { get => _currentPageDescription; private set => SetField(ref _currentPageDescription, value); }
     public string CurrentPageKey { get => _currentPageKey; private set => SetField(ref _currentPageKey, value); }

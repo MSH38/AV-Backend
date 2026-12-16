@@ -24,6 +24,7 @@ public sealed class TimerOutputSetup : Window
     private readonly TextBlock peerLabel = Label("No peer certificate selected.");
     private readonly TextBlock replicaPreview = Label("No authoritative state received.");
     private readonly DispatcherTimer poll = new() { Interval = TimeSpan.FromMilliseconds(400) };
+    private readonly AVSystem.Infrastructure.Devices.DeviceRegistry deviceTrust;
     private string? peer;
     private TimerReceiverHost? host;
     private TimerReplica? replica;
@@ -33,6 +34,7 @@ public sealed class TimerOutputSetup : Window
     private string receiverStatus = "Receiver not listening. No timer authority exists on this receiver.";
     public TimerOutputSetup(TimerOutputController? source = null)
     {
+        deviceTrust = new(source == null ? AVSystem.Infrastructure.Devices.DeviceRole.Podium : AVSystem.Infrastructure.Devices.DeviceRole.MediaServer);
         this.source = source; outputs = source?.Local ?? new();
         identity = TimerIdentity.Local(source == null ? "Podium" : "MediaServer");
         Title = source == null ? "Technite Podium Timer Receiver — visual only" : "Technite Timer Output Routing";
@@ -106,12 +108,13 @@ public sealed class TimerOutputSetup : Window
                         receiverStatus = !accepted ? "State rejected (scope, identity, session or outdated version)." : errors.Count > 0 ? string.Join("; ", errors) : "Authoritative state received; visual renderer updated. Physical visibility not verified.";
                         var inventory = PhysicalDisplays.Enumerate().Select(d => authorized.TryGetValue(d.Id, out var grant) ? d with { LogicalId = grant.LogicalId, Authorized = true, Presenter = grant.Presenter, Name = d.Name + (grant.Presenter ? " [presenter authorized]" : " [audience timer authorized]") } : d).ToArray();
                         return new TimerReceiverReport(frame.Version, accepted && errors.Count == 0, receiverStatus, inventory, outputs.Count, DateTimeOffset.UtcNow);
-                    }), () => Dispatcher.Invoke(() => replica.BeginConnection()), () => Dispatcher.BeginInvoke(() => { replica.Disconnect(); receiverStatus = "Disconnected — showing only a stale estimate of the last state."; }));
+                    }), () => Dispatcher.Invoke(() => replica.BeginConnection()), () => Dispatcher.BeginInvoke(() => { replica.Disconnect(); receiverStatus = "Disconnected — showing only a stale estimate of the last state."; }), accessAllowed: () => !deviceTrust.Revoked(peer));
                     receiverStatus = "Listening with mutual TLS: " + string.Join(", ", host.Addresses);
                 } catch { await host.DisposeAsync(); host = null; throw; }
             }));
             page.Children.Add(Action("Stop receiver connection", async () => { if (host != null) await host.DisposeAsync(); host = null; replica?.Disconnect(); receiverStatus = "Receiver stopped; cached estimate is stale."; }));
         }
+        if (source == null) page.Children.Add(Action("Open device discovery and pairing", () => new AVSystem.Desktop.Views.DeviceSetupWindow().Show()));
         page.Children.Add(status); Refresh();
         poll.Tick += (_, _) => {
             if (source == null && replica?.Read() is { } projection) {

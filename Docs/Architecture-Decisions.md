@@ -84,6 +84,10 @@ Supersedes: the earlier technical specification's requirement that the Podium ow
 
 Implementation status (2026-12-13): scoped timer delivery now includes explicit local physical-display routing, a visual-only Podium receiver, pinned-certificate mutual TLS WebSockets, versioned snapshots/acknowledgments, stale estimation and reconnect reconciliation. Trust and routing choices are session-only; local device identities persist in the current-user certificate store. Remote desktop/input, durable enrollment/auditing and actual two-PC/display isolation verification are not implemented or proven. See the [timer output verification record](../testing/timer-outputs/README.md). Unrelated development, schemas and production migrations remain outside scope.
 
+### Scoped D1 authorization - 2026-12-16
+
+The project owner explicitly authorized Device Management D1: LAN discovery, manual IP fallback, stable certificate identity/name, Media Server/Podium roles, local secure approval, persistent trust, presence, multiple Podiums, reconnect and revocation. OBS Phases 1-3 remain preserved. This is not authorization for remote screen/input, presentation transfers, cloud/schema work or unrelated modules. D1 management trust persists; timer channels and physical display assignments still require their existing explicit setup. See [D1 implementation and hardware limits](Devices-D1.md).
+
 ## Remaining contract work — not newly approved
 
 The previous Phase 0 proposals remain proposals except where DEC-001/002 explicitly settle them. Outstanding details include company identity/device enrollment, authenticated assignments, stable Technite talk/session mappings, Cloud/LAN wire contracts, offline grants, validation limits, Auto fallback, durable transfer/audit persistence, reconciliation and multi-day folder placement. None may be implemented during DEC-003.

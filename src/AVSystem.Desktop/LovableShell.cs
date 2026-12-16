@@ -402,6 +402,7 @@ public sealed class LovableShell : Grid
         if (vm!.CurrentPageKey == "timers") return V(new AVSystem.Desktop.Views.TimersView(vm.Timers, vm.TimerAudio, vm.TimerOutputs));
         if (vm!.CurrentPageKey == "av-operator") return new AVSystem.Desktop.Views.AvOperatorView(vm.AvOperator);
         var title = V(T(vm!.CurrentPageKey == "overview" ? "Control Room Overview" : vm.CurrentPageTitle, Mobile ? 21 : 25, Fg, 800, Mobile ? 28.35 : 33.75), Space(T(vm.CurrentPageDescription, 12, Muted), 5));
+        if (vm.CurrentPageKey == "devices") return new AVSystem.Desktop.Views.DevicesView(vm.Devices);
         if (vm.CurrentPageKey == "outputs") return BuildObsOutputs();
         if (vm.CurrentPageKey != "overview") return V(title);
         var actions = H(8); if (!Narrow) actions.Children.Add(Space(H(6, I("refresh-cw", 12), T("Last sync 10:02:18", 10, Muted)), right: 8)); actions.Children.Add(Btn("Readiness check", "shield-check", () => Nav("readiness"))); actions.Children.Add(Space(Btn("Open live control", "radio", () => Nav("live-control"), "primary"), left: 8));

@@ -14,8 +14,8 @@ public partial class App : Application
         base.OnStartup(e);
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         MainWindow = e.Args.Contains("--timer-receiver", StringComparer.Ordinal)
-            ? new AVSystem.Desktop.Timers.TimerOutputSetup() : new AVSystem.Desktop.MainWindow();
+            ? new AVSystem.Desktop.Timers.TimerOutputSetup() : e.Args.Contains("--podium", StringComparer.Ordinal)
+                ? new AVSystem.Desktop.Views.DeviceSetupWindow() : new AVSystem.Desktop.MainWindow();
         MainWindow.Show();
     }
 }
-

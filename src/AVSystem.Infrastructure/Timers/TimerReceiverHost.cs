@@ -16,18 +16,18 @@ public sealed class TimerReceiverHost(bool diagnostics = false) : IAsyncDisposab
     private readonly CancellationTokenSource stopping = new();
     public IReadOnlyCollection<string> Addresses => app?.Urls.ToArray() ?? [];
     public async Task Start(IPAddress address, int port, X509Certificate2 identity, string trustedAuthority,
-        Func<TimerFrame, Task<TimerReceiverReport>> apply, Action connected, Action disconnected, CancellationToken cancellationToken = default)
+        Func<TimerFrame, Task<TimerReceiverReport>> apply, Action connected, Action disconnected, CancellationToken cancellationToken = default, Func<bool>? accessAllowed = null)
     {
         var builder = WebApplication.CreateSlimBuilder(); builder.Logging.ClearProviders();
         if (diagnostics) { builder.Logging.AddConsole(); builder.Logging.SetMinimumLevel(LogLevel.Debug); }
         builder.WebHost.ConfigureKestrel(options => options.Listen(address, port, listen => listen.UseHttps(https => {
             https.ServerCertificate = identity; https.ClientCertificateMode = ClientCertificateMode.RequireCertificate;
-            https.ClientCertificateValidation = (cert, _, _) => TimerIdentity.Trusted(cert, trustedAuthority);
+            https.ClientCertificateValidation = (cert, _, _) => accessAllowed?.Invoke() != false && TimerIdentity.Trusted(cert, trustedAuthority);
         })));
         app = builder.Build(); app.UseWebSockets();
         app.Run(async context => {
             if (context.Request.Path != "/timer" || !context.WebSockets.IsWebSocketRequest
-                || !TimerIdentity.Trusted(await context.Connection.GetClientCertificateAsync(), trustedAuthority)) { context.Response.StatusCode = 403; return; }
+                || accessAllowed?.Invoke() == false || !TimerIdentity.Trusted(await context.Connection.GetClientCertificateAsync(), trustedAuthority)) { context.Response.StatusCode = 403; return; }
             if (!await session.WaitAsync(0)) { context.Response.StatusCode = 409; return; }
             try {
                 using var socket = await context.WebSockets.AcceptWebSocketAsync();
@@ -35,6 +35,7 @@ public sealed class TimerReceiverHost(bool diagnostics = false) : IAsyncDisposab
                 while (socket.State == System.Net.WebSockets.WebSocketState.Open) {
                     using var timeout = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted, stopping.Token); timeout.CancelAfter(TimeSpan.FromSeconds(5));
                     var frame = await TimerWire.Receive<TimerFrame>(socket, timeout.Token);
+                    if (accessAllowed?.Invoke() == false) break;
                     if (frame.Authority != trustedAuthority) throw new InvalidDataException("Authority identity mismatch.");
                     await TimerWire.Send(socket, await apply(frame), timeout.Token);
                 }

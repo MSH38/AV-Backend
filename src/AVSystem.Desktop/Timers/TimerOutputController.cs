@@ -9,6 +9,7 @@ public sealed class TimerOutputController : IDisposable
 {
     public LocalTimerOutputs Local { get; } = new();
     private readonly TimerWorkspace workspace;
+    private readonly Func<string, bool>? revoked;
     private readonly DispatcherTimer refresh = new() { Interval = TimeSpan.FromMilliseconds(400) };
     private readonly Guid session = Guid.NewGuid();
     private long version;
@@ -27,14 +28,16 @@ public sealed class TimerOutputController : IDisposable
     public bool Visible { get; set; } = true;
     public string RemoteStatus => remoteStatuses.Count == 0 ? "Remote delivery unavailable: not paired or connected." : string.Join("\n", remoteStatuses.Select(p => p.Key + ": " + p.Value));
     public string Summary => $"Local assigned renderers: {Local.Count}. {Local.Status}\n{RemoteStatus}";
-    public TimerOutputController(TimerWorkspace workspace)
+    public TimerOutputController(TimerWorkspace workspace, Func<string, bool>? revoked = null)
     {
         this.workspace = workspace;
+        this.revoked = revoked;
         refresh.Tick += (_, _) => Local.Update(new(workspace.Timer.Read(), Visible, false, workspace.ContextLabel, version));
         refresh.Start();
     }
     public void Connect(Uri endpoint, X509Certificate2 identity, string peer, string channel)
     {
+        if (revoked?.Invoke(peer) == true) throw new InvalidOperationException("This device was revoked. Pair it again explicitly before timer delivery.");
         if (string.IsNullOrWhiteSpace(channel)) throw new ArgumentException("Enter the agreed event/hall channel on both devices.");
         if (endpoint.Scheme != "wss" || endpoint.AbsolutePath != "/timer" || endpoint.Query.Length != 0 || endpoint.Fragment.Length != 0 || endpoint.UserInfo.Length != 0) throw new ArgumentException("Use wss://podium-host:port/timer without query, fragment or credentials.");
         var key = endpoint.AbsoluteUri;
@@ -46,7 +49,7 @@ public sealed class TimerOutputController : IDisposable
             report => dispatcher.BeginInvoke(() => { if (!connection.IsCancellationRequested) { inventories[key] = report.Displays; remoteStatuses[key] = report.Accepted
                 ? $"Receiver acknowledged version {report.Version} at {report.ObservedAtUtc:HH:mm:ss} UTC; {report.Renderers} assigned renderers. Presentation readiness unknown."
                 : "Receiver state/route issue: " + report.Result; } }),
-            status => dispatcher.BeginInvoke(() => { if (!connection.IsCancellationRequested) remoteStatuses[key] = status; }), connection.Token);
+            status => dispatcher.BeginInvoke(() => { if (!connection.IsCancellationRequested) remoteStatuses[key] = status; }), connection.Token, () => revoked?.Invoke(peer) != true);
         senders[key] = (connection, sender);
         _ = sender.ContinueWith(_ => ownedIdentity.Dispose(), TaskScheduler.Default);
     }
