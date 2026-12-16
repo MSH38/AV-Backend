@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Net.WebSockets;
+using System.Text.Json;
 using System.Security.Cryptography.X509Certificates;
 using AVSystem.Infrastructure.Timers;
 
@@ -15,6 +16,9 @@ public sealed class ScreenViewClient(X509Certificate2 identity, string peer, Fun
     private string status = "Stopped — screen viewing is on demand.";
     private long bytes, frames;
     private ReceivedScreen? latest;
+    private ClientWebSocket? controlSocket;
+    private readonly SemaphoreSlim controlLock = new(1, 1);
+    private bool controlStarted;
     public string Status => Volatile.Read(ref status);
     public ReceivedScreen? Latest => Volatile.Read(ref latest);
     public long PayloadBytes => Interlocked.Read(ref bytes);
@@ -39,6 +43,44 @@ public sealed class ScreenViewClient(X509Certificate2 identity, string peer, Fun
         request.Options.Validate(); await lifecycle.WaitAsync().ConfigureAwait(false);
         try { await StopCore().ConfigureAwait(false); stopping = new(); Interlocked.Exchange(ref bytes, 0); Interlocked.Exchange(ref frames, 0); running = Task.Run(() => RunAsync(request, stopping.Token)); }
         finally { lifecycle.Release(); }
+    }
+    public async Task<ControlStatus> ControlStatusAsync()
+    {
+        if (!trusted()) throw new UnauthorizedAccessException("Device trust has been revoked.");
+        using var client = Http(); return await client.GetFromJsonAsync<ControlStatus>(new Uri(endpoint() ?? throw new InvalidOperationException("No screen endpoint."), "screen/control/status")) ?? throw new InvalidDataException("No control status.");
+    }
+    public async Task StartControlAsync()
+    {
+        await controlLock.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (!trusted()) throw new UnauthorizedAccessException("Device trust has been revoked.");
+            await StopControlCore().ConfigureAwait(false);
+            var address = endpoint() ?? throw new InvalidOperationException("No screen endpoint.");
+            var socket = new ClientWebSocket(); socket.Options.ClientCertificates.Add(identity); socket.Options.RemoteCertificateValidationCallback = (_, cert, _, _) => TimerIdentity.Trusted(cert, peer);
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3)); await socket.ConnectAsync(new UriBuilder(address) { Scheme = "wss", Path = "/screen/control" }.Uri, timeout.Token);
+            controlSocket = socket; controlStarted = true; status = "Remote control authorized — active session.";
+        }
+        finally { controlLock.Release(); }
+    }
+    public async Task SendControlAsync(RemoteInput command)
+    {
+        command.Validate(); await controlLock.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (!controlStarted || controlSocket?.State != WebSocketState.Open) throw new InvalidOperationException("Remote control is not authorized for this session.");
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2)); await controlSocket.SendAsync(JsonSerializer.SerializeToUtf8Bytes(command), WebSocketMessageType.Text, true, timeout.Token);
+        }
+        catch { controlStarted = false; await StopControlCore().ConfigureAwait(false); throw; }
+        finally { controlLock.Release(); }
+    }
+    public async Task StopControlAsync()
+    {
+        await controlLock.WaitAsync().ConfigureAwait(false); try { await StopControlCore().ConfigureAwait(false); } finally { controlLock.Release(); }
+    }
+    private async Task StopControlCore()
+    {
+        controlStarted = false; if (controlSocket != null) { try { if (controlSocket.State == WebSocketState.Open) await controlSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "ended", CancellationToken.None); } catch { } controlSocket.Dispose(); controlSocket = null; }
     }
     private async Task RunAsync(ScreenRequest request, CancellationToken ct)
     {
@@ -82,6 +124,7 @@ public sealed class ScreenViewClient(X509Certificate2 identity, string peer, Fun
     }
     private async Task StopCore()
     {
+        await StopControlAsync().ConfigureAwait(false);
         stopping?.Cancel(); Volatile.Write(ref latest, null);
         if (running != null) { await running.ConfigureAwait(false); running = null; }
         stopping?.Dispose(); stopping = null; status = "Stopped — no frames requested.";

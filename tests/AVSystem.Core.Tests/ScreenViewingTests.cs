@@ -37,6 +37,21 @@ public sealed class ScreenViewingTests
         Assert.Throws<ArgumentException>(()=>new ScreenOptions(4000,60,100).Validate());
     }
     [Fact]
+    public void Remote_control_is_separate_default_denied_and_revocation_cancels_held_input()
+    {
+        var policy = new ControlPermission(); var id = new string('C', 64); var command = new RemoteInput(RemoteInputKind.KeyDown, Monitor.Id, VirtualKey: 0x11);
+        Assert.False(policy.Granted); Assert.Null(policy.Read(id)); Assert.Throws<UnauthorizedAccessException>(() => policy.Check(id, command));
+        policy.Allow(id, [Monitor.Id]); var token = policy.Check(id, command); Assert.True(policy.Read(id)!.Enabled);
+        policy.Revoke(); Assert.True(token.IsCancellationRequested); Assert.False(policy.Granted); Assert.Throws<UnauthorizedAccessException>(() => policy.Check(id, command));
+    }
+    [Fact]
+    public void Remote_input_rejects_unbounded_coordinates_and_keys()
+    {
+        Assert.Throws<InvalidDataException>(() => new RemoteInput(RemoteInputKind.Move, Monitor.Id, 32768, 0).Validate());
+        Assert.Throws<InvalidDataException>(() => new RemoteInput(RemoteInputKind.KeyDown, Monitor.Id).Validate());
+        Assert.Throws<InvalidDataException>(() => new RemoteInput(RemoteInputKind.Scroll, Monitor.Id, Delta: 12001).Validate());
+    }
+    [Fact]
     public void Binary_frames_reject_malformed_lengths_and_dimensions()
     {
         var packet = new ScreenPacket(1,640,360,12,[1,2,3]); var bytes = ScreenWire.Encode(packet); var decoded = ScreenWire.Decode(bytes);

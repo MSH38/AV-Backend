@@ -21,6 +21,21 @@ public sealed record ScreenManifest(ScreenMonitor[] Monitors, ScreenOptions Limi
 public sealed record ScreenRequest(string MonitorId, ScreenOptions Options);
 public sealed record CapturedScreen(byte[] Jpeg, int Width, int Height);
 public sealed record ScreenPacket(long Sequence, int Width, int Height, int CaptureMilliseconds, byte[] Jpeg);
+public enum RemoteInputKind { Move, ButtonDown, ButtonUp, DoubleClick, Scroll, KeyDown, KeyUp, ReleaseAll }
+public enum RemoteMouseButton { Left, Right, Middle }
+public sealed record RemoteInput(RemoteInputKind Kind, string MonitorId, int X = 0, int Y = 0,
+    RemoteMouseButton Button = RemoteMouseButton.Left, int Delta = 0, ushort VirtualKey = 0, ushort Modifiers = 0)
+{
+    public void Validate()
+    {
+        if (string.IsNullOrWhiteSpace(MonitorId) || MonitorId.Length > 512) throw new InvalidDataException("Invalid control monitor.");
+        if (X is < 0 or > 32767 || Y is < 0 or > 32767 || Math.Abs(Delta) > 12000 || VirtualKey > 255 || Modifiers > 31)
+            throw new InvalidDataException("Remote input is outside the allowed bounds.");
+        if (Kind is RemoteInputKind.ButtonDown or RemoteInputKind.ButtonUp or RemoteInputKind.DoubleClick && !Enum.IsDefined(Button)) throw new InvalidDataException("Invalid mouse button.");
+        if (Kind is RemoteInputKind.KeyDown or RemoteInputKind.KeyUp && VirtualKey == 0) throw new InvalidDataException("Invalid key.");
+    }
+}
+public sealed record ControlStatus(bool Enabled, string Peer, string[] MonitorIds);
 
 // Permission is intentionally separate from pairing, session-only, peer-specific and topology-specific.
 public sealed class ScreenPermission
@@ -48,6 +63,28 @@ public sealed class ScreenPermission
             if (monitor == null || lifetime.IsCancellationRequested) throw new UnauthorizedAccessException("Screen viewing is not locally authorized for this device and monitor.");
             return (monitor, request.Options.Clamp(manifest!.Limits), lifetime.Token);
         }
+    }
+}
+
+public sealed class ControlPermission
+{
+    private readonly object gate = new();
+    private string? peer;
+    private HashSet<string> monitors = [];
+    private CancellationTokenSource lifetime = new();
+    public bool Granted { get { lock (gate) return peer != null && monitors.Count > 0 && !lifetime.IsCancellationRequested; } }
+    public void Allow(string peerId, IEnumerable<string> monitorIds)
+    {
+        var selected = monitorIds.Where(x => !string.IsNullOrWhiteSpace(x) && x.Length <= 512).Distinct().ToArray();
+        if (peerId.Length != 64 || peerId.Any(c => !Uri.IsHexDigit(c)) || selected.Length is < 1 or > 32) throw new ArgumentException("Select a paired device and physical monitors.");
+        lock (gate) { lifetime.Cancel(); lifetime = new(); peer = peerId; monitors = selected.ToHashSet(); }
+    }
+    public void Revoke() { lock (gate) { peer = null; monitors.Clear(); lifetime.Cancel(); } }
+    public ControlStatus? Read(string peerId) { lock (gate) return peer == peerId && !lifetime.IsCancellationRequested ? new(true, peerId, monitors.ToArray()) : null; }
+    public CancellationToken Check(string peerId, RemoteInput input)
+    {
+        input.Validate(); lock (gate)
+        { if (peer != peerId || !monitors.Contains(input.MonitorId) || lifetime.IsCancellationRequested) throw new UnauthorizedAccessException("Remote control is not locally authorized."); return lifetime.Token; }
     }
 }
 

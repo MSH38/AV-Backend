@@ -14,7 +14,9 @@ namespace AVSystem.Infrastructure.Devices;
 
 // Dedicated media listener: never sends frames through device heartbeats or timer sockets.
 public sealed class ScreenViewHost(DeviceRegistry registry, ScreenPermission permission,
-    Func<ScreenMonitor, ScreenOptions, CancellationToken, Task<CapturedScreen>> capture) : IAsyncDisposable
+    ControlPermission controlPermission,
+    Func<ScreenMonitor, ScreenOptions, CancellationToken, Task<CapturedScreen>> capture,
+    Func<RemoteInput, CancellationToken, Task> input) : IAsyncDisposable
 {
     private WebApplication? app;
     private readonly CancellationTokenSource stopping = new();
@@ -26,6 +28,8 @@ public sealed class ScreenViewHost(DeviceRegistry registry, ScreenPermission per
     public long Frames => Interlocked.Read(ref frames);
     public long PayloadBytes => Interlocked.Read(ref bytes);
     private bool Trusted(string id) => registry.Trusted(id) && registry.Snapshot().Any(p => p.Device.Id == id && p.Device.Role == DeviceRole.MediaServer);
+    public ScreenViewHost(DeviceRegistry registry, ScreenPermission permission, Func<ScreenMonitor, ScreenOptions, CancellationToken, Task<CapturedScreen>> capture)
+        : this(registry, permission, new ControlPermission(), capture, (_, _) => Task.CompletedTask) { }
     public async Task StartAsync(IPAddress bind, int port, X509Certificate2 identity)
     {
         if (app != null || stopping.IsCancellationRequested || !DeviceRegistry.LanAddress(bind)) throw new InvalidOperationException("Use an explicit local private IPv4 and a new stream host.");
@@ -41,9 +45,27 @@ public sealed class ScreenViewHost(DeviceRegistry registry, ScreenPermission per
         host.Run(async context => {
             context.Response.Headers.CacheControl = "no-store";
             var cert = await context.Connection.GetClientCertificateAsync(); var id = cert == null ? "" : TimerIdentity.Id(cert);
-            if (context.Request.Method != "GET" || context.Request.QueryString.HasValue || context.Request.Headers.Origin.Count != 0 || !Trusted(id) || permission.Read(id) == null)
+            if (context.Request.Method != "GET" || context.Request.QueryString.HasValue || context.Request.Headers.Origin.Count != 0 || !Trusted(id) || permission.Read(id) == null && controlPermission.Read(id) == null)
             { context.Response.StatusCode = 403; return; }
             if (context.Request.Path == "/screen/monitors") { await context.Response.WriteAsJsonAsync(permission.Read(id)); return; }
+            if (context.Request.Path == "/screen/control/status") { await context.Response.WriteAsJsonAsync(controlPermission.Read(id) ?? new ControlStatus(false, id, [])); return; }
+            if (context.Request.Path == "/screen/control" && context.WebSockets.IsWebSocketRequest)
+            {
+                using var socket = await context.WebSockets.AcceptWebSocketAsync();
+                try
+                {
+                    while (socket.State == WebSocketState.Open && !stopping.IsCancellationRequested)
+                    {
+                        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(stopping.Token, context.RequestAborted); timeout.CancelAfter(TimeSpan.FromSeconds(10));
+                        var command = JsonSerializer.Deserialize<RemoteInput>(await ScreenWire.Receive(socket, WebSocketMessageType.Text, 2048, timeout.Token)) ?? throw new InvalidDataException("Missing control command.");
+                        var controlToken = controlPermission.Check(id, command); using var linked = CancellationTokenSource.CreateLinkedTokenSource(timeout.Token, controlToken);
+                        await input(command, linked.Token);
+                    }
+                }
+                catch (Exception e) when (e is OperationCanceledException or WebSocketException or IOException or JsonException or UnauthorizedAccessException or InvalidDataException) { }
+                finally { try { await input(new(RemoteInputKind.ReleaseAll, ""), CancellationToken.None); } catch { } }
+                return;
+            }
             if (context.Request.Path != "/screen/view" || !context.WebSockets.IsWebSocketRequest) { context.Response.StatusCode = 404; return; }
             if (!await sessions.WaitAsync(0)) { context.Response.StatusCode = 409; return; }
             Interlocked.Increment(ref active);

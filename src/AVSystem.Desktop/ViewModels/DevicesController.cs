@@ -13,6 +13,8 @@ public sealed class DevicesController : IDisposable
     private WindowsDeviceTelemetry? telemetry;
     private readonly DeviceRole role;
     private readonly ScreenPermission screenPermission = new();
+    private readonly ControlPermission controlPermission = new();
+    private readonly AVSystem.Desktop.Devices.RemoteInputInjector input = new();
     private readonly SemaphoreSlim shareLock = new(1, 1);
     private ScreenViewHost? screenHost;
     private string? screenPeer;
@@ -98,7 +100,7 @@ public sealed class DevicesController : IDisposable
         {
             screenPermission.Revoke(); if (screenHost != null) { await screenHost.DisposeAsync().ConfigureAwait(false); screenHost = null; }
             var capture = new AVSystem.Desktop.Devices.PhysicalScreenCapture(screenPermission);
-            var next = new ScreenViewHost(Registry, screenPermission, capture.CaptureAsync);
+            var next = new ScreenViewHost(Registry, screenPermission, controlPermission, capture.CaptureAsync, input.ApplyAsync);
             try { await next.StartAsync(Bind, port, identity).ConfigureAwait(false); if (!Registry.Trusted(peer)) throw new UnauthorizedAccessException("Device was revoked."); screenPermission.Allow(peer, monitors, options); screenPeer = peer; screenHost = next; }
             catch { await next.DisposeAsync().ConfigureAwait(false); throw; }
         }
@@ -106,10 +108,17 @@ public sealed class DevicesController : IDisposable
     }
     public async Task StopScreenSharingAsync()
     {
-        screenPermission.Revoke(); await shareLock.WaitAsync().ConfigureAwait(false);
+        screenPermission.Revoke(); controlPermission.Revoke(); await shareLock.WaitAsync().ConfigureAwait(false);
         try { if (screenHost != null) await screenHost.DisposeAsync().ConfigureAwait(false); screenHost = null; screenPeer = null; }
         finally { shareLock.Release(); }
     }
+    public async Task AllowRemoteControlAsync(string peer, string[] monitors)
+    {
+        if (role != DeviceRole.Podium || screenHost == null || !screenPermission.Granted || Registry == null || !Registry.Trusted(peer)) throw new InvalidOperationException("Enable screen viewing first and select a trusted Media Server.");
+        controlPermission.Allow(peer, monitors); await input.ApplyAsync(new(RemoteInputKind.ReleaseAll, ""), CancellationToken.None);
+    }
+    public void StopRemoteControl() { controlPermission.Revoke(); input.ApplyAsync(new(RemoteInputKind.ReleaseAll, ""), CancellationToken.None).GetAwaiter().GetResult(); }
+    public string ControlStatus => controlPermission.Granted ? "REMOTE CONTROL ENABLED — local operator can terminate immediately." : "Remote control OFF — view-only by default.";
     public AVSystem.Desktop.Views.RemoteScreenWindow OpenRemoteView(string id)
     {
         if (role != DeviceRole.MediaServer || management == null || identity == null || Registry == null || !Registry.Trusted(id)) throw new InvalidOperationException("Start Media Server management and select a trusted Podium.");
