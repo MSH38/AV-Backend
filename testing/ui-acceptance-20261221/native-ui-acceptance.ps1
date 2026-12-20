@@ -1,0 +1,102 @@
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+
+$process = Get-Process AVSystem.Desktop | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+if (-not $process) { throw 'AVSystem.Desktop is not running.' }
+$root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
+$results = [System.Collections.Generic.List[object]]::new()
+
+function Find-Element([string]$name, [System.Windows.Automation.ControlType]$type) {
+    $condition = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::NameProperty, $name)
+    $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition)
+    return @($all | Where-Object { $_.Current.ControlType -eq $type } | Select-Object -First 1)
+}
+
+function Invoke-Button([string]$name) {
+    $button = Find-Element $name ([System.Windows.Automation.ControlType]::Button)
+    if (-not $button) { throw "Button not found: $name" }
+    $button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Milliseconds 650
+}
+
+function Assert-Text([string]$name) {
+    if (-not (Find-Element $name ([System.Windows.Automation.ControlType]::Text))) {
+        throw "Text not found: $name"
+    }
+}
+
+function Assert-TextContains([string]$name) {
+    $condition = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Text)
+    $texts = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition) | ForEach-Object { $_.Current.Name })
+    if (-not ($texts | Where-Object { $_ -like "*$name*" })) { throw "Text containing '$name' not found" }
+}
+
+function Check([string]$name, [scriptblock]$body) {
+    try { & $body; $results.Add([pscustomobject]@{ test = $name; passed = $true; details = 'Observed state transition' }) }
+    catch { $results.Add([pscustomobject]@{ test = $name; passed = $false; details = $_.Exception.Message }) }
+}
+
+Check 'Overview startup and Demo disclosure' {
+    Invoke-Button 'Overview'
+    Start-Sleep -Seconds 1
+    Assert-TextContains 'Conference operations demo'
+    Assert-TextContains 'DEMO / TEST DATA'
+}
+
+Check 'Approved shell has no extra AV Operator navigation or Demo tab' {
+    $condition = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::NameProperty, 'AV Operator')
+    $buttons = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition) |
+        Where-Object { $_.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button })
+    if ($buttons) {
+        throw 'AV Operator remains a visible approved-shell control.'
+    }
+}
+
+Check 'Lovable reference speaker data is rendered' {
+    Invoke-Button 'Speakers'
+    Assert-Text 'Dr. Ahmed Hassan'
+    Assert-Text 'Sarah Mitchell'
+    Assert-Text 'James Wilson'
+}
+
+Check 'Presentation tab renders the aligned Demo records' {
+    Invoke-Button 'Presentations'
+    Assert-TextContains 'Presentation records'
+}
+
+Check 'Dialogs open and close through actual controls' {
+    Invoke-Button 'Notifications'
+    Assert-Text 'Notification center'
+    Invoke-Button 'Close'
+    Invoke-Button 'Help'
+    Assert-Text 'Technite operations help'
+    Invoke-Button 'Close'
+}
+
+Check 'Sidebar collapse state changes' {
+    Invoke-Button 'Collapse sidebar'
+    if (-not (Find-Element 'Expand sidebar' ([System.Windows.Automation.ControlType]::Button))) { throw 'Sidebar did not collapse.' }
+    Invoke-Button 'Expand sidebar'
+}
+
+Check 'All approved navigation pages render a non-empty page surface' {
+    foreach ($page in @('Overview','Events','Live Control','Agenda','Presentations','Speakers','Devices','Synchronization','Readiness','OBS & Outputs','Timers & Cues','Recovery','Audit Log','Users & Roles','Settings')) {
+        Invoke-Button $page
+        $texts = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants,
+            (New-Object System.Windows.Automation.PropertyCondition(
+                [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                [System.Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name } | Where-Object { $_ })
+        if ($texts.Count -lt 8) { throw "$page rendered too few accessible text nodes ($($texts.Count))." }
+    }
+}
+
+Invoke-Button 'Overview'
+$output = $results | ConvertTo-Json -Depth 4
+$output | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'native-ui-acceptance.json') -Encoding UTF8
+$results | Format-Table -AutoSize
+if (@($results | Where-Object { -not $_.passed }).Count) { exit 1 }

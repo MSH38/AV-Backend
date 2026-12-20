@@ -1,0 +1,37 @@
+﻿[
+    {
+        "test":  "Overview startup and Demo disclosure",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
+        "test":  "Approved shell has no extra AV Operator navigation or Demo tab",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
+        "test":  "Lovable reference speaker data is rendered",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
+        "test":  "Presentation tab renders the aligned Demo records",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
+        "test":  "Dialogs open and close through actual controls",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
+        "test":  "Sidebar collapse state changes",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
+        "test":  "All approved navigation pages render a non-empty page surface",
+        "passed":  true,
+        "details":  "Observed state transition"
+    }
+]

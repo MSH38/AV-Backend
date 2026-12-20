@@ -6,6 +6,20 @@ namespace AVSystem.Core.Tests;
 public sealed class EventCatalogTests
 {
     private readonly StaticEventCatalogProvider provider = new();
+
+    [Fact]
+    public async Task Lovable_reference_fixture_matches_the_approved_event_shell_data()
+    {
+        var events = await StaticEventCatalogProvider.ForLovableReference().GetEventsAsync(new());
+        Assert.Equal(new[] { "EVT-2026-042", "EVT-2026-043", "EVT-2026-044", "EVT-2026-039" }, events.Select(x => x.Id));
+        var active = events[0];
+        Assert.Equal("Egypt Innovation Summit 2026", active.Name);
+        Assert.Equal("The Nile Ritz-Carlton, Cairo", active.Location);
+        Assert.Equal(new[] { "Grand Ballroom", "Hall B", "Hall C" }, active.Halls.Select(x => x.Name));
+        Assert.Equal(new[] { "Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson" }, active.Speakers.Select(x => x.Name));
+        Assert.Contains(active.Talks, x => x.Title == "The Future of Digital Transformation in Egypt");
+        Assert.All(active.Talks, talk => Assert.Contains(active.Sessions, session => session.Id == talk.SessionId));
+    }
     [Fact] public async Task Rich_fictional_fixture_covers_phase3_metadata_and_all_participants()
     {
         var events = await provider.GetEventsAsync(new());
