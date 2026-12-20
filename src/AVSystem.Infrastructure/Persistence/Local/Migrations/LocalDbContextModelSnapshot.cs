@@ -15,7 +15,7 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.8");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalAgendaItem", b =>
                 {
@@ -42,6 +42,9 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<Guid?>("LocalSpeakerFolderId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("LocalTalkId")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("ScheduledStartUtc")
                         .HasColumnType("TEXT");
 
@@ -61,6 +64,8 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
 
                     b.HasIndex("LocalEventId", "ExternalAgendaItemId")
                         .IsUnique();
+
+                    b.HasIndex("LocalTalkId", "LocalEventId");
 
                     b.ToTable("AgendaItems");
                 });
@@ -104,6 +109,93 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.ToTable("AuditEvents");
                 });
 
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalDefaultVersionSelection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalPresentationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalPresentationVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("SelectedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SelectedBy")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalPresentationId")
+                        .IsUnique();
+
+                    b.HasIndex("LocalPresentationVersionId");
+
+                    b.ToTable("DefaultVersionSelections");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalDevice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalDeviceId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExternalDeviceId")
+                        .IsUnique();
+
+                    b.ToTable("Devices");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalDeviceAssignment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("AssignedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsAuthorized")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("LocalDeviceId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalHallId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalDeviceId");
+
+                    b.HasIndex("LocalHallId", "LocalEventId");
+
+                    b.HasIndex("LocalEventId", "LocalHallId", "LocalDeviceId")
+                        .IsUnique();
+
+                    b.ToTable("DeviceAssignments");
+                });
+
             modelBuilder.Entity("AVSystem.Core.Domain.LocalEvent", b =>
                 {
                     b.Property<Guid>("Id")
@@ -143,6 +235,130 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.ToTable("Events");
                 });
 
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalEventDay", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DayNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("EventDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalDayId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId", "DayNumber")
+                        .IsUnique();
+
+                    b.HasIndex("LocalEventId", "ExternalDayId")
+                        .IsUnique();
+
+                    b.ToTable("EventDays");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalFileManifest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("FileSizeBytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalPresentationVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("RecordedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RelativePath")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Sha256")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId", "RelativePath")
+                        .IsUnique();
+
+                    b.ToTable("FileManifests");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalHall", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalHallId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId", "ExternalHallId")
+                        .IsUnique();
+
+                    b.ToTable("Halls");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalPendingOperation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EntityId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EntityType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OperationType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId");
+
+                    b.ToTable("PendingOperations");
+                });
+
             modelBuilder.Entity("AVSystem.Core.Domain.LocalPresentation", b =>
                 {
                     b.Property<Guid>("Id")
@@ -155,7 +371,10 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<Guid>("LocalEventId")
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid>("LocalSpeakerFolderId")
+                    b.Property<Guid?>("LocalSpeakerFolderId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalTalkId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("StablePresentationId")
@@ -175,7 +394,39 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.HasIndex("LocalEventId", "StablePresentationId")
                         .IsUnique();
 
+                    b.HasIndex("LocalTalkId", "LocalEventId");
+
                     b.ToTable("Presentations");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalPresentationRuntimeState", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ActiveVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalPresentationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("OpenedVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActiveVersionId");
+
+                    b.HasIndex("LocalPresentationId")
+                        .IsUnique();
+
+                    b.HasIndex("OpenedVersionId");
+
+                    b.ToTable("PresentationRuntimeStates");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalPresentationVersion", b =>
@@ -188,10 +439,19 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ContentType")
+                        .HasColumnType("TEXT");
+
                     b.Property<long>("FileSizeBytes")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsEligible")
+                        .HasColumnType("INTEGER");
+
                     b.Property<Guid>("LocalPresentationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OriginalFileName")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("R2ObjectKey")
@@ -202,12 +462,24 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ScanStatus")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("StableVersionId")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("State")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ValidationStatus")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("VersionNumber")
                         .HasColumnType("INTEGER");
@@ -221,6 +493,137 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsUnique();
 
                     b.ToTable("PresentationVersions");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalReadinessResult", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CheckType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CheckedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Details")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalHallId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId");
+
+                    b.ToTable("ReadinessResults");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalRecoveryMetadata", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Details")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OperationType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourcePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TargetPath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId");
+
+                    b.ToTable("RecoveryMetadata");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalSessionId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventDayId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalHallId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventDayId", "LocalEventId");
+
+                    b.HasIndex("LocalEventId", "ExternalSessionId")
+                        .IsUnique();
+
+                    b.HasIndex("LocalHallId", "LocalEventId");
+
+                    b.ToTable("Sessions");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalSpeaker", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalSpeakerId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("Id", "LocalEventId");
+
+                    b.HasIndex("LocalEventId", "ExternalSpeakerId")
+                        .IsUnique();
+
+                    b.ToTable("Speakers");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalSpeakerFolder", b =>
@@ -298,6 +701,96 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.ToTable("SyncQueue");
                 });
 
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTalk", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ExternalTalkId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalSessionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ScheduledStartUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId", "ExternalTalkId")
+                        .IsUnique();
+
+                    b.HasIndex("LocalSessionId", "LocalEventId");
+
+                    b.ToTable("Talks");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTalkSpeaker", b =>
+                {
+                    b.Property<Guid>("LocalTalkId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalSpeakerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("LocalTalkId", "LocalSpeakerId");
+
+                    b.HasIndex("LocalSpeakerId");
+
+                    b.ToTable("TalkSpeakers");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTransferAttempt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AttemptNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Direction")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Error")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalPresentationVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("StartedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocalEventId");
+
+                    b.ToTable("TransferAttempts");
+                });
+
             modelBuilder.Entity("AVSystem.Core.Domain.LocalAgendaItem", b =>
                 {
                     b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
@@ -311,12 +804,111 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .HasForeignKey("LocalSpeakerFolderId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("AVSystem.Core.Domain.LocalTalk", "Talk")
+                        .WithMany()
+                        .HasForeignKey("LocalTalkId", "LocalEventId")
+                        .HasPrincipalKey("Id", "LocalEventId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("LocalEvent");
 
                     b.Navigation("SpeakerFolder");
+
+                    b.Navigation("Talk");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalAuditEvent", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany()
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalDefaultVersionSelection", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalPresentation", "Presentation")
+                        .WithOne("DefaultVersionSelection")
+                        .HasForeignKey("AVSystem.Core.Domain.LocalDefaultVersionSelection", "LocalPresentationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalPresentationVersion", "Version")
+                        .WithMany()
+                        .HasForeignKey("LocalPresentationVersionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Presentation");
+
+                    b.Navigation("Version");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalDeviceAssignment", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalDevice", "Device")
+                        .WithMany("Assignments")
+                        .HasForeignKey("LocalDeviceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany("DeviceAssignments")
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalHall", "Hall")
+                        .WithMany("DeviceAssignments")
+                        .HasForeignKey("LocalHallId", "LocalEventId")
+                        .HasPrincipalKey("Id", "LocalEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Device");
+
+                    b.Navigation("Hall");
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalEventDay", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany("Days")
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalFileManifest", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany()
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalHall", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany("Halls")
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalPendingOperation", b =>
                 {
                     b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
                         .WithMany()
@@ -343,12 +935,44 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.HasOne("AVSystem.Core.Domain.LocalSpeakerFolder", "SpeakerFolder")
                         .WithMany("Presentations")
                         .HasForeignKey("LocalSpeakerFolderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("AVSystem.Core.Domain.LocalTalk", "Talk")
+                        .WithMany("Presentations")
+                        .HasForeignKey("LocalTalkId", "LocalEventId")
+                        .HasPrincipalKey("Id", "LocalEventId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("LocalEvent");
 
                     b.Navigation("SpeakerFolder");
+
+                    b.Navigation("Talk");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalPresentationRuntimeState", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalPresentationVersion", "ActiveVersion")
+                        .WithMany()
+                        .HasForeignKey("ActiveVersionId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("AVSystem.Core.Domain.LocalPresentation", "Presentation")
+                        .WithOne("RuntimeState")
+                        .HasForeignKey("AVSystem.Core.Domain.LocalPresentationRuntimeState", "LocalPresentationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalPresentationVersion", "OpenedVersion")
+                        .WithMany()
+                        .HasForeignKey("OpenedVersionId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ActiveVersion");
+
+                    b.Navigation("OpenedVersion");
+
+                    b.Navigation("Presentation");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalPresentationVersion", b =>
@@ -360,6 +984,68 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsRequired();
 
                     b.Navigation("Presentation");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalReadinessResult", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany()
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalRecoveryMetadata", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany()
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalSession", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany("Sessions")
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalEventDay", "EventDay")
+                        .WithMany("Sessions")
+                        .HasForeignKey("LocalEventDayId", "LocalEventId")
+                        .HasPrincipalKey("Id", "LocalEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalHall", "Hall")
+                        .WithMany("Sessions")
+                        .HasForeignKey("LocalHallId", "LocalEventId")
+                        .HasPrincipalKey("Id", "LocalEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("EventDay");
+
+                    b.Navigation("Hall");
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalSpeaker", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany("Speakers")
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalSpeakerFolder", b =>
@@ -384,16 +1070,109 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Navigation("LocalEvent");
                 });
 
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTalk", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany("Talks")
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalSession", "Session")
+                        .WithMany("Talks")
+                        .HasForeignKey("LocalSessionId", "LocalEventId")
+                        .HasPrincipalKey("Id", "LocalEventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+
+                    b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTalkSpeaker", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalSpeaker", "Speaker")
+                        .WithMany("TalkSpeakers")
+                        .HasForeignKey("LocalSpeakerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AVSystem.Core.Domain.LocalTalk", "Talk")
+                        .WithMany("TalkSpeakers")
+                        .HasForeignKey("LocalTalkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Speaker");
+
+                    b.Navigation("Talk");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTransferAttempt", b =>
+                {
+                    b.HasOne("AVSystem.Core.Domain.LocalEvent", "LocalEvent")
+                        .WithMany()
+                        .HasForeignKey("LocalEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LocalEvent");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalDevice", b =>
+                {
+                    b.Navigation("Assignments");
+                });
+
             modelBuilder.Entity("AVSystem.Core.Domain.LocalEvent", b =>
                 {
+                    b.Navigation("Days");
+
+                    b.Navigation("DeviceAssignments");
+
+                    b.Navigation("Halls");
+
                     b.Navigation("Presentations");
 
+                    b.Navigation("Sessions");
+
                     b.Navigation("SpeakerFolders");
+
+                    b.Navigation("Speakers");
+
+                    b.Navigation("Talks");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalEventDay", b =>
+                {
+                    b.Navigation("Sessions");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalHall", b =>
+                {
+                    b.Navigation("DeviceAssignments");
+
+                    b.Navigation("Sessions");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalPresentation", b =>
                 {
+                    b.Navigation("DefaultVersionSelection");
+
+                    b.Navigation("RuntimeState");
+
                     b.Navigation("Versions");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalSession", b =>
+                {
+                    b.Navigation("Talks");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalSpeaker", b =>
+                {
+                    b.Navigation("TalkSpeakers");
                 });
 
             modelBuilder.Entity("AVSystem.Core.Domain.LocalSpeakerFolder", b =>
@@ -401,6 +1180,13 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Navigation("AgendaItems");
 
                     b.Navigation("Presentations");
+                });
+
+            modelBuilder.Entity("AVSystem.Core.Domain.LocalTalk", b =>
+                {
+                    b.Navigation("Presentations");
+
+                    b.Navigation("TalkSpeakers");
                 });
 #pragma warning restore 612, 618
         }

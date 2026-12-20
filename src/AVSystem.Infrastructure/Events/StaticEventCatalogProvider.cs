@@ -54,8 +54,8 @@ public sealed class StaticEventCatalogProvider : IEventCatalogProvider
             var presentationCount = forum && i >= 6 ? 0 : forum && i == 0 ? 2 : 1;
             var presentations = Enumerable.Range(1, presentationCount).Select(p => {
                 var pid = $"{talkId}-PRES-{p:00}";
-                return new CatalogPresentation(pid, p == 1 ? title + " — Research Slides" : title + " — Case Studies",
-                    p == 2 ? [] : [new CatalogVersion(pid + "-VER-01", 1), new CatalogVersion(pid + "-VER-02", 2)]);
+                ImmutableArray<CatalogVersion> versions = p == 2 ? [] : [new CatalogVersion(pid + "-VER-01", 1), new CatalogVersion(pid + "-VER-02", 2)];
+                return new CatalogPresentation(pid, title, versions, versions.Length == 0 ? null : versions[^1].Id);
             }).ToImmutableArray();
             return new CatalogTalk(talkId, sessions[i / 2].Id, speaker.Id, title, new TimeOnly(9 + i / 2 % 2 * 2, i % 2 * 30), new[] { 20, 25, 30, 15 }[i % 4], presentations, coSpeakers);
         }).ToImmutableArray();

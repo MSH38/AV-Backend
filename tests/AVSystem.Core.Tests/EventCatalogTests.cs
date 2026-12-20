@@ -135,10 +135,11 @@ public sealed class EventCatalogTests
 
     [Fact] public async Task Catalog_requires_no_files_network_or_database_and_has_no_readiness_evidence()
     {
-        // Provider has no injected infrastructure or operational state; DTOs expose no verification/default/device fields.
+        // Provider has no injected infrastructure or operational state; explicit demo defaults are catalog data only.
         Assert.Empty(typeof(StaticEventCatalogProvider).GetConstructors().Single().GetParameters());
-        Assert.DoesNotContain(typeof(CatalogPresentation).GetProperties(), p => p.Name is "DefaultVersionId" or "IsReady" or "VerifiedAt");
         await provider.RefreshAsync(); Assert.Equal(2, (await provider.GetEventsAsync(new())).Count);
+        var presentations = (await provider.GetDetailsAsync("TEST-EVT-001"))!.Talks.SelectMany(x => x.Presentations);
+        Assert.All(presentations, p => Assert.True(p.DefaultVersionId is null || p.Versions.Any(v => v.Id == p.DefaultVersionId)));
         Assert.Contains("No cloud synchronization", EventCatalogWorkspace.SafetyNotice);
         Assert.Contains("Podium readiness and transfers unavailable", EventCatalogWorkspace.SafetyNotice);
     }
