@@ -177,6 +177,9 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<DateTime>("AssignedAtUtc")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("CanTransferPresentations")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsAuthorized")
                         .HasColumnType("INTEGER");
 

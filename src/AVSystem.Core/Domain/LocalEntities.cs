@@ -109,6 +109,8 @@ public sealed class LocalDeviceAssignment
     public Guid LocalDeviceId { get; set; }
     public DateTime AssignedAtUtc { get; set; } = DateTime.UtcNow;
     public bool IsAuthorized { get; set; } = true;
+    // Pairing and presence do not grant presentation delivery. This is an explicit event/hall permission.
+    public bool CanTransferPresentations { get; set; }
     public LocalEvent LocalEvent { get; set; } = null!;
     public LocalHall Hall { get; set; } = null!;
     public LocalDevice Device { get; set; } = null!;

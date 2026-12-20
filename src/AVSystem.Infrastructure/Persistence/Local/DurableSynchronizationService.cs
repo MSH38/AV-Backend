@@ -14,7 +14,11 @@ public sealed record SynchronizationRequest(
     string FinalRelativePath,
     string StagingRelativePath,
     string ExpectedSha256,
-    long ExpectedFileSizeBytes);
+    long ExpectedFileSizeBytes,
+    Guid? TalkId = null,
+    Guid? PresentationId = null,
+    string? SourceDeviceIdentity = null,
+    string? OriginalFileName = null);
 
 public sealed record TransferStageResult(bool Succeeded, string? StagingRelativePath, long BytesTransferred, string? Sha256, long? FileSizeBytes, string? Error);
 public sealed record TransferFinalizeResult(bool Completed, bool Acknowledged, string? AcknowledgementId, long BytesTransferred, string? Sha256, long? FileSizeBytes, string? Error);
@@ -248,7 +252,16 @@ public sealed class DurableSynchronizationService(
             }
             else
             {
-                item.State = LocalSyncState.Failed; item.LastError = result.Error ?? "Synchronization reconciliation failed.";
+                if (result.Status == "Unknown")
+                {
+                    item.State = LocalSyncState.AwaitingReconciliation;
+                    item.LastError = result.Error ?? "The receiver could not confirm the transfer outcome.";
+                }
+                else
+                {
+                    item.State = LocalSyncState.Failed;
+                    item.LastError = result.Error ?? "Synchronization reconciliation failed.";
+                }
             }
         }
         await db.SaveChangesAsync(cancellationToken);
@@ -274,11 +287,18 @@ public sealed class DurableSynchronizationService(
             var attempt = new LocalTransferAttempt { LocalEventId = item.LocalEventId, LocalPresentationVersionId = item.LocalPresentationVersionId, LocalDeviceId = item.LocalDeviceId, LocalHallId = item.LocalHallId, Direction = "Outbound", State = "Staging", AttemptNumber = item.AttemptCount, ExpectedSha256 = request.ExpectedSha256, ExpectedFileSizeBytes = request.ExpectedFileSizeBytes, StagingRelativePath = request.StagingRelativePath, FinalRelativePath = request.FinalRelativePath };
             db.TransferAttempts.Add(attempt);
             await db.SaveChangesAsync(linked.Token);
-            var staged = await transport.StageAsync(request with { SourceAbsolutePath = source }, linked.Token);
+            var wireRequest = request with
+            {
+                SourceAbsolutePath = source,
+                TalkId = version.Presentation.LocalTalkId,
+                PresentationId = version.Presentation.Id,
+                OriginalFileName = version.OriginalFileName
+            };
+            var staged = await transport.StageAsync(wireRequest, linked.Token);
             attempt.BytesTransferred = staged.BytesTransferred; attempt.ObservedSha256 = staged.Sha256; attempt.ObservedFileSizeBytes = staged.FileSizeBytes;
             if (!staged.Succeeded || staged.Sha256 != request.ExpectedSha256 || staged.FileSizeBytes != request.ExpectedFileSizeBytes) throw new InvalidDataException(staged.Error ?? "Staged transfer verification failed.");
             attempt.State = "Finalizing"; await db.SaveChangesAsync(linked.Token);
-            var finalized = await transport.FinalizeAsync(request with { SourceAbsolutePath = source }, staged.StagingRelativePath!, linked.Token);
+            var finalized = await transport.FinalizeAsync(wireRequest, staged.StagingRelativePath!, linked.Token);
             attempt.AcknowledgementId = finalized.AcknowledgementId; attempt.ObservedSha256 = finalized.Sha256; attempt.ObservedFileSizeBytes = finalized.FileSizeBytes;
             if (!finalized.Completed) throw new IOException(finalized.Error ?? "Transfer finalization failed.");
             attempt.CompletedAtUtc = DateTime.UtcNow; attempt.State = finalized.Acknowledged ? "Succeeded" : "AwaitingReconciliation";
@@ -298,6 +318,15 @@ public sealed class DurableSynchronizationService(
         {
             var item = await db.SyncQueue.SingleAsync(x => x.Id == queueId, CancellationToken.None);
             item.LastError = error.Message;
+            var latestAttempt = await db.TransferAttempts.Where(x => x.LocalPresentationVersionId == item.LocalPresentationVersionId && x.LocalDeviceId == item.LocalDeviceId && x.LocalHallId == item.LocalHallId).OrderByDescending(x => x.StartedAtUtc).FirstOrDefaultAsync(CancellationToken.None);
+            if (error is IOException && latestAttempt?.State == "Finalizing")
+            {
+                item.State = LocalSyncState.AwaitingReconciliation;
+                latestAttempt.State = "AwaitingReconciliation";
+                latestAttempt.Error = error.Message;
+                await db.SaveChangesAsync(CancellationToken.None);
+                return;
+            }
             if (item.AttemptCount < options.MaxAttempts)
             {
                 item.State = LocalSyncState.Pending;

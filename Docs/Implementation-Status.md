@@ -1,6 +1,6 @@
 # Technite AV System — Implementation Status
 
-**Revision:** 2026-12-20 | **Evidence basis:** repository source, focused persistence tests, and existing acceptance records; durable synchronization verified on `feature/durable-sync-engine`
+**Revision:** 2026-12-20 | **Evidence basis:** repository source, focused D5 loopback tests, and existing acceptance records; D5 implementation is verified on local `main` pending physical-device acceptance
 
 | Capability | Status | Evidence/limit |
 |---|---|---|
@@ -21,7 +21,7 @@
 | USB file import and local readiness | Implemented and focused-verified | Extension/header/size/macro checks, manifest creation, SHA-256 validation, scanner boundary, persisted readiness checks, and explicit not-ready state until scan approval are covered; no antivirus engine is configured |
 | Durable presentation synchronization | Implemented and focused-verified | Persistent version/device/hall queue, transport-independent state machine, controlled local transport, staging/finalization verification, retry/cancellation, restart reconciliation, and active-version protection are covered; production LAN transport remains unavailable |
 | Antivirus and server-side validation | Planned/open | Scanner and full-outage fallback unselected |
-| Production LAN file synchronization | Planned/open | Production protocol, receiver implementation, multi-PC acceptance, and real network failure testing remain pending |
+| D5 authenticated LAN presentation transfer | Implemented and focused-verified | Versioned HTTPS/mTLS transport and receiver, explicit event/hall/device transfer permission, staged streaming, SHA-256/size verification, disk limits, cancellation, retry/reconciliation, active-file protection, destination readiness, and fail-closed antivirus boundary; physical multi-device/network acceptance remains pending |
 | Conference hardware acceptance | Pending | Windows 11, Acer/Toshiba, multi-PC LAN, PowerPoint/OBS coexistence not verified |
 
-The durable synchronization milestone does not include Laravel/PostgreSQL changes, the production LAN protocol, a selected antivirus engine, or PowerPoint automation. The default scanner remains unavailable by design until an approved engine is connected; synchronization refuses versions that are not ready. Legacy speaker-based presentations with no Talk ID remain preserved and require explicit reconciliation. Demo fixtures remain clearly non-production evidence.
+The D5 milestone does not include Laravel/PostgreSQL changes, a selected antivirus engine, or PowerPoint automation. The default scanner remains unavailable by design until an approved engine is connected; the receiver fails closed when scanning is unavailable and synchronization refuses versions that are not ready. D5 loopback tests use controlled certificates, databases, files, and scanners; they are not physical-device acceptance. Legacy speaker-based presentations with no Talk ID remain preserved and require explicit reconciliation. Demo fixtures remain clearly non-production evidence.

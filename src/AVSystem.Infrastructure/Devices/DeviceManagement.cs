@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Server.Kestrel.Https;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace AVSystem.Infrastructure.Devices;
@@ -22,7 +23,7 @@ public sealed record PairState(bool Approved);
 public sealed record PendingDevice(DeviceCandidate Candidate, DateTimeOffset RequestedUtc);
 
 // Management-only mutual TLS. Unknown certificates may request local approval, never use trusted routes.
-public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role, DeviceRegistry registry, Func<DeviceTelemetry?>? telemetry = null, Func<int?>? screenPort = null) : IAsyncDisposable
+public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role, DeviceRegistry registry, Func<DeviceTelemetry?>? telemetry = null, Func<int?>? screenPort = null, ILanPresentationTransferReceiver? transferReceiver = null) : IAsyncDisposable
 {
     private readonly object gate = new();
     private readonly Dictionary<string, (PendingDevice Peer, string Ticket)> pending = [];
@@ -111,8 +112,57 @@ public sealed class DeviceManagement(X509Certificate2 identity, DeviceRole role,
             var id = TimerIdentity.Id(cert); registry.Revoke(id); health.Remove(id); lock (gate) { pending.Remove(id); outgoing.Remove(id); }
             return Results.NoContent();
         });
+        if (transferReceiver != null)
+        {
+            app.MapGet(LanPresentationTransferProtocol.CapabilitiesPath, async (HttpContext context) => {
+                if (!TrustedPeer(context, out _)) return Results.Unauthorized();
+                return Results.Json(await transferReceiver.CapabilitiesAsync(context.RequestAborted));
+            });
+            app.MapPost("/d5/transfer/initialize", async (HttpContext context) => {
+                if (!TrustedPeer(context, out var peer)) return Results.Unauthorized();
+                var metadata = await context.Request.ReadFromJsonAsync<LanTransferMetadata>(context.RequestAborted);
+                if (metadata == null) return Results.BadRequest();
+                LanTransferInitialization result;
+                try { result = await transferReceiver.InitializeAsync(metadata, peer, context.RequestAborted); }
+                catch (Exception error) when (error is InvalidDataException or UnauthorizedAccessException or InvalidOperationException or IOException or DbUpdateException)
+                { result = new(false, $"Receiver rejected initialization: {error.Message}", null, 0); }
+                return Results.Json(result, statusCode: result.Accepted ? 202 : 403);
+            });
+            app.MapPost("/d5/transfer/{id:guid}/content", async (HttpContext context, Guid id) => {
+                if (!TrustedPeer(context, out var peer)) return Results.Unauthorized();
+                if (context.Request.ContentLength is > LanPresentationTransferProtocol.DefaultMaximumFileBytes) return Results.BadRequest("Transfer exceeds the configured limit.");
+                var metadata = new LanTransferMetadata(id, Guid.Empty, Guid.Empty, Guid.Empty, Guid.Empty, Guid.Empty, Guid.Empty, peer, Id, string.Empty, context.Request.ContentLength ?? 0, "presentation");
+                // The receiver reconstructs authoritative metadata from the durable initialized attempt.
+                LanTransferReceipt result;
+                try { result = await transferReceiver.ReceiveAsync(metadata, peer, context.Request.Body, context.Request.ContentLength, context.RequestAborted); }
+                catch (Exception error) when (error is InvalidDataException or UnauthorizedAccessException or InvalidOperationException or IOException or DbUpdateException)
+                { result = new(false, false, false, null, 0, null, $"Receiver rejected content: {error.Message}"); }
+                return Results.Json(result, statusCode: result.Accepted ? 200 : 422);
+            });
+            app.MapPost("/d5/transfer/{id:guid}/finalize", async (HttpContext context, Guid id) => {
+                if (!TrustedPeer(context, out var peer)) return Results.Unauthorized();
+                var result = await transferReceiver.FinalizeAsync(id, peer, context.RequestAborted);
+                return Results.Json(result, statusCode: result.Accepted ? 200 : 422);
+            });
+            app.MapGet("/d5/transfer/{id:guid}/reconcile", async (HttpContext context, Guid id) => {
+                if (!TrustedPeer(context, out var peer)) return Results.Unauthorized();
+                return Results.Json(await transferReceiver.ReconcileAsync(id, peer, context.RequestAborted));
+            });
+            app.MapPost("/d5/transfer/{id:guid}/cancel", async (HttpContext context, Guid id) => {
+                if (!TrustedPeer(context, out var peer)) return Results.Unauthorized();
+                await transferReceiver.CancelAsync(id, peer, context.RequestAborted); return Results.NoContent();
+            });
+        }
         try { await app.StartAsync(cancellationToken).ConfigureAwait(false); host = app; Address = new(app.Urls.Single()); maintenance = Task.Run(() => MaintainAsync(stopping.Token)); Status = "Management online. Discovery never grants trust or timer/output permissions."; }
         catch { await app.DisposeAsync().ConfigureAwait(false); throw; }
+    }
+    private bool TrustedPeer(HttpContext context, out string peer)
+    {
+        peer = string.Empty;
+        var certificate = context.Connection.GetClientCertificateAsync().GetAwaiter().GetResult();
+        if (certificate == null) return false;
+        peer = TimerIdentity.Id(certificate);
+        return registry.Trusted(peer) && peer != Id;
     }
     private void Expire()
     {
