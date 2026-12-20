@@ -239,6 +239,8 @@ public sealed class LocalReadinessResult
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid LocalEventId { get; set; }
+    public Guid? LocalTalkId { get; set; }
+    public Guid? LocalPresentationVersionId { get; set; }
     public Guid? LocalHallId { get; set; }
     public string CheckType { get; set; } = null!;
     public string Status { get; set; } = null!;

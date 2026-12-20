@@ -537,13 +537,19 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<Guid?>("LocalHallId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("LocalPresentationVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalTalkId")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LocalEventId");
+                    b.HasIndex("LocalEventId", "LocalTalkId", "LocalPresentationVersionId", "CheckType", "CheckedAtUtc");
 
                     b.ToTable("ReadinessResults");
                 });
