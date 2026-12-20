@@ -71,7 +71,12 @@ internal static class EventsDesign
         var normal = b.Background; var normalForeground = b.Foreground;
         b.MouseEnter += (_, _) => { normal = b.Background; normalForeground = b.Foreground; b.Background = B(kind == "primary" ? "#E6005B66" : Accent); if (kind != "primary") b.Foreground = B(Primary); };
         b.MouseLeave += (_, _) => { b.Background = normal; b.Foreground = normalForeground; };
-        AutomationProperties.SetName(b, name); b.Click += async (_, _) => await action(); return b;
+        AutomationProperties.SetName(b, name);
+        // Keep visual-tree rebuilds off the synchronous WPF/UIA Invoke call. This preserves the
+        // existing click behavior while allowing accessibility and desktop automation clients to
+        // observe the resulting state instead of blocking on a control that was just replaced.
+        b.Click += (_, _) => _ = b.Dispatcher.InvokeAsync(async () => await action());
+        return b;
     }
     internal static void StyleCombo(ComboBox combo)
     {

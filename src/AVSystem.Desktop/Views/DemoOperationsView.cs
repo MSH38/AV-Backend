@@ -46,7 +46,6 @@ public sealed class DemoOperationsView : StackPanel
         var current = model.CurrentLectures.FirstOrDefault();
         var selected = current is null ? "No lecture selected" : $"{current.Start:HH:mm} · {current.Title}";
         var actions = new WrapPanel();
-        actions.Children.Add(EventsDesign.Button("Open AV Operator", () => { navigate("av-operator"); return Task.CompletedTask; }, "primary", "radio"));
         actions.Children.Add(EventsDesign.Button("Open timer & cues", () => { navigate("timers"); return Task.CompletedTask; }, "outline", "clock3"));
         actions.Children.Add(EventsDesign.Button("Open OBS & outputs", () => { navigate("outputs"); return Task.CompletedTask; }, "outline", "tv"));
         var state = EventsDesign.Panel("Current lecture", EventsDesign.Stack(EventsDesign.Text(selected, 16, 750), EventsDesign.Gap(EventsDesign.Text(current is null ? "The demo clock has no active lecture." : "Presentation and speaker graphics remain local demo records.", 12, 400, EventsDesign.Muted), 5), EventsDesign.Gap(EventsDesign.Badge("SIMULATED · NOT LIVE", false), 12)));

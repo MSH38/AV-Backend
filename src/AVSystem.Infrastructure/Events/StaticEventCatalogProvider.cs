@@ -6,7 +6,10 @@ namespace AVSystem.Infrastructure.Events;
 // Pure, deterministic fictional data. No I/O, credentials, package or service dependencies.
 public sealed class StaticEventCatalogProvider : IEventCatalogProvider
 {
-    private ImmutableArray<CatalogEvent> events = CreateEvents();
+    private ImmutableArray<CatalogEvent> events;
+    public StaticEventCatalogProvider() => events = CreateEvents();
+    private StaticEventCatalogProvider(ImmutableArray<CatalogEvent> events) => this.events = events;
+    public static StaticEventCatalogProvider ForLovableReference() => new(CreateLovableReferenceEvents());
     public Task<IReadOnlyList<CatalogEvent>> GetEventsAsync(CatalogQuery query, CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
@@ -20,6 +23,20 @@ public sealed class StaticEventCatalogProvider : IEventCatalogProvider
     public Task<CatalogEvent?> GetDetailsAsync(string id, CancellationToken ct = default) => GetEventAsync(id, ct);
     public Task RefreshAsync(CancellationToken ct = default)
     { ct.ThrowIfCancellationRequested(); events = CreateEvents(); return Task.CompletedTask; }
+
+    private static ImmutableArray<CatalogEvent> CreateLovableReferenceEvents() => [
+        Build("EVT-2026-042", "Egypt Innovation Summit 2026", new(2026, 11, 26), 1,
+            "The Nile Ritz-Carlton, Cairo", ["Grand Ballroom", "Hall B", "Hall C"],
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"],
+            ["Session 01 · Opening keynotes"],
+            ["The Future of Digital Transformation in Egypt", "Building Resilient, Future-Ready Organizations", "AI in Action: From Strategy to Impact", "The Human Side of Innovation", "Connecting Ideas, Creating Opportunity"], false),
+        Build("EVT-2026-043", "Healthcare Leaders Forum", new(2026, 11, 27), 1, "Cairo International Convention Centre", ["Hall B"],
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Healthcare leadership"], ["Connected care leadership"], false),
+        Build("EVT-2026-044", "MENA Technology Roundtable", new(2026, 11, 30), 1, "Four Seasons, Nile Plaza", ["Unassigned"],
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Technology roundtable"], ["MENA technology outlook"], false),
+        Build("EVT-2026-039", "Sustainable Cities Conference", new(2026, 11, 22), 1, "New Administrative Capital", ["Hall C"],
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Sustainable cities"], ["Building sustainable cities"], false)
+    ];
 
     private static ImmutableArray<CatalogEvent> CreateEvents() => [
         Build("TEST-EVT-001", "Technite Medical Innovation Summit 2027", new(2027, 3, 15), 3,
@@ -57,7 +74,8 @@ public sealed class StaticEventCatalogProvider : IEventCatalogProvider
                 ImmutableArray<CatalogVersion> versions = p == 2 ? [] : [new CatalogVersion(pid + "-VER-01", 1), new CatalogVersion(pid + "-VER-02", 2)];
                 return new CatalogPresentation(pid, title, versions, versions.Length == 0 ? null : versions[^1].Id);
             }).ToImmutableArray();
-            return new CatalogTalk(talkId, sessions[i / 2].Id, speaker.Id, title, new TimeOnly(9 + i / 2 % 2 * 2, i % 2 * 30), new[] { 20, 25, 30, 15 }[i % 4], presentations, coSpeakers);
+            var session = sessions[Math.Min(i / 2, sessions.Length - 1)];
+            return new CatalogTalk(talkId, session.Id, speaker.Id, title, new TimeOnly(9 + i / 2 % 2 * 2, i % 2 * 30), new[] { 20, 25, 30, 15 }[i % 4], presentations, coSpeakers);
         }).ToImmutableArray();
         return new(id, name, 2027, start, start.AddDays(duration - 1), "Africa/Cairo", location, "Upcoming", days, halls, sessions, speakers, talks);
     }

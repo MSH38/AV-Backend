@@ -62,8 +62,7 @@ public sealed class ShellViewModel : INotifyPropertyChanged
             new("Recovery", "recovery", ArchiveRestoreIcon),
             new("Audit Log", "audit", ScrollTextIcon, "ADMINISTRATION"),
             new("Users & Roles", "users", UserCogIcon),
-            new("Settings", "settings", SettingsIcon),
-            new("AV Operator", "av-operator", FilesIcon, "AV OPERATOR")
+            new("Settings", "settings", SettingsIcon)
         ];
     }
 

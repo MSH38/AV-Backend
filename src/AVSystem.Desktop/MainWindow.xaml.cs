@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         AVSystem.Core.Demo.DemoAdministrationWorkspace? administration = null;
         if (AVSystem.Core.Events.EventCatalogTestMode.IsEnabled(eventsTestBuild, Environment.GetEnvironmentVariable("TECHNITE_EVENTS_PROVIDER")))
         {
-            var provider = new AVSystem.Infrastructure.Events.StaticEventCatalogProvider();
+            var provider = AVSystem.Infrastructure.Events.StaticEventCatalogProvider.ForLovableReference();
             catalog = new AVSystem.Core.Events.EventCatalogWorkspace(provider);
             demo = new AVSystem.Core.Events.DemoConferenceWorkspace(provider, System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "state.json"));
             administration = new AVSystem.Core.Demo.DemoAdministrationWorkspace(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "administration.json"));
