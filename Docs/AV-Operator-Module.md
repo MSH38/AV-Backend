@@ -1,5 +1,9 @@
 # AV Operator module assessment and contracts
 
+## Canonical 2026-12-20 update
+
+The active product and architecture requirements are [Technite-Audiovisual-System-PRD.md](Technite-Audiovisual-System-PRD.md), [Architecture-Canonical-2026-12-20.md](Architecture-Canonical-2026-12-20.md), [ERD-and-Data-Dictionary.md](ERD-and-Data-Dictionary.md), and [API-Integration-Requirements.md](API-Integration-Requirements.md). This assessment remains implementation evidence and does not authorize code or schema changes.
+
 ## Scope and implementation assessment
 
 The AV Operator workstation prepares and delivers presentations for assigned talks and podiums. It does not acquire live-control privileges by virtue of its role. The approved configuration supports one workstation serving several halls and several workstations with separate or overlapping authorized assignments.
@@ -16,7 +20,7 @@ Update 2026-12-02: the [approved decision register](Architecture-Decisions.md) s
 
 The latest AV Operator request approves hybrid assignments, both Cloud and Direct LAN delivery, Auto/Cloud/Direct LAN selection, talk-specific presentation status, multiple talks/days per speaker, per-podium verification, immutable versions, no automatic selected-version replacement, and company-managed identity without shared desktop secrets.
 
-The [PRD](../../Docs/Technite-Audiovisual-System-PRD.md), [technical specification](../../Docs/Technite-Audiovisual-System-Technical-Specification.md) and [architecture document](Database-and-Architecture.md) remain reference documents subject to the approved decision register. Earlier reconciliation proposals not settled by DEC-001/002 remain unresolved. PostgreSQL, SQLite, R2 and native WPF responsibilities are preserved. Design approval does not authorize modifying existing migrations or databases.
+The [PRD](Technite-Audiovisual-System-PRD.md), [canonical architecture](Architecture-Canonical-2026-12-20.md), and [API requirements](API-Integration-Requirements.md) remain subject to the approved decision register. Earlier reconciliation proposals not settled by DEC-001/002 remain unresolved. PostgreSQL, SQLite, R2 and native WPF responsibilities are preserved. Design approval does not authorize modifying existing migrations or databases.
 
 ## Scoped authorization
 

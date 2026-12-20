@@ -1,5 +1,9 @@
 # Technite AV System — Selected Technology and Architecture
 
+## Canonical 2026-12-20 update
+
+The active architecture is [Architecture-Canonical-2026-12-20.md](Architecture-Canonical-2026-12-20.md). This document is retained as historical/reference material and its older sections are superseded where they conflict, including speaker-only presentation ownership, older folder examples, conditional Laravel ownership, and any implication that real APIs, antivirus, or file transfer are implemented.
+
 ## Approved decision authority and implementation hold
 
 Scope update, 2026-12-10: later explicit user instructions authorize the Timers & Cues increment. DEC-004 records Media Server timer authority. References below to the implementation hold must not be read as requiring reapproval of that authorized timer work; unrelated development and production migration changes remain outside scope.

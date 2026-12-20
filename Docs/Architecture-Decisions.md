@@ -6,6 +6,10 @@ Updated: 2026-12-10. DEC-004 records the project owner's explicit Media Server /
 
 These decisions supersede conflicting recommendations in earlier documents. Approval of a design is not evidence of implementation. Existing source, migrations and databases remain unchanged.
 
+## Canonical 2026-12-20 update
+
+The active target is defined in [Architecture-Canonical-2026-12-20.md](Architecture-Canonical-2026-12-20.md), [ERD-and-Data-Dictionary.md](ERD-and-Data-Dictionary.md), and [Change-Summary-2026-12-20.md](Change-Summary-2026-12-20.md). Historical entries below remain preserved. Speaker-only presentation ownership, newest-upload-always-default, old folder examples, and unqualified production API/transfer claims are superseded. Talk IDs, halls, immutable versions, explicit defaults, LAN transfer requirements, and open decisions are consolidated in the canonical documents.
+
 ## DEC-001 — Backend Ownership
 
 Status: **Approved design; implementation on hold under DEC-003.**
