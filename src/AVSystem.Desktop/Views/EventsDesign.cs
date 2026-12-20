@@ -17,7 +17,17 @@ internal static class EventsDesign
 {
     internal const string Fg = "#1B212F", Muted = "#69727F", Line = "#DCE1E6", Background = "#F5F7F9", Primary = "#005B66", Accent = "#DAF3F4", Soft = "#EEF1F4";
     internal static Brush B(string color) => (Brush)new BrushConverter().ConvertFromString(color)!;
-    internal static FontFamily Font(int weight) => new(new Uri("pack://application:,,,/"), $"./Assets/Fonts/#Manrope {weight}");
+    internal static FontFamily Font(int weight)
+    {
+        var family = weight switch
+        {
+            500 => "Manrope 500 Medium",
+            600 => "Manrope 600 SemiBold",
+            800 => "Manrope 800 ExtraBold",
+            _ => $"Manrope {weight}"
+        };
+        return new FontFamily(new Uri("pack://application:,,,/"), $"./Assets/Fonts/#{family}");
+    }
     internal static TextBlock Text(string value, double size = 13, int weight = 400, string color = Fg) => new() {
         Text = value, FontFamily = Font(weight), FontSize = size, Foreground = B(color), LineHeight = size * 1.5,
         LineStackingStrategy = LineStackingStrategy.BlockLineHeight, VerticalAlignment = VerticalAlignment.Center };
@@ -88,7 +98,7 @@ internal static class EventsDesign
     {
         // The shell's vertical-only template must not be used for table horizontal scrolling.
         grid.Resources[typeof(ScrollBar)] = new Style(typeof(ScrollBar));
-        grid.Height = double.NaN; grid.MinHeight = 0; grid.BorderThickness = new(0); grid.Background = Brushes.White; grid.RowBackground = Brushes.White;
+        grid.Height = double.NaN; grid.MinHeight = 0; grid.BorderThickness = new(0); grid.Background = Brushes.White; grid.RowBackground = Brushes.White; grid.FontWeight = FontWeights.Medium;
         grid.GridLinesVisibility = DataGridGridLinesVisibility.None; grid.HeadersVisibility = DataGridHeadersVisibility.Column;
         grid.FontFamily = Font(400); grid.FontSize = 11; grid.Foreground = B(Fg); grid.CanUserResizeRows = false;
         grid.CanUserSortColumns = false; grid.CanUserReorderColumns = false; grid.RowHeaderWidth = 0;
@@ -109,6 +119,14 @@ internal static class EventsDesign
             ("Health", _ => Badge("Unavailable",false)), ("",e=>{var b=Button("Open",()=>open(e),"ghost","arrow");AutomationProperties.SetName(b,"Open "+e.Id);return b;}) };
         foreach (var (name, content) in columns)
         { var factory = new FrameworkElementFactory(typeof(ContentControl)); factory.SetBinding(ContentControl.ContentProperty, new Binding { Converter = new CellConverter(content) }); grid.Columns.Add(new DataGridTemplateColumn { Header = name, CellTemplate = new DataTemplate { VisualTree = factory }, Width = DataGridLength.Auto }); }
+    }
+    internal static void StyleDataGrid(DataGrid grid)
+    {
+        grid.Height = double.NaN; grid.MinHeight = 0; grid.BorderThickness = new(0); grid.Background = Brushes.White; grid.RowBackground = Brushes.White; grid.FontWeight = FontWeights.Medium;
+        grid.GridLinesVisibility = DataGridGridLinesVisibility.None; grid.HeadersVisibility = DataGridHeadersVisibility.Column; grid.FontFamily = Font(400); grid.FontSize = 11; grid.Foreground = B(Fg); grid.CanUserResizeRows = false; grid.CanUserSortColumns = false; grid.CanUserReorderColumns = false; grid.RowHeaderWidth = 0;
+        var cell = new Style(typeof(DataGridCell)); cell.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(17, 15, 17, 15))); cell.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0))); cell.Setters.Add(new Setter(Control.VerticalContentAlignmentProperty, VerticalAlignment.Center)); cell.Setters.Add(new Setter(Control.TemplateProperty, XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='DataGridCell'><Border Padding='{TemplateBinding Padding}' BorderThickness='0,0,0,1' BorderBrush='#DCE1E6'><ContentPresenter VerticalAlignment='Center'/></Border></ControlTemplate>"))); grid.CellStyle = cell;
+        var header = new Style(typeof(DataGridColumnHeader)); header.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(17, 13, 17, 13))); header.Setters.Add(new Setter(Control.BackgroundProperty, B(Soft))); header.Setters.Add(new Setter(Control.ForegroundProperty, B(Muted))); header.Setters.Add(new Setter(Control.FontFamilyProperty, Font(650))); header.Setters.Add(new Setter(Control.FontSizeProperty, 10.0)); header.Setters.Add(new Setter(Control.BorderBrushProperty, B(Line))); header.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0, 0, 0, 1))); grid.ColumnHeaderStyle = header;
+        var row = new Style(typeof(DataGridRow)); var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true }; hover.Setters.Add(new Setter(Control.BackgroundProperty, B(Background))); row.Triggers.Add(hover); var selected = new Trigger { Property = DataGridRow.IsSelectedProperty, Value = true }; selected.Setters.Add(new Setter(Control.BackgroundProperty, B(Accent))); row.Triggers.Add(selected); grid.RowStyle = row;
     }
     private sealed class CellConverter(Func<CatalogEvent, UIElement> create) : IValueConverter
     { public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is CatalogEvent e ? create(e) : ""; public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException(); }

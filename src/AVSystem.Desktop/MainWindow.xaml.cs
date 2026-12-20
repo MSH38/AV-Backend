@@ -30,10 +30,18 @@ public partial class MainWindow : Window
 #if STATIC_EVENTS_TEST_BUILD
         eventsTestBuild = true;
 #endif
-        var catalog = AVSystem.Core.Events.EventCatalogTestMode.IsEnabled(eventsTestBuild,
-            Environment.GetEnvironmentVariable("TECHNITE_EVENTS_PROVIDER"))
-            ? new AVSystem.Core.Events.EventCatalogWorkspace(new AVSystem.Infrastructure.Events.StaticEventCatalogProvider()) : null;
+        AVSystem.Core.Events.EventCatalogWorkspace? catalog = null;
+        AVSystem.Core.Events.DemoConferenceWorkspace? demo = null;
+        AVSystem.Core.Demo.DemoAdministrationWorkspace? administration = null;
+        if (AVSystem.Core.Events.EventCatalogTestMode.IsEnabled(eventsTestBuild, Environment.GetEnvironmentVariable("TECHNITE_EVENTS_PROVIDER")))
+        {
+            var provider = new AVSystem.Infrastructure.Events.StaticEventCatalogProvider();
+            catalog = new AVSystem.Core.Events.EventCatalogWorkspace(provider);
+            demo = new AVSystem.Core.Events.DemoConferenceWorkspace(provider, System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "state.json"));
+            administration = new AVSystem.Core.Demo.DemoAdministrationWorkspace(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "administration.json"));
+        }
         DataContext = new AVSystem.Desktop.ViewModels.ShellViewModel(
-            new AVSystem.Desktop.ViewModels.AvOperatorViewModel(services), catalog);
+            new AVSystem.Desktop.ViewModels.AvOperatorViewModel(services), catalog, demo, administration);
+        if (administration != null) _ = administration.LoadAsync();
     }
 }

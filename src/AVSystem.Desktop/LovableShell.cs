@@ -57,6 +57,12 @@ public sealed class LovableShell : Grid
     public LovableShell()
     {
         Background = B(Bg);
+        TextElement.SetFontFamily(this, Font(400));
+        UseLayoutRounding = true;
+        SnapsToDevicePixels = true;
+        TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
+        TextOptions.SetTextRenderingMode(this, TextRenderingMode.ClearType);
+        TextOptions.SetTextHintingMode(this, TextHintingMode.Fixed);
         Resources.Add(typeof(Button), ButtonStyle());
         Resources.Add(typeof(ScrollBar), ScrollbarStyle());
         Resources.Add(SystemParameters.VerticalScrollBarWidthKey, 15.0);
@@ -111,7 +117,17 @@ public sealed class LovableShell : Grid
     { if (e.PropertyName is nameof(ShellViewModel.CurrentPageKey) or nameof(ShellViewModel.CurrentPageTitle) or nameof(ShellViewModel.CurrentPageDescription) or nameof(ShellViewModel.CurrentEventText)) Rebuild(); }
     private void Nav(string key) => vm?.NavigateCommand.Execute(key);
     private static SolidColorBrush B(string hex) => (SolidColorBrush)new BrushConverter().ConvertFromString(hex)!;
-    private static FontFamily Font(int weight) => new(new Uri("pack://application:,,,/"), $"./Assets/Fonts/#Manrope {weight}");
+    private static FontFamily Font(int weight)
+    {
+        var family = weight switch
+        {
+            500 => "Manrope 500 Medium",
+            600 => "Manrope 600 SemiBold",
+            800 => "Manrope 800 ExtraBold",
+            _ => $"Manrope {weight}"
+        };
+        return new FontFamily(new Uri("pack://application:,,,/"), $"./Assets/Fonts/#{family}");
+    }
     private static TextBlock T(string text, double size = 13, string color = Fg, int weight = 400, double? line = null)
     {
         var t = new TextBlock
@@ -398,6 +414,15 @@ public sealed class LovableShell : Grid
 
     private StackPanel BuildOverview()
     {
+        if (vm!.Demo != null && vm.Administration != null && vm.CurrentPageKey is ("users" or "settings" or "devices"))
+            return V(new AVSystem.Desktop.Views.DemoAdministrationView(vm.Administration, vm.Devices, vm.CurrentPageKey, key => vm.NavigateCommand.Execute(key)));
+        if (vm!.Demo != null && vm.CurrentPageKey is ("overview" or "events" or "agenda" or "presentations" or "speakers" or "av-operator" or "audit"))
+        {
+            var tab = vm.CurrentPageKey switch { "events" or "agenda" => "events", "speakers" => "speakers", "presentations" => "presentations", "av-operator" => "av-operator", "audit" => "audit", _ => "overview" };
+            return V(new AVSystem.Desktop.Views.DemoConferenceView(vm.Demo, tab, key => vm.NavigateCommand.Execute(key)));
+        }
+        if (vm!.Demo != null && vm.CurrentPageKey is ("live-control" or "synchronization" or "readiness" or "recovery"))
+            return V(new AVSystem.Desktop.Views.DemoOperationsView(vm.Demo, vm.CurrentPageKey, key => vm.NavigateCommand.Execute(key)));
         if (vm!.CurrentPageKey == "events") return V(new AVSystem.Desktop.Views.EventsView(vm.Events));
         if (vm!.CurrentPageKey == "timers") return V(new AVSystem.Desktop.Views.TimersView(vm.Timers, vm.TimerAudio, vm.TimerOutputs));
         if (vm!.CurrentPageKey == "av-operator") return new AVSystem.Desktop.Views.AvOperatorView(vm.AvOperator);

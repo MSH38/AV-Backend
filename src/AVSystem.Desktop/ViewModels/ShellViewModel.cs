@@ -27,12 +27,14 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     private string _currentPageDescription = "Your live event, devices, and operations — at a glance.";
     private string _currentPageKey = "overview";
 
-    public ShellViewModel(AvOperatorViewModel avOperator, AVSystem.Core.Events.EventCatalogWorkspace? events = null)
+    public ShellViewModel(AvOperatorViewModel avOperator, AVSystem.Core.Events.EventCatalogWorkspace? events = null, AVSystem.Core.Events.DemoConferenceWorkspace? demo = null, AVSystem.Core.Demo.DemoAdministrationWorkspace? administration = null)
     {
         Devices = new DevicesController();
         if (System.Windows.Application.Current is { } deviceApp) deviceApp.Exit += (_, _) => Devices.Dispose();
         AvOperator = avOperator;
         Events = events;
+        Demo = demo;
+        Administration = administration;
         Timers = new AVSystem.Core.Timers.TimerWorkspace(events);
         TimerAudio = new TimerAudioController(Timers.Timer);
         TimerOutputs = new AVSystem.Desktop.Timers.TimerOutputController(Timers, peer => Devices.Registry == null || Devices.Registry.Revoked(peer));
@@ -70,6 +72,9 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     public ICommand NavigateCommand { get; }
     public AvOperatorViewModel AvOperator { get; }
     public AVSystem.Core.Events.EventCatalogWorkspace? Events { get; }
+    public AVSystem.Core.Events.DemoConferenceWorkspace? Demo { get; }
+    public AVSystem.Core.Demo.DemoAdministrationWorkspace? Administration { get; }
+    public bool IsDemoMode => Demo != null;
     public AVSystem.Core.Timers.TimerWorkspace Timers { get; }
     public TimerAudioController TimerAudio { get; }
     public AVSystem.Desktop.Timers.TimerOutputController TimerOutputs { get; }
