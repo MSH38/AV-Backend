@@ -13,6 +13,8 @@ public sealed record EventPackageLayout(string RootPath)
     public string SyncPath => Path.Combine(RootPath, "Sync");
     public string RecoveryPath => Path.Combine(RootPath, "Recovery");
     public string LogsPath => Path.Combine(RootPath, "Logs");
+    public string InternalPath => Path.Combine(RootPath, ".internal");
+    public string InternalPresentationsPath => Path.Combine(InternalPath, "Presentations");
 
     public string DayPath(int dayNumber)
     {
@@ -50,5 +52,28 @@ public sealed record EventPackageLayout(string RootPath)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dayNumber);
         return Path.Combine("Days", $"Day-{dayNumber:00}", DoctorFolderName(stableSpeakerId, displayName));
+    }
+
+    public static string RelativeTalkPath(int dayNumber, string hallName, IEnumerable<string> speakerNames, string talkId, string talkTitle)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dayNumber);
+        ArgumentException.ThrowIfNullOrWhiteSpace(talkId);
+        var speakers = speakerNames
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(Slugify)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        var speakerFolder = speakers.Length == 0 ? "Unassigned-Speaker" : string.Join("-and-", speakers);
+        var talkFolder = $"{Slugify(talkId)} - {Slugify(talkTitle)}";
+        return Path.Combine("Agenda", $"Day-{dayNumber:00}", Slugify(hallName), speakerFolder, talkFolder);
+    }
+
+    public static string RelativeInternalVersionPath(string presentationId, string versionId, string extension)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(presentationId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(versionId);
+        var safeExtension = string.IsNullOrWhiteSpace(extension) ? ".bin" : extension.StartsWith('.') ? extension : "." + extension;
+        return Path.Combine(".internal", "Presentations", Slugify(presentationId), Slugify(versionId) + safeExtension.ToLowerInvariant());
     }
 }

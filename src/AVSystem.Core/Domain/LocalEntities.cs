@@ -171,6 +171,7 @@ public sealed class LocalPresentationVersion
     public int VersionNumber { get; set; }
     public string R2ObjectKey { get; set; } = null!;
     public string RelativePath { get; set; } = null!;
+    public string? InternalRelativePath { get; set; }
     public string ChecksumSha256 { get; set; } = null!;
     public long FileSizeBytes { get; set; }
     public string? OriginalFileName { get; set; }
@@ -179,6 +180,8 @@ public sealed class LocalPresentationVersion
     public string ScanStatus { get; set; } = "NotRequired";
     public string Source { get; set; } = "Unknown";
     public bool IsEligible { get; set; }
+    public bool IsLocallyAvailable { get; set; }
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public LocalFileState State { get; set; } = LocalFileState.Pending;
     public LocalPresentation Presentation { get; set; } = null!;
 }
@@ -190,6 +193,7 @@ public sealed class LocalDefaultVersionSelection
     public Guid LocalPresentationVersionId { get; set; }
     public DateTime SelectedAtUtc { get; set; } = DateTime.UtcNow;
     public string? SelectedBy { get; set; }
+    public string? SelectionSource { get; set; }
     public LocalPresentation Presentation { get; set; } = null!;
     public LocalPresentationVersion Version { get; set; } = null!;
 }
@@ -251,6 +255,8 @@ public sealed class LocalPendingOperation
     public string EntityType { get; set; } = null!;
     public string EntityId { get; set; } = null!;
     public string State { get; set; } = "Pending";
+    public string? SourceRelativePath { get; set; }
+    public string? TargetRelativePath { get; set; }
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public LocalEvent LocalEvent { get; set; } = null!;
 }

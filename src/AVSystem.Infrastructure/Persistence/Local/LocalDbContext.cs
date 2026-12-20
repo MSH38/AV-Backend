@@ -81,7 +81,7 @@ public sealed class LocalDbContext(DbContextOptions<LocalDbContext> options) : D
         modelBuilder.Entity<LocalSpeaker>().HasIndex(x => new { x.LocalEventId, x.ExternalSpeakerId }).IsUnique();
         modelBuilder.Entity<LocalDevice>().HasIndex(x => x.ExternalDeviceId).IsUnique();
         modelBuilder.Entity<LocalDeviceAssignment>().HasIndex(x => new { x.LocalEventId, x.LocalHallId, x.LocalDeviceId }).IsUnique();
-        modelBuilder.Entity<LocalDefaultVersionSelection>().HasIndex(x => x.LocalPresentationId).IsUnique();
+        modelBuilder.Entity<LocalDefaultVersionSelection>().HasIndex(x => new { x.LocalPresentationId, x.SelectedAtUtc });
         modelBuilder.Entity<LocalPresentationRuntimeState>().HasIndex(x => x.LocalPresentationId).IsUnique();
         modelBuilder.Entity<LocalFileManifest>().HasIndex(x => new { x.LocalEventId, x.RelativePath }).IsUnique();
         modelBuilder.Entity<LocalTalkSpeaker>().HasKey(x => new { x.LocalTalkId, x.LocalSpeakerId });

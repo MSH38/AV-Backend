@@ -127,12 +127,17 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<string>("SelectedBy")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SelectionSource")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("LocalPresentationId")
                         .IsUnique();
 
                     b.HasIndex("LocalPresentationVersionId");
+
+                    b.HasIndex("LocalPresentationId", "SelectedAtUtc");
 
                     b.ToTable("DefaultVersionSelections");
                 });
@@ -348,8 +353,14 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SourceRelativePath")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("State")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TargetRelativePath")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -442,10 +453,19 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<string>("ContentType")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
                     b.Property<long>("FileSizeBytes")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("InternalRelativePath")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsEligible")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsLocallyAvailable")
                         .HasColumnType("INTEGER");
 
                     b.Property<Guid>("LocalPresentationId")
