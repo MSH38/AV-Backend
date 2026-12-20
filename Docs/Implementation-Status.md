@@ -1,10 +1,11 @@
 # Technite AV System — Implementation Status
 
-**Revision:** 2026-12-20 | **Evidence basis:** repository source and existing acceptance records
+**Revision:** 2026-12-20 | **Evidence basis:** repository source and existing acceptance records; .NET 10 migration verified on `migration/dotnet10`
 
 | Capability | Status | Evidence/limit |
 |---|---|---|
 | Native WPF desktop shell | Implemented and verified in focused/native acceptance | Existing source and Demo Acceptance record |
+| Framework baseline | Migrated and verified | .NET 10 / `net10.0-windows`, EF Core 10.0.16, SQLite provider 10.0.16, Npgsql EF provider 10.0.4; no domain-model migration performed |
 | Demo Mode/static data | Implemented and verified as demo-only | Explicit demo boundary; not production integration |
 | Local SQLite event persistence | Implemented, partially verified | Local EF Core model/tests; final talk/hall cloud contract pending |
 | Timers/cues and DEC-004 authority | Implemented and focused-verified | Media Server authority, receiver stale/reconnect behavior; hardware isolation pending |

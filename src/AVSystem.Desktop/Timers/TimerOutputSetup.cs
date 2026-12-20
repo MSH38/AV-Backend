@@ -74,7 +74,7 @@ public sealed class TimerOutputSetup : Window
             var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Public certificate (*.cer)|*.cer", Title = "Select trusted timer peer certificate" };
             if (dialog.ShowDialog(this) != true) return;
             if (X509Certificate2.GetCertContentType(dialog.FileName) != X509ContentType.Cert) throw new InvalidOperationException("Select a public CER certificate, not a private-key/PFX file.");
-            using var certificate = new X509Certificate2(dialog.FileName);
+            using var certificate = X509CertificateLoader.LoadCertificateFromFile(dialog.FileName);
             peer = TimerIdentity.Id(certificate); peerLabel.Text = "Selected peer SHA-256: " + peer + ". Compare out-of-band before connecting.";
         })); page.Children.Add(peerLabel);
         page.Children.Add(Label("Agreed event/hall channel (required on both devices)")); page.Children.Add(channel);
