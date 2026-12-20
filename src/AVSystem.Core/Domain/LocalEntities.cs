@@ -1,7 +1,7 @@
 namespace AVSystem.Core.Domain;
 
 public enum LocalFileState { Pending, Downloading, Verifying, Available, Failed, Live, Prepared }
-public enum LocalSyncState { Pending, Running, Succeeded, Failed }
+public enum LocalSyncState { Pending, Running, Succeeded, Failed, Cancelled, AwaitingReconciliation }
 
 public sealed class LocalEvent
 {
@@ -227,11 +227,22 @@ public sealed class LocalTransferAttempt
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid LocalEventId { get; set; }
     public Guid? LocalPresentationVersionId { get; set; }
+    public Guid? LocalDeviceId { get; set; }
+    public Guid? LocalHallId { get; set; }
     public string Direction { get; set; } = null!;
     public string State { get; set; } = "Pending";
     public int AttemptNumber { get; set; }
     public string? Error { get; set; }
+    public long BytesTransferred { get; set; }
+    public string? ExpectedSha256 { get; set; }
+    public string? ObservedSha256 { get; set; }
+    public long? ExpectedFileSizeBytes { get; set; }
+    public long? ObservedFileSizeBytes { get; set; }
+    public string? StagingRelativePath { get; set; }
+    public string? FinalRelativePath { get; set; }
+    public string? AcknowledgementId { get; set; }
     public DateTime StartedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime? CompletedAtUtc { get; set; }
     public LocalEvent LocalEvent { get; set; } = null!;
 }
 
@@ -280,6 +291,9 @@ public sealed class LocalSyncQueueItem
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid LocalEventId { get; set; }
+    public Guid? LocalPresentationVersionId { get; set; }
+    public Guid? LocalDeviceId { get; set; }
+    public Guid? LocalHallId { get; set; }
     public string Operation { get; set; } = null!;
     public string EntityType { get; set; } = null!;
     public string EntityId { get; set; } = null!;
@@ -287,6 +301,16 @@ public sealed class LocalSyncQueueItem
     public int AttemptCount { get; set; }
     public string? LastError { get; set; }
     public DateTime? NextAttemptAtUtc { get; set; }
+    public string? ExpectedSha256 { get; set; }
+    public long? ExpectedFileSizeBytes { get; set; }
+    public string? SourceRelativePath { get; set; }
+    public string? FinalRelativePath { get; set; }
+    public string? StagingRelativePath { get; set; }
+    public string? AcknowledgementId { get; set; }
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime? StartedAtUtc { get; set; }
+    public DateTime? CompletedAtUtc { get; set; }
+    public bool CancellationRequested { get; set; }
     public LocalEvent LocalEvent { get; set; } = null!;
 }
 

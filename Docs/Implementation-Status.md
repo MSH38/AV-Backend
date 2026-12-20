@@ -1,6 +1,6 @@
 # Technite AV System — Implementation Status
 
-**Revision:** 2026-12-20 | **Evidence basis:** repository source, focused persistence tests, and existing acceptance records; file import/readiness verified on `feature/file-import-readiness`
+**Revision:** 2026-12-20 | **Evidence basis:** repository source, focused persistence tests, and existing acceptance records; durable synchronization verified on `feature/durable-sync-engine`
 
 | Capability | Status | Evidence/limit |
 |---|---|---|
@@ -19,8 +19,9 @@
 | Talk-keyed local presentation ownership | Implemented and focused-verified | Presentations now support stable talk ownership; legacy speaker-folder rows remain nullable and require explicit reconciliation |
 | Presentation lifecycle and canonical folders | Implemented and focused-verified | Real local-file registration, SHA-256 deduplication, immutable internal storage, default resolution, open-version protection, canonical agenda folders, operation journaling, and recovery are covered; production scanning and LAN transfer remain separate milestones |
 | USB file import and local readiness | Implemented and focused-verified | Extension/header/size/macro checks, manifest creation, SHA-256 validation, scanner boundary, persisted readiness checks, and explicit not-ready state until scan approval are covered; no antivirus engine is configured |
+| Durable presentation synchronization | Implemented and focused-verified | Persistent version/device/hall queue, transport-independent state machine, controlled local transport, staging/finalization verification, retry/cancellation, restart reconciliation, and active-version protection are covered; production LAN transport remains unavailable |
 | Antivirus and server-side validation | Planned/open | Scanner and full-outage fallback unselected |
-| Online/LAN file synchronization | Planned/open | Protocol, durable journal, and receiver acceptance pending |
+| Production LAN file synchronization | Planned/open | Production protocol, receiver implementation, multi-PC acceptance, and real network failure testing remain pending |
 | Conference hardware acceptance | Pending | Windows 11, Acer/Toshiba, multi-PC LAN, PowerPoint/OBS coexistence not verified |
 
-The file-import milestone does not include Laravel/PostgreSQL changes, LAN transfer, synchronization, a selected antivirus engine, or PowerPoint automation. The default scanner remains unavailable by design until an approved engine is connected. Legacy speaker-based presentations with no Talk ID remain preserved and require explicit reconciliation. Demo fixtures remain clearly non-production evidence.
+The durable synchronization milestone does not include Laravel/PostgreSQL changes, the production LAN protocol, a selected antivirus engine, or PowerPoint automation. The default scanner remains unavailable by design until an approved engine is connected; synchronization refuses versions that are not ready. Legacy speaker-based presentations with no Talk ID remain preserved and require explicit reconciliation. Demo fixtures remain clearly non-production evidence.

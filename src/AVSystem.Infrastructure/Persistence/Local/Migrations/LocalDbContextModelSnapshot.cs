@@ -693,8 +693,20 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("AcknowledgementId")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("AttemptCount")
                         .HasColumnType("INTEGER");
+
+                    b.Property<bool>("CancellationRequested")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("CompletedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("EntityId")
                         .IsRequired()
@@ -704,10 +716,28 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<long?>("ExpectedFileSizeBytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ExpectedSha256")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FinalRelativePath")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("LastError")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("LocalDeviceId")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid>("LocalEventId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalHallId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalPresentationVersionId")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("NextAttemptAtUtc")
@@ -717,10 +747,21 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SourceRelativePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("StagingRelativePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("StartedAtUtc")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("State")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("LocalDeviceId", "LocalPresentationVersionId", "State");
 
                     b.HasIndex("LocalEventId", "State", "NextAttemptAtUtc");
 
@@ -787,8 +828,17 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("AcknowledgementId")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("AttemptNumber")
                         .HasColumnType("INTEGER");
+
+                    b.Property<long>("BytesTransferred")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("CompletedAtUtc")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Direction")
                         .IsRequired()
@@ -797,10 +847,34 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
                     b.Property<string>("Error")
                         .HasColumnType("TEXT");
 
+                    b.Property<long?>("ExpectedFileSizeBytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ExpectedSha256")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FinalRelativePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("LocalDeviceId")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid>("LocalEventId")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("LocalHallId")
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid?>("LocalPresentationVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("ObservedFileSizeBytes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObservedSha256")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("StagingRelativePath")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("StartedAtUtc")
@@ -812,7 +886,7 @@ namespace AVSystem.Infrastructure.Persistence.Local.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LocalEventId");
+                    b.HasIndex("LocalEventId", "LocalDeviceId", "LocalPresentationVersionId", "StartedAtUtc");
 
                     b.ToTable("TransferAttempts");
                 });

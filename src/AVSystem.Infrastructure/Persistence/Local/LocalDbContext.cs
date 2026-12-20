@@ -73,6 +73,8 @@ public sealed class LocalDbContext(DbContextOptions<LocalDbContext> options) : D
         modelBuilder.Entity<LocalPresentationVersion>().HasIndex(x => new { x.LocalPresentationId, x.StableVersionId }).IsUnique();
         modelBuilder.Entity<LocalPresentationVersion>().HasIndex(x => new { x.LocalPresentationId, x.VersionNumber }).IsUnique();
         modelBuilder.Entity<LocalSyncQueueItem>().HasIndex(x => new { x.LocalEventId, x.State, x.NextAttemptAtUtc });
+        modelBuilder.Entity<LocalSyncQueueItem>().HasIndex(x => new { x.LocalDeviceId, x.LocalPresentationVersionId, x.State });
+        modelBuilder.Entity<LocalTransferAttempt>().HasIndex(x => new { x.LocalEventId, x.LocalDeviceId, x.LocalPresentationVersionId, x.StartedAtUtc });
         modelBuilder.Entity<LocalEventDay>().HasIndex(x => new { x.LocalEventId, x.ExternalDayId }).IsUnique();
         modelBuilder.Entity<LocalEventDay>().HasIndex(x => new { x.LocalEventId, x.DayNumber }).IsUnique();
         modelBuilder.Entity<LocalHall>().HasIndex(x => new { x.LocalEventId, x.ExternalHallId }).IsUnique();
