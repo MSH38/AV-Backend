@@ -88,12 +88,18 @@ public sealed class DemoConferenceView : StackPanel
         var cards = new UniformGrid { Columns = 3 };
         foreach (var speaker in model.Catalog.Speakers)
         {
-            var talks = model.Catalog.Talks.Where(t => t.SpeakerIds.Contains(speaker.Id)).ToArray();
+            var talk = model.Catalog.Talks.FirstOrDefault(t => t.SpeakerIds.Contains(speaker.Id));
+            var talkCount = model.Catalog.Talks.Count(t => t.SpeakerIds.Contains(speaker.Id));
             var initials = string.Concat(speaker.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => x[0]));
             var avatar = new Border { Width = 48, Height = 48, CornerRadius = new(24), Background = EventsDesign.B(EventsDesign.Accent), Child = new TextBlock { Text = initials, Foreground = EventsDesign.B(EventsDesign.Primary), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             var content = EventsDesign.Stack(EventsDesign.Badge("Confirmed"), EventsDesign.Gap(new StackPanel { Orientation = Orientation.Horizontal, Children = { avatar, new Border { Width = 12 }, EventsDesign.Stack(EventsDesign.Text(speaker.Name, 13, 750), EventsDesign.Text(speaker.Title ?? "Conference speaker", 10, 400, EventsDesign.Muted)) } }, 12));
-            foreach (var talk in talks.Take(2)) content.Children.Add(EventsDesign.Gap(EventsDesign.Text(talk.Title, 11, 600), 10));
-            content.Children.Add(EventsDesign.Gap(EventsDesign.Text($"{talks.Length} talks · Fictional demo data", 10, 400, EventsDesign.Muted), 8));
+            if (talk is not null)
+            {
+                var state = model.States[talk.Id];
+                content.Children.Add(EventsDesign.Gap(EventsDesign.Text(talk.Title, 11, 600), 10));
+                content.Children.Add(EventsDesign.Gap(EventsDesign.Text($"{talk.Start:HH:mm} EET · {talk.DurationMinutes} minutes · {state.Version}", 10, 400, EventsDesign.Muted), 4));
+            }
+            content.Children.Add(EventsDesign.Gap(EventsDesign.Text($"{(talkCount == 0 ? 0 : talkCount)} talks · Fictional demo data", 10, 400, EventsDesign.Muted), 8));
             content.Children.Add(EventsDesign.Gap(EventsDesign.Button("Select speaker", () => Task.CompletedTask, "outline"), 12));
             cards.Children.Add(new Border { Margin = new(0, 0, 18, 18), Padding = new(16), Background = Brushes.White, BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(8), Child = content });
         }
