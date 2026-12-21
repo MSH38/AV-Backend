@@ -35,6 +35,13 @@ function Assert-TextContains([string]$name) {
     if (-not ($texts | Where-Object { $_ -like "*$name*" })) { throw "Text containing '$name' not found" }
 }
 
+function Set-Value([string]$name, [string]$value) {
+    $element = Find-Element $name ([System.Windows.Automation.ControlType]::Edit)
+    if (-not $element) { throw "Editable control not found: $name" }
+    $element.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($value)
+    Start-Sleep -Milliseconds 450
+}
+
 function Check([string]$name, [scriptblock]$body) {
     try { & $body; $results.Add([pscustomobject]@{ test = $name; passed = $true; details = 'Observed state transition' }) }
     catch { $results.Add([pscustomobject]@{ test = $name; passed = $false; details = $_.Exception.Message }) }
@@ -67,6 +74,13 @@ Check 'Lovable reference speaker data is rendered' {
 Check 'Presentation tab renders the aligned Demo records' {
     Invoke-Button 'Presentations'
     Assert-TextContains 'Presentation records'
+}
+
+Check 'Events search filters the table data' {
+    Invoke-Button 'Events'
+    Set-Value 'Search events' 'Healthcare'
+    Assert-Text 'Healthcare Leaders Forum'
+    Assert-Text '1 events'
 }
 
 Check 'Event detail tabs render their selected workspace' {

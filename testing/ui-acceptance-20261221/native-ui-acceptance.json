@@ -20,6 +20,11 @@
         "details":  "Observed state transition"
     },
     {
+        "test":  "Events search filters the table data",
+        "passed":  true,
+        "details":  "Observed state transition"
+    },
+    {
         "test":  "Event detail tabs render their selected workspace",
         "passed":  true,
         "details":  "Observed state transition"
