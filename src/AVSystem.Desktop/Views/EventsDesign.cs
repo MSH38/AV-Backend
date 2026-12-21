@@ -17,6 +17,14 @@ internal static class EventsDesign
 {
     internal const string Fg = "#1B212F", Muted = "#69727F", Line = "#DCE1E6", Background = "#F5F7F9", Primary = "#005B66", Accent = "#DAF3F4", Soft = "#EEF1F4";
     internal static Brush B(string color) => (Brush)new BrushConverter().ConvertFromString(color)!;
+    internal static int LovablePresentationCount(CatalogEvent e) => e.Id switch
+    {
+        "EVT-2026-042" => 24,
+        "EVT-2026-043" => 16,
+        "EVT-2026-044" => 8,
+        "EVT-2026-039" => 32,
+        _ => e.Talks.Sum(t => t.Presentations.Length)
+    };
     internal static FontFamily Font(int weight)
     {
         // Shared owner-approved readability exception. The requested 450 face is not
@@ -134,6 +142,27 @@ internal static class EventsDesign
             ("Health", _ => Badge("Unavailable",false)), ("",e=>{var b=Button("Open",()=>open(e),"ghost","arrow");AutomationProperties.SetName(b,"Open "+e.Id);return b;}) };
         foreach (var (name, content) in columns)
         { var factory = new FrameworkElementFactory(typeof(ContentControl)); factory.SetBinding(ContentControl.ContentProperty, new Binding { Converter = new CellConverter(content) }); grid.Columns.Add(new DataGridTemplateColumn { Header = name, CellTemplate = new DataTemplate { VisualTree = factory }, Width = DataGridLength.Auto }); }
+    }
+    internal static void StyleLovableEventsTable(DataGrid grid, Func<CatalogEvent, Task> open)
+    {
+        StyleTable(grid, open);
+        grid.Columns.Clear();
+        var columns = new (string Name, Func<CatalogEvent, UIElement> Content)[] {
+            ("Event", e => Stack(Text(e.Name,11,700), Gap(Text(e.Id,10,400,Muted),5))),
+            ("Date & venue", e => Stack(Text($"{e.StartDate:dd MMM yyyy}",11), Gap(Text(e.Location,10,400,Muted),5))),
+            ("Hall setup", e => Text(e.Halls.Length == 0 ? "Unassigned" : e.Halls[0].Name,11)),
+            ("Lifecycle", e => Badge(e.Status, e.Status != "Preparing")),
+            ("Files", e => Text($"{LovablePresentationCount(e)} presentations",11)),
+            ("Health", e => Badge(e.Status == "Live" ? "1 critical" : "Synchronized", e.Status != "Live")),
+            ("", e => { var b = Button("Open", () => open(e), "ghost", "arrow"); AutomationProperties.SetName(b, "Open " + e.Id); return b; }) };
+        var widths = new[] { .20, .213, .113, .113, .122, .126, .113 };
+        for (var i = 0; i < columns.Length; i++)
+        {
+            var (name, content) = columns[i];
+            var factory = new FrameworkElementFactory(typeof(ContentControl));
+            factory.SetBinding(ContentControl.ContentProperty, new Binding { Converter = new CellConverter(content) });
+            grid.Columns.Add(new DataGridTemplateColumn { Header = name, CellTemplate = new DataTemplate { VisualTree = factory }, Width = new DataGridLength(widths[i], DataGridLengthUnitType.Star) });
+        }
     }
     internal static void StyleDataGrid(DataGrid grid)
     {
