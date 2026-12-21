@@ -308,7 +308,7 @@ public sealed class LovableShell : Grid
         var top = V(brand);
         if (!Small)
         {
-            var operatorPage = vm!.CurrentPageKey is "av-operator" or "events" or "timers" or "outputs";
+            var operatorPage = vm!.CurrentPageKey == "av-operator" || (!vm.IsDemoMode && vm.CurrentPageKey is "events" or "timers" or "outputs");
             var head = Between(H(8, I("building2", 14, SideText), T(operatorPage ? "No hall authorized" : hall, 11, SideText, 700)), I("chevrons-up-down", 12, SideText));
             var body = V(head, Space(T(operatorPage ? "Assignments unavailable" : vm.CurrentEventText, 9, SideMuted), 8), Space(H(4, new Ellipse { Width = 6, Height = 6, Fill = B(operatorPage ? Warning : Success) }, T(operatorPage ? "Identity service unavailable" : online ? "Local network connected" : "Offline · local files available", 9, SideMuted)), 8));
             top.Children.Add(new Border { Child = body, Margin = new(15, 0, 15, 18), Padding = new(12), BorderThickness = new(1), BorderBrush = B(SideAccent), Background = B("#1C2030"), CornerRadius = new(6) });
@@ -318,7 +318,7 @@ public sealed class LovableShell : Grid
         AutomationProperties.SetName(collapse, collapsed ? "Expand sidebar" : "Collapse sidebar");
         collapse.Content = I(collapsed ? "chevron-right" : "chevron-left", 16, SideMuted);
         bottom.Children.Add(Space(Between(Small ? new Border() : T("TECHNITE v1.0.0", 9, SideMuted), collapse), 0, 0, 16));
-        var operatorWorkspace = vm!.CurrentPageKey is "av-operator" or "events" or "timers" or "outputs";
+        var operatorWorkspace = vm!.CurrentPageKey == "av-operator" || (!vm.IsDemoMode && vm.CurrentPageKey is "events" or "timers" or "outputs");
         var profile = Small ? H(0, Avatar(operatorWorkspace ? "?" : "MA")) : H(8, Avatar(operatorWorkspace ? "?" : "MA"), V(T(operatorWorkspace ? "Not authenticated" : "Mohamed Ali", 11, SideText, 700), Space(T(operatorWorkspace ? "No operator role loaded" : "Media Server Operator", 9, SideMuted), 4)));
         var profileButton = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator\nLocal operator session · No authentication connected"), kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
         if (operatorWorkspace) profileButton.IsEnabled = false;
@@ -353,7 +353,7 @@ public sealed class LovableShell : Grid
         }
         if (vm!.CurrentPageKey == "timers")
             return new Border { Height = 66, Background = Brushes.White, Padding = new(16, 8, 16, 8), Child = T("Timers & Cues · Media Server authority · Explicit local and paired receiver outputs", 12) };
-        if (vm!.CurrentPageKey == "events" || vm.Events?.ActiveEvent != null && vm.CurrentPageKey != "av-operator")
+        if ((vm!.CurrentPageKey == "events" && !vm.IsDemoMode) || vm.Events?.ActiveEvent != null && vm.CurrentPageKey != "av-operator")
             return new Border { MinHeight = 66, Background = Brushes.White, Padding = new(20, 12, 20, 12),
                 Child = V(T("Workspace › " + vm.CurrentPageTitle, 13), T(vm.Events?.ActiveEvent is { } selected
                     ? selected.Name + " · " + selected.Id + " · TEST DATA — STATIC API"

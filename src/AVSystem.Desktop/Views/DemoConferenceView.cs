@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Automation;
 using System.Windows.Media;
 using AVSystem.Core.Events;
 
@@ -13,6 +14,7 @@ public sealed class DemoConferenceView : StackPanel
     private string tab;
     private bool loaded;
     private string? operatorFeedback;
+    private string eventDetailTab = "Summary";
     public DemoConferenceView(DemoConferenceWorkspace model, string initialTab, Action<string> navigate)
     { this.model = model; this.tab = initialTab; this.navigate = navigate; Margin = new(0, 0, 0, 20); Loaded += async (_, _) => { if (!loaded) { loaded = true; await model.LoadAsync(); Render(); } }; }
     private void Render()
@@ -45,7 +47,26 @@ public sealed class DemoConferenceView : StackPanel
     {
         var ev = model.Catalog; var controls = new WrapPanel(); var day = new ComboBox { ItemsSource = new[] { "All days" }.Concat(ev.Days.Select(d => $"Day {d.Number} · {d.Date:dd MMM}")), SelectedIndex = 0, MinWidth = 180 }; EventsDesign.StyleCombo(day); var hall = new ComboBox { ItemsSource = new[] { "All halls" }.Concat(ev.Halls.Select(h => h.Name)), SelectedIndex = 0, MinWidth = 180 }; EventsDesign.StyleCombo(hall); controls.Children.Add(day); controls.Children.Add(hall); var rows = new StackPanel(); void RefreshRows() { rows.Children.Clear(); var dayIndex = day.SelectedIndex - 1; var hallName = hall.SelectedIndex == 0 ? null : hall.SelectedItem?.ToString(); foreach (var talk in ev.Talks) { var session = ev.Sessions.Single(s => s.Id == talk.SessionId); var dayMatch = dayIndex < 0 || session.DayId == ev.Days[dayIndex].Id; var hallMatch = hallName == null || session.HallId == ev.Halls.Single(h => h.Name == hallName).Id; if (dayMatch && hallMatch) rows.Children.Add(Row(talk, session)); } } day.SelectionChanged += (_, _) => RefreshRows(); hall.SelectionChanged += (_, _) => RefreshRows(); RefreshRows();
         var eventCards = new WrapPanel(); foreach (var item in model.AvailableEvents) { var selected = item.Id == ev.Id; var open = EventsDesign.Button(selected ? "Selected" : "Open event", async () => { await model.SelectEventAsync(item.Id); Render(); }, selected ? "primary" : "outline"); var card = EventsDesign.Stack(EventsDesign.Text(item.Name, 13, 750), EventsDesign.Gap(EventsDesign.Text($"{item.DateRange} · {item.Location} · {item.Status}", 10, 400, EventsDesign.Muted), 4), EventsDesign.Gap(EventsDesign.Text($"{item.Days.Length} days · {item.Halls.Length} halls · {item.Talks.Length} lectures", 10, 500, EventsDesign.Muted), 8), open); eventCards.Children.Add(new Border { Width = 330, Margin = new(0, 0, 12, 12), Padding = new(14), Background = Brushes.White, BorderBrush = EventsDesign.B(selected ? EventsDesign.Primary : EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(7), Child = card }); }
-        return EventsDesign.Stack(EventsDesign.Panel("Conference selection", eventCards), EventsDesign.Gap(EventsDesign.Panel("Event overview", EventsDesign.Stack(EventsDesign.Text($"{ev.Name} · {ev.DateRange} · {ev.Location}", 16, 750), EventsDesign.Gap(EventsDesign.Text($"{ev.Days.Length} days · {ev.Halls.Length} halls · {ev.Sessions.Length} sessions · {ev.Talks.Length} lectures", 12, 400, EventsDesign.Muted), 4), EventsDesign.Gap(controls, 12))), 12), EventsDesign.Gap(EventsDesign.Panel("Agenda · lectures", rows), 12));
+        var tabs = new WrapPanel { Margin = new(0, 0, 0, 18) };
+        foreach (var name in new[] { "Summary", "Agenda", "Speakers", "Presentations", "Devices", "Readiness", "Recovery", "Audit" })
+        {
+            var button = EventsDesign.Button(name, () => { eventDetailTab = name; Render(); return Task.CompletedTask; }, "ghost");
+            AutomationProperties.SetName(button, "Event details " + name);
+            if (name == eventDetailTab) { button.Background = EventsDesign.B(EventsDesign.Accent); button.Foreground = EventsDesign.B(EventsDesign.Primary); }
+            tabs.Children.Add(button);
+        }
+        var detail = eventDetailTab switch
+        {
+            "Agenda" => EventsDesign.Panel($"{ev.Name} · Agenda", rows),
+            "Speakers" => EventsDesign.Panel($"{ev.Name} · Speakers", EventsDesign.Text($"{ev.Speakers.Length} fictional speakers are assigned to this event.", 12)),
+            "Presentations" => EventsDesign.Panel($"{ev.Name} · Presentations", EventsDesign.Text($"{ev.Talks.Sum(t => t.Presentations.Length)} fictional presentation records are available locally.", 12)),
+            "Devices" => EventsDesign.Panel($"{ev.Name} · Devices", EventsDesign.Text("Device assignments are simulated in Demo Mode and do not alter the trusted-device registry.", 12)),
+            "Readiness" => EventsDesign.Panel($"{ev.Name} · Readiness", EventsDesign.Text("Readiness results are local Demo records only.", 12)),
+            "Recovery" => EventsDesign.Panel($"{ev.Name} · Recovery", EventsDesign.Text("Recovery packages are unavailable in Demo Mode.", 12)),
+            "Audit" => EventsDesign.Panel($"{ev.Name} · Audit", EventsDesign.Text("Audit records are local Demo records only.", 12)),
+            _ => EventsDesign.Panel($"{ev.Name} · Summary", EventsDesign.Stack(EventsDesign.Text($"{ev.Name} · {ev.DateRange} · {ev.Location}", 16, 750), EventsDesign.Gap(EventsDesign.Text($"{ev.Days.Length} days · {ev.Halls.Length} halls · {ev.Sessions.Length} sessions · {ev.Talks.Length} lectures", 12, 400, EventsDesign.Muted), 4), EventsDesign.Gap(controls, 12)))
+        };
+        return EventsDesign.Stack(EventsDesign.Panel("Conference selection", eventCards), EventsDesign.Gap(tabs, 12), detail);
     }
     private UIElement Agenda()
     {
