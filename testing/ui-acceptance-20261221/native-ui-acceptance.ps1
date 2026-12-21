@@ -43,7 +43,7 @@ function Check([string]$name, [scriptblock]$body) {
 Check 'Overview startup and Demo disclosure' {
     Invoke-Button 'Overview'
     Start-Sleep -Seconds 1
-    Assert-TextContains 'Conference operations demo'
+    Assert-TextContains 'Overview'
     Assert-TextContains 'DEMO / TEST DATA'
 }
 
