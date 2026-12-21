@@ -32,7 +32,9 @@ public sealed class EventsView : StackPanel
         var heading = new DockPanel { Margin = new(0, 0, 0, 17) };
         var title = EventsDesign.Text("Events", 25, 800); title.LineHeight = 33.75;
         var headingDescription = EventsDesign.Text("Prepare, synchronize, and operate events across your hall setups.", 12, 400, EventsDesign.Muted); headingDescription.TextWrapping = TextWrapping.Wrap;
-        heading.Children.Add(EventsDesign.Stack(title, EventsDesign.Gap(headingDescription, 5)));
+        var headingContent = EventsDesign.Stack(title, EventsDesign.Gap(headingDescription, 5));
+        DockPanel.SetDock(headingContent, Dock.Left); heading.Children.Add(headingContent);
+        heading.LastChildFill = false;
         var create = EventsDesign.Button("Create event", () => ShowCreateDialog(), "primary", "plus");
         DockPanel.SetDock(create, Dock.Right); heading.Children.Add(create); catalog.Children.Add(heading);
         Loaded += (_, _) => { title.FontSize = (Window.GetWindow(this)?.ActualWidth ?? 1360) <= 720 ? 21 : 25; title.LineHeight = title.FontSize * 1.35; heading.Margin = new(0, 0, 0, Compact ? 17 : 23); };
@@ -45,11 +47,11 @@ public sealed class EventsView : StackPanel
         var searchContent = new DockPanel(); var icon = EventsDesign.Icon("search"); icon.Margin = new(0, 0, 8, 0); DockPanel.SetDock(icon, Dock.Left); searchContent.Children.Add(icon);
         var input = new Grid(); input.Children.Add(search); var hint = EventsDesign.Text("Search by event, ID, date or venue…", 13, 400, EventsDesign.Muted); hint.IsHitTestVisible = false; input.Children.Add(hint); searchContent.Children.Add(input); hint.Visibility = search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         search.TextChanged += (_, _) => hint.Visibility = search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        var searchWrap = new Border { Width = 260, MinWidth = 180, Background = Brushes.White, BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(6), Padding = new(11, 0, 11, 0), Child = searchContent, Margin = new(0, 0, 10, 0) };
+        var searchWrap = new Border { Width = 260, MinWidth = 180, HorizontalAlignment = HorizontalAlignment.Left, Background = Brushes.White, BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(6), Padding = new(11, 0, 11, 0), Child = searchContent, Margin = new(0, 0, 10, 0) };
         search.ToolTip = "Search by event name or ID";
-        var filters = new DockPanel { Margin = new(0, 0, 0, 18) }; filters.Children.Add(searchWrap);
-        EventsDesign.StyleCombo(status); status.Margin = new(0, 0, 0, 0); filters.Children.Add(status);
-        var count = EventsDesign.Text("", 12, 400, EventsDesign.Muted); count.HorizontalAlignment = HorizontalAlignment.Right; DockPanel.SetDock(count, Dock.Right); filters.Children.Add(count); catalog.Children.Add(filters);
+        var filters = new StackPanel { Margin = new(0, 0, 0, 18) }; filters.Children.Add(searchWrap);
+        EventsDesign.StyleCombo(status); status.HorizontalAlignment = HorizontalAlignment.Stretch; status.Margin = new(0, 10, 0, 0); filters.Children.Add(status);
+        var count = EventsDesign.Text("", 12, 400, EventsDesign.Muted); count.HorizontalAlignment = HorizontalAlignment.Right; count.Margin = new(0, 10, 0, 0); filters.Children.Add(count); catalog.Children.Add(filters);
         model.PropertyChanged += UpdateCount;
         void UpdateCount(object? sender, PropertyChangedEventArgs args) => count.Text = $"{model.Events.Count} events";
         Unloaded += (_, _) => model.PropertyChanged -= UpdateCount;
