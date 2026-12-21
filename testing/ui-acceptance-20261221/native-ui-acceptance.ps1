@@ -69,6 +69,14 @@ Check 'Presentation tab renders the aligned Demo records' {
     Assert-TextContains 'Presentation records'
 }
 
+Check 'Event detail tabs render their selected workspace' {
+    Invoke-Button 'Events'
+    foreach ($tab in @('Summary','Agenda','Speakers','Presentations','Devices','Readiness','Recovery','Audit')) {
+        Invoke-Button ("Event details " + $tab)
+        Assert-TextContains $tab
+    }
+}
+
 Check 'Dialogs open and close through actual controls' {
     Invoke-Button 'Notifications'
     Assert-Text 'Notification center'
