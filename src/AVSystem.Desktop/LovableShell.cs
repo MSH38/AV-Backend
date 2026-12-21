@@ -60,7 +60,9 @@ public sealed class LovableShell : Grid
         TextElement.SetFontFamily(this, Font(400));
         UseLayoutRounding = true;
         SnapsToDevicePixels = true;
-        TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
+        // Lovable renders Manrope with browser fractional glyph metrics. Display formatting
+        // plus root-level pixel snapping was making small text look thinner and rougher.
+        TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
         TextOptions.SetTextRenderingMode(this, TextRenderingMode.ClearType);
         TextOptions.SetTextHintingMode(this, TextHintingMode.Fixed);
         Resources.Add(typeof(Button), ButtonStyle());
@@ -141,6 +143,8 @@ public sealed class LovableShell : Grid
             VerticalAlignment = VerticalAlignment.Center,
             TextWrapping = TextWrapping.NoWrap
         };
+        TextOptions.SetTextFormattingMode(t, TextFormattingMode.Ideal);
+        TextOptions.SetTextRenderingMode(t, TextRenderingMode.ClearType);
         return t;
     }
     private static StackPanel V(params UIElement[] children) { var p = new StackPanel(); foreach (var c in children) p.Children.Add(c); return p; }

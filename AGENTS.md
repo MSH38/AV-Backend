@@ -83,3 +83,7 @@ Automated tests, successful builds, route navigation, screenshot generation, and
 If the project owner rejects a visual implementation, its visual acceptance status must remain **Failed** or **Pending**, regardless of automated test results. Do not propagate unapproved visual components across the application.
 
 ## END OF RULE
+
+## TYPOGRAPHY REFERENCE RULE
+
+All typography decisions must be derived directly from the original Lovable frontend. Before modifying any text style, inspect the corresponding computed frontend font family, font size, font weight, line height, letter spacing, and text color. Verify the actual resolved native font and rendering quality. Never apply arbitrary global font-size, font-weight, or font-family changes. Approved typography must be preserved during all future backend and UI development.
