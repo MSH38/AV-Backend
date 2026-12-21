@@ -91,3 +91,21 @@ All typography decisions must be derived directly from the original Lovable fron
 ### OWNER-APPROVED WEIGHT EXCEPTION
 
 The project owner explicitly approved the readability adjustment for the Overview and shared shell typography: regular 400 targets 450, medium 500 targets 550, navigation 550 targets 600, and semibold 600 targets 650. Panel headings at 750, page titles at 800, and existing bold weights remain unchanged. The exact 450 face is unavailable in the bundled Manrope assets, so the shared typography resolver uses the nearest compatible bundled Manrope 500 face. This exception does not authorize any other independent visual change.
+
+## APPROVED UI BASELINE — FROZEN
+
+The Overview page, shared application shell, header, sidebar, and approved typography configuration at commit `42f2634` have been personally inspected and approved by the project owner. These approved components must not be visually modified without explicit owner authorization.
+
+This restriction applies to backend implementation, feature development, database changes, API integration, bug fixes, refactoring, performance improvements, Demo Mode changes, production integrations, automated maintenance, and UI implementation tasks affecting other pages.
+
+Before modifying **ANY** UI-related component, inspect its corresponding original implementation in:
+
+`D:\Workshop\AV-System\Forntend-lovable`
+
+The original frontend is the authoritative source of truth. Never substitute an independent design, approximate the original layout, or use the current desktop implementation as a replacement design reference.
+
+Approved owner-specific typography exceptions take precedence over the corresponding original typography values only within their documented scope. Do not extend page-specific exceptions to unrelated pages without authorization.
+
+If shared component changes could affect the approved Overview, isolate the changes or use existing approved resources without modifying their rendered behavior. Every future UI-related task must verify that the frozen Overview remains visually unchanged. Passing automated tests does not constitute owner visual approval. Only the project owner can approve new visual baselines or intentional design deviations.
+
+## END OF APPROVED UI BASELINE RULE
