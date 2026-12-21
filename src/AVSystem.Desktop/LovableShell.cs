@@ -431,6 +431,10 @@ public sealed class LovableShell : Grid
     {
         if (vm!.Demo != null && vm.Administration != null && vm.CurrentPageKey is ("users" or "settings" or "devices"))
             return V(new AVSystem.Desktop.Views.DemoAdministrationView(vm.Administration, vm.Devices, vm.CurrentPageKey, key => vm.NavigateCommand.Execute(key)));
+        // Events has one approved visual implementation. Demo uses the same static catalog
+        // through the production EventsView; only the provider is fictional/gated.
+        if (vm!.Demo != null && vm.CurrentPageKey == "events" && vm.Events != null)
+            return V(new AVSystem.Desktop.Views.EventsView(vm.Events));
         // Demo changes the data provider and capabilities, not the approved visual component.
         // Overview therefore uses this shared LovableShell dashboard in both modes.
         if (vm!.Demo != null && vm.CurrentPageKey is ("events" or "agenda" or "presentations" or "speakers" or "av-operator" or "audit"))
