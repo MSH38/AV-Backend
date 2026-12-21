@@ -1,13 +1,13 @@
 ﻿[
     {
         "test":  "Overview startup and Demo disclosure",
-        "passed":  true,
-        "details":  "Observed state transition"
+        "passed":  false,
+        "details":  "Text containing \u0027Egypt Innovation Summit 2026\u0027 not found"
     },
     {
         "test":  "Approved shell has no extra AV Operator navigation or Demo tab",
-        "passed":  true,
-        "details":  "Observed state transition"
+        "passed":  false,
+        "details":  "You cannot call a method on a null-valued expression."
     },
     {
         "test":  "Lovable reference speaker data is rendered",
@@ -21,18 +21,18 @@
     },
     {
         "test":  "Events search filters the table data",
-        "passed":  true,
-        "details":  "Observed state transition"
+        "passed":  false,
+        "details":  "Editable control not found: Event search"
     },
     {
         "test":  "Event detail tabs render their selected workspace",
-        "passed":  true,
-        "details":  "Observed state transition"
+        "passed":  false,
+        "details":  "No static event row was available to open."
     },
     {
         "test":  "Dialogs open and close through actual controls",
-        "passed":  true,
-        "details":  "Observed state transition"
+        "passed":  false,
+        "details":  "Button not found: Notifications"
     },
     {
         "test":  "Sidebar collapse state changes",
