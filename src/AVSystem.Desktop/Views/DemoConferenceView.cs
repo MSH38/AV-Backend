@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using AVSystem.Core.Events;
 
@@ -16,11 +17,22 @@ public sealed class DemoConferenceView : StackPanel
     { this.model = model; this.tab = initialTab; this.navigate = navigate; Margin = new(0, 0, 0, 20); Loaded += async (_, _) => { if (!loaded) { loaded = true; await model.LoadAsync(); Render(); } }; }
     private void Render()
     {
-        Children.Clear(); if (model.Catalog is null) { Children.Add(EventsDesign.Text("Loading demo catalog…", 16, 700)); return; }
-        var header = new DockPanel(); var reset = EventsDesign.Button("Reset demo data", async () => { await model.ResetAsync(); Render(); }, "outline", "refresh-cw"); DockPanel.SetDock(reset, Dock.Right); header.Children.Add(reset); header.Children.Add(EventsDesign.Stack(EventsDesign.Text("Conference operations demo", 25, 800), EventsDesign.Gap(EventsDesign.Text("A complete fictional workflow backed by the gated static Events provider. Local changes persist on this computer only.", 12, 400, EventsDesign.Muted), 5))); Children.Add(header);
-        var banner = EventsDesign.Text("DEMO / TEST DATA  ·  Fictional catalog  ·  Simulated devices only  ·  No real API, transfer, telemetry or backend operation", 11, 700, "#7A4D00"); banner.TextWrapping = TextWrapping.Wrap; Children.Add(new Border { Background = EventsDesign.B("#FFF5D8"), BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(6), Padding = new(13), Margin = new(0, 15, 0, 12), Child = banner });
-        var tabs = new WrapPanel(); foreach (var item in new[] { ("overview", "Overview"), ("events", "Events & agenda"), ("speakers", "Speakers"), ("presentations", "Presentations"), ("audit", "Activity log") }) { var b = EventsDesign.Button(item.Item2, () => { tab = item.Item1; Render(); return Task.CompletedTask; }, tab == item.Item1 ? "primary" : "outline"); b.Margin = new(0, 0, 8, 8); tabs.Children.Add(b); } Children.Add(tabs);
-        Children.Add(tab switch { "events" => Events(), "speakers" => Speakers(), "presentations" => Presentations(), "av-operator" => Operator(), "audit" => Activity(), _ => Overview() });
+        Children.Clear();
+        if (model.Catalog is null) { Children.Add(EventsDesign.Text("Loading demo catalog…", 16, 700)); return; }
+        var page = tab switch { "events" => Events(), "agenda" => Agenda(), "speakers" => Speakers(), "presentations" => Presentations(), "av-operator" => Operator(), "audit" => Activity(), _ => Overview() };
+        Children.Add(Heading(tab));
+        Children.Add(EventsDesign.Gap(EventsDesign.Text("DEMO / TEST DATA · Fictional catalog · Simulated devices only", 10, 650, "#7A4D00"), 16));
+        if (page is FrameworkElement element) Children.Add(EventsDesign.Gap(element, 22));
+        else Children.Add(page);
+    }
+    private UIElement Heading(string key)
+    {
+        var title = key switch { "events" => "Events", "agenda" => "Agenda", "speakers" => "Speakers", "presentations" => "Presentations", "audit" => "Audit Log", "av-operator" => "Live Control", _ => "Overview" };
+        var description = key switch { "events" => "Search and open an event from the AV System API.", "agenda" => "The latest synchronized agenda will appear here.", "speakers" => "Speakers and their assigned agenda sessions will appear here.", "presentations" => "Presentation versions and local file availability will appear here.", "audit" => "Local audit events waiting for cloud submission will appear here.", _ => "Your live event, devices, and operations — at a glance." };
+        var titleBlock = EventsDesign.Stack(EventsDesign.Text(title, 25, 800), EventsDesign.Gap(EventsDesign.Text(description, 12, 400, EventsDesign.Muted), 5));
+        var reset = EventsDesign.Button("Reset demo data", async () => { await model.ResetAsync(); Render(); }, "outline", "refresh-cw");
+        var head = new DockPanel(); DockPanel.SetDock(reset, Dock.Right); head.Children.Add(reset); head.Children.Add(titleBlock);
+        return head;
     }
     private UIElement Overview()
     {
@@ -35,9 +47,36 @@ public sealed class DemoConferenceView : StackPanel
         var eventCards = new WrapPanel(); foreach (var item in model.AvailableEvents) { var selected = item.Id == ev.Id; var open = EventsDesign.Button(selected ? "Selected" : "Open event", async () => { await model.SelectEventAsync(item.Id); Render(); }, selected ? "primary" : "outline"); var card = EventsDesign.Stack(EventsDesign.Text(item.Name, 13, 750), EventsDesign.Gap(EventsDesign.Text($"{item.DateRange} · {item.Location} · {item.Status}", 10, 400, EventsDesign.Muted), 4), EventsDesign.Gap(EventsDesign.Text($"{item.Days.Length} days · {item.Halls.Length} halls · {item.Talks.Length} lectures", 10, 500, EventsDesign.Muted), 8), open); eventCards.Children.Add(new Border { Width = 330, Margin = new(0, 0, 12, 12), Padding = new(14), Background = Brushes.White, BorderBrush = EventsDesign.B(selected ? EventsDesign.Primary : EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(7), Child = card }); }
         return EventsDesign.Stack(EventsDesign.Panel("Conference selection", eventCards), EventsDesign.Gap(EventsDesign.Panel("Event overview", EventsDesign.Stack(EventsDesign.Text($"{ev.Name} · {ev.DateRange} · {ev.Location}", 16, 750), EventsDesign.Gap(EventsDesign.Text($"{ev.Days.Length} days · {ev.Halls.Length} halls · {ev.Sessions.Length} sessions · {ev.Talks.Length} lectures", 12, 400, EventsDesign.Muted), 4), EventsDesign.Gap(controls, 12))), 12), EventsDesign.Gap(EventsDesign.Panel("Agenda · lectures", rows), 12));
     }
+    private UIElement Agenda()
+    {
+        var ev = model.Catalog;
+        var search = new TextBox { MinWidth = 260, Height = 36, Padding = new(11, 8, 11, 8), FontFamily = EventsDesign.Font(400), FontSize = 12, BorderBrush = EventsDesign.B(EventsDesign.Line) };
+        search.TextChanged += (_, _) => { };
+        var toolbar = new WrapPanel { Children = { search, EventsDesign.Button("Snapshot", () => Task.CompletedTask, "outline", "calendar") } };
+        var rows = new StackPanel();
+        foreach (var day in ev.Days)
+        {
+            rows.Children.Add(EventsDesign.Gap(EventsDesign.Text($"Day {day.Number} · {day.Date:dd MMM yyyy}", 13, 750), 8));
+            foreach (var talk in ev.Talks.Where(t => ev.Sessions.Single(s => s.Id == t.SessionId).DayId == day.Id)) rows.Children.Add(Row(talk, ev.Sessions.Single(s => s.Id == talk.SessionId)));
+        }
+        return EventsDesign.Stack(toolbar, EventsDesign.Gap(EventsDesign.Panel("Agenda", rows), 16));
+    }
     private UIElement Speakers()
     {
-        var wrap = new WrapPanel(); foreach (var speaker in model.Catalog.Speakers) { var talks = model.Catalog.Talks.Count(t => t.SpeakerIds.Contains(speaker.Id)); var initials = string.Concat(speaker.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => x[0])); var avatar = new Border { Width = 48, Height = 48, CornerRadius = new(24), Background = EventsDesign.B(EventsDesign.Accent), Child = new TextBlock { Text = initials, Foreground = EventsDesign.B(EventsDesign.Primary), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } }; var body = EventsDesign.Stack(EventsDesign.Text(speaker.Name, 13, 750), EventsDesign.Gap(EventsDesign.Text($"{speaker.Title ?? "Conference speaker"} · {speaker.Affiliation ?? "Fictional affiliation"}", 10, 400, EventsDesign.Muted), 3), EventsDesign.Gap(EventsDesign.Text($"{speaker.Specialty ?? "Cross-disciplinary research"} · {talks} lectures · placeholder photo", 10, 400, EventsDesign.Muted), 3)); wrap.Children.Add(new Border { Width = 330, Margin = new(0, 0, 12, 12), Padding = new(14), Background = Brushes.White, BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(7), Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { avatar, new Border { Width = 12 }, body } } }); } return EventsDesign.Panel("Speaker profiles · fictional metadata", wrap);
+        var search = new TextBox { MinWidth = 260, Height = 36, Padding = new(11, 8, 11, 8), FontFamily = EventsDesign.Font(400), FontSize = 12, BorderBrush = EventsDesign.B(EventsDesign.Line) };
+        var cards = new UniformGrid { Columns = 3 };
+        foreach (var speaker in model.Catalog.Speakers)
+        {
+            var talks = model.Catalog.Talks.Where(t => t.SpeakerIds.Contains(speaker.Id)).ToArray();
+            var initials = string.Concat(speaker.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => x[0]));
+            var avatar = new Border { Width = 48, Height = 48, CornerRadius = new(24), Background = EventsDesign.B(EventsDesign.Accent), Child = new TextBlock { Text = initials, Foreground = EventsDesign.B(EventsDesign.Primary), FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+            var content = EventsDesign.Stack(EventsDesign.Badge("Confirmed"), EventsDesign.Gap(new StackPanel { Orientation = Orientation.Horizontal, Children = { avatar, new Border { Width = 12 }, EventsDesign.Stack(EventsDesign.Text(speaker.Name, 13, 750), EventsDesign.Text(speaker.Title ?? "Conference speaker", 10, 400, EventsDesign.Muted)) } }, 12));
+            foreach (var talk in talks.Take(2)) content.Children.Add(EventsDesign.Gap(EventsDesign.Text(talk.Title, 11, 600), 10));
+            content.Children.Add(EventsDesign.Gap(EventsDesign.Text($"{talks.Length} talks · Fictional demo data", 10, 400, EventsDesign.Muted), 8));
+            content.Children.Add(EventsDesign.Gap(EventsDesign.Button("Select speaker", () => Task.CompletedTask, "outline"), 12));
+            cards.Children.Add(new Border { Margin = new(0, 0, 18, 18), Padding = new(16), Background = Brushes.White, BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(8), Child = content });
+        }
+        return EventsDesign.Stack(new WrapPanel { Children = { search } }, EventsDesign.Gap(cards, 16));
     }
     private UIElement Presentations()
     {

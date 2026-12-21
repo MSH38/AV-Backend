@@ -29,14 +29,12 @@ public sealed class DemoOperationsView : StackPanel
         DockPanel.SetDock(reset, Dock.Right); head.Children.Add(reset);
         head.Children.Add(EventsDesign.Stack(EventsDesign.Text(Title(), 25, 800), EventsDesign.Gap(EventsDesign.Text("Local demonstration state only. No backend, transfer, telemetry, or production operation is attempted.", 12, 400, EventsDesign.Muted), 5)));
         Children.Add(head);
-        var banner = EventsDesign.Text("DEMO / TEST DATA  ·  Operational preview  ·  Simulated devices only", 11, 700, "#7A4D00");
-        banner.TextWrapping = TextWrapping.Wrap;
-        Children.Add(new Border { Background = EventsDesign.B("#FFF5D8"), BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(6), Padding = new(13), Margin = new(0, 15, 0, 12), Child = banner });
-        var tabs = new WrapPanel();
-        foreach (var item in new[] { ("live-control", "Live Control"), ("synchronization", "Synchronization"), ("readiness", "Readiness"), ("recovery", "Recovery") })
-        { var button = EventsDesign.Button(item.Item2, () => { page = item.Item1; Render(); return Task.CompletedTask; }, page == item.Item1 ? "primary" : "outline"); button.Margin = new(0, 0, 8, 8); tabs.Children.Add(button); }
-        Children.Add(tabs);
-        Children.Add(page switch { "synchronization" => Synchronization(), "readiness" => Readiness(), "recovery" => Recovery(), _ => LiveControl() });
+        var disclosure = EventsDesign.Text("DEMO / TEST DATA · Simulated devices only", 10, 650, "#7A4D00");
+        disclosure.Margin = new(0, 16, 0, 0);
+        Children.Add(disclosure);
+        var content = page switch { "synchronization" => Synchronization(), "readiness" => Readiness(), "recovery" => Recovery(), _ => LiveControl() };
+        if (content is FrameworkElement element) Children.Add(EventsDesign.Gap(element, 18));
+        else Children.Add(content);
     }
 
     private string Title() => page switch { "synchronization" => "Synchronization", "readiness" => "Readiness", "recovery" => "Recovery", _ => "Live Control" };
