@@ -60,3 +60,9 @@ Builds, navigation checks, accessibility checks, and passing automation alone do
 ## UI and Backend Separation
 
 Preserve business logic, persistence, security boundaries, and existing operational services independently of the visual layer. If a completed service has no approved Lovable control, preserve the service and report the accessibility conflict instead of adding an unapproved visible interface.
+
+## LOVABLE-FIRST DESIGN CONTRACT — NON-NEGOTIABLE
+
+`D:\Workshop\AV-System\Forntend-lovable` is the single authoritative source for every desktop visual and interaction decision. Before any UI change—feature, bug fix, backend integration, Demo Mode change, refactor, navigation, dialog, control, or styling adjustment—the corresponding Lovable route, imported shared components, global styles/design tokens, and rendered interface must be inspected. Existing WPF code, prior desktop screenshots, and agent preferences are not design references.
+
+Reproduce the original Lovable component hierarchy and computed layout values rather than approximating or preserving a contradictory WPF design. Do not modify Lovable without explicit authorization. Backend implementation does not authorize visible UI changes; if no approved Lovable interface exists, keep the service available through its existing boundaries and request approval before adding a control. Mandatory security controls and Demo disclosures remain enforced, with unavoidable visual exceptions documented for owner approval. Every UI task must include direct rendered comparison evidence; passing builds or automated tests alone is not visual acceptance.

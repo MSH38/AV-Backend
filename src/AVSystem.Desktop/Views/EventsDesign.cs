@@ -118,7 +118,7 @@ internal static class EventsDesign
         grid.Columns.Clear();
         var columns = new (string Name, Func<CatalogEvent, UIElement> Content)[] {
             ("Event", e => Stack(Text(e.Name,11,700), Gap(Text(e.Id,10,400,Muted),5))),
-            ("Date & venue", e => Stack(Text(e.DateRange,11),Gap(Text(e.Location,10,400,Muted),5))),
+            ("Date & venue", e => Stack(Text(e.Duration == 1 ? $"{e.StartDate:dd MMM yyyy}" : $"{e.StartDate:dd MMM yyyy} – {e.EndDate:dd MMM yyyy}",11),Gap(Text(e.Location,10,400,Muted),5))),
             ("Hall setup", e => Stack(Text(string.Join(", ",e.Halls.Select(h=>h.Name)),11),Gap(Text($"{e.Duration} days · {e.SessionCount} sessions",10,400,Muted),5))),
             ("Lifecycle", e => Badge(e.Status)), ("Files", e=>Text($"{e.Talks.Sum(t=>t.Presentations.Length)} presentations",11)),
             ("Health", _ => Badge("Unavailable",false)), ("",e=>{var b=Button("Open",()=>open(e),"ghost","arrow");AutomationProperties.SetName(b,"Open "+e.Id);return b;}) };

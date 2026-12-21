@@ -29,13 +29,13 @@ public sealed class StaticEventCatalogProvider : IEventCatalogProvider
             "The Nile Ritz-Carlton, Cairo", ["Grand Ballroom", "Hall B", "Hall C"],
             ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"],
             ["Session 01 · Opening keynotes"],
-            ["The Future of Digital Transformation in Egypt", "Building Resilient, Future-Ready Organizations", "AI in Action: From Strategy to Impact", "The Human Side of Innovation", "Connecting Ideas, Creating Opportunity"], false),
+            ["The Future of Digital Transformation in Egypt", "Building Resilient, Future-Ready Organizations", "AI in Action: From Strategy to Impact", "The Human Side of Innovation", "Connecting Ideas, Creating Opportunity"], false) with { Status = "Live" },
         Build("EVT-2026-043", "Healthcare Leaders Forum", new(2026, 11, 27), 1, "Cairo International Convention Centre", ["Hall B"],
-            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Healthcare leadership"], ["Connected care leadership"], false),
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Healthcare leadership"], ["Connected care leadership"], false) with { Status = "Preparing" },
         Build("EVT-2026-044", "MENA Technology Roundtable", new(2026, 11, 30), 1, "Four Seasons, Nile Plaza", ["Unassigned"],
-            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Technology roundtable"], ["MENA technology outlook"], false),
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Technology roundtable"], ["MENA technology outlook"], false) with { Status = "Draft" },
         Build("EVT-2026-039", "Sustainable Cities Conference", new(2026, 11, 22), 1, "New Administrative Capital", ["Hall C"],
-            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Sustainable cities"], ["Building sustainable cities"], false)
+            ["Dr. Ahmed Hassan", "Sarah Mitchell", "Omar El-Sayed", "Dr. Layla Mahmoud", "James Wilson"], ["Sustainable cities"], ["Building sustainable cities"], false) with { Status = "Completed" }
     ];
 
     private static ImmutableArray<CatalogEvent> CreateEvents() => [

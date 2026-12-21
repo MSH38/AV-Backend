@@ -46,7 +46,29 @@ public sealed class DemoConferenceView : StackPanel
     private UIElement Events()
     {
         var ev = model.Catalog; var controls = new WrapPanel(); var day = new ComboBox { ItemsSource = new[] { "All days" }.Concat(ev.Days.Select(d => $"Day {d.Number} · {d.Date:dd MMM}")), SelectedIndex = 0, MinWidth = 180 }; EventsDesign.StyleCombo(day); var hall = new ComboBox { ItemsSource = new[] { "All halls" }.Concat(ev.Halls.Select(h => h.Name)), SelectedIndex = 0, MinWidth = 180 }; EventsDesign.StyleCombo(hall); controls.Children.Add(day); controls.Children.Add(hall); var rows = new StackPanel(); void RefreshRows() { rows.Children.Clear(); var dayIndex = day.SelectedIndex - 1; var hallName = hall.SelectedIndex == 0 ? null : hall.SelectedItem?.ToString(); foreach (var talk in ev.Talks) { var session = ev.Sessions.Single(s => s.Id == talk.SessionId); var dayMatch = dayIndex < 0 || session.DayId == ev.Days[dayIndex].Id; var hallMatch = hallName == null || session.HallId == ev.Halls.Single(h => h.Name == hallName).Id; if (dayMatch && hallMatch) rows.Children.Add(Row(talk, session)); } } day.SelectionChanged += (_, _) => RefreshRows(); hall.SelectionChanged += (_, _) => RefreshRows(); RefreshRows();
-        var eventCards = new WrapPanel(); foreach (var item in model.AvailableEvents) { var selected = item.Id == ev.Id; var open = EventsDesign.Button(selected ? "Selected" : "Open event", async () => { await model.SelectEventAsync(item.Id); Render(); }, selected ? "primary" : "outline"); var card = EventsDesign.Stack(EventsDesign.Text(item.Name, 13, 750), EventsDesign.Gap(EventsDesign.Text($"{item.DateRange} · {item.Location} · {item.Status}", 10, 400, EventsDesign.Muted), 4), EventsDesign.Gap(EventsDesign.Text($"{item.Days.Length} days · {item.Halls.Length} halls · {item.Talks.Length} lectures", 10, 500, EventsDesign.Muted), 8), open); eventCards.Children.Add(new Border { Width = 330, Margin = new(0, 0, 12, 12), Padding = new(14), Background = Brushes.White, BorderBrush = EventsDesign.B(selected ? EventsDesign.Primary : EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(7), Child = card }); }
+        var search = new TextBox { MinWidth = 260, Height = 36, Padding = new(11, 8, 11, 8), FontFamily = EventsDesign.Font(400), FontSize = 12, BorderBrush = EventsDesign.B(EventsDesign.Line), Text = "Search by event, ID, date or venue…" };
+        var status = new ComboBox { ItemsSource = new[] { "All statuses", "Draft", "Preparing", "Ready for Event", "Live", "Completed", "Archived" }, SelectedIndex = 0, MinWidth = 220 };
+        AutomationProperties.SetName(search, "Search events");
+        AutomationProperties.SetName(status, "Event status filter");
+        EventsDesign.StyleCombo(status);
+        var source = new System.Windows.Data.ListCollectionView(model.AvailableEvents.ToList());
+        bool Matches(object item)
+        {
+            if (item is not CatalogEvent candidate) return false;
+            var query = search.Text.Equals("Search by event, ID, date or venue…", StringComparison.OrdinalIgnoreCase) ? "" : search.Text;
+            var textMatch = string.IsNullOrWhiteSpace(query) || $"{candidate.Name} {candidate.Id} {candidate.DateRange} {candidate.Location}".Contains(query, StringComparison.OrdinalIgnoreCase);
+            var statusMatch = status.SelectedIndex == 0 || string.Equals(candidate.Status, status.SelectedItem?.ToString(), StringComparison.OrdinalIgnoreCase);
+            return textMatch && statusMatch;
+        }
+        source.Filter = Matches;
+        var count = EventsDesign.Text($"{model.AvailableEvents.Count} events", 11, 400, EventsDesign.Muted); count.HorizontalAlignment = HorizontalAlignment.Right;
+        search.GotFocus += (_, _) => { if (search.Text.StartsWith("Search by event", StringComparison.Ordinal)) search.Clear(); };
+        search.TextChanged += (_, _) => { source.Refresh(); count.Text = $"{source.Cast<object>().Count()} events"; };
+        status.SelectionChanged += (_, _) => { source.Refresh(); count.Text = $"{source.Cast<object>().Count()} events"; };
+        var table = new DataGrid { AutoGenerateColumns = false, IsReadOnly = true, CanUserAddRows = false, CanUserResizeRows = false, HeadersVisibility = DataGridHeadersVisibility.Column, MinHeight = 260, MaxHeight = 410, ItemsSource = source };
+        EventsDesign.StyleTable(table, async selected => { await model.SelectEventAsync(selected.Id); Render(); });
+        var toolbar = new WrapPanel { Children = { search, status, count } };
+        count.Margin = new(12, 9, 0, 0);
         var tabs = new WrapPanel { Margin = new(0, 0, 0, 18) };
         foreach (var name in new[] { "Summary", "Agenda", "Speakers", "Presentations", "Devices", "Readiness", "Recovery", "Audit" })
         {
@@ -66,7 +88,7 @@ public sealed class DemoConferenceView : StackPanel
             "Audit" => EventsDesign.Panel($"{ev.Name} · Audit", EventsDesign.Text("Audit records are local Demo records only.", 12)),
             _ => EventsDesign.Panel($"{ev.Name} · Summary", EventsDesign.Stack(EventsDesign.Text($"{ev.Name} · {ev.DateRange} · {ev.Location}", 16, 750), EventsDesign.Gap(EventsDesign.Text($"{ev.Days.Length} days · {ev.Halls.Length} halls · {ev.Sessions.Length} sessions · {ev.Talks.Length} lectures", 12, 400, EventsDesign.Muted), 4), EventsDesign.Gap(controls, 12)))
         };
-        return EventsDesign.Stack(EventsDesign.Panel("Conference selection", eventCards), EventsDesign.Gap(tabs, 12), detail);
+        return EventsDesign.Stack(toolbar, EventsDesign.Gap(EventsDesign.Panel("Event workspace", table), 16), EventsDesign.Gap(tabs, 16), detail);
     }
     private UIElement Agenda()
     {
