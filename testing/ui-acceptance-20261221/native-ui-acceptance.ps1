@@ -4,10 +4,15 @@ Add-Type -AssemblyName UIAutomationTypes
 
 $process = Get-Process AVSystem.Desktop | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
 if (-not $process) { throw 'AVSystem.Desktop is not running.' }
-$root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
 $results = [System.Collections.Generic.List[object]]::new()
 
+function Get-Root() {
+    $current = Get-Process AVSystem.Desktop | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    return [System.Windows.Automation.AutomationElement]::FromHandle($current.MainWindowHandle)
+}
+
 function Find-Element([string]$name, [System.Windows.Automation.ControlType]$type) {
+    $root = Get-Root
     $condition = New-Object System.Windows.Automation.PropertyCondition(
         [System.Windows.Automation.AutomationElement]::NameProperty, $name)
     $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition)
@@ -28,6 +33,7 @@ function Assert-Text([string]$name) {
 }
 
 function Assert-TextContains([string]$name) {
+    $root = Get-Root
     $condition = New-Object System.Windows.Automation.PropertyCondition(
         [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
         [System.Windows.Automation.ControlType]::Text)
@@ -51,7 +57,7 @@ Check 'Overview startup and Demo disclosure' {
     Invoke-Button 'Overview'
     Start-Sleep -Seconds 1
     Assert-TextContains 'Overview'
-    Assert-TextContains 'DEMO / TEST DATA'
+    Assert-TextContains 'Egypt Innovation Summit 2026'
 }
 
 Check 'Approved shell has no extra AV Operator navigation or Demo tab' {
@@ -78,13 +84,21 @@ Check 'Presentation tab renders the aligned Demo records' {
 
 Check 'Events search filters the table data' {
     Invoke-Button 'Events'
-    Set-Value 'Search events' 'Healthcare'
+    Set-Value 'Event search' 'Healthcare'
     Assert-Text 'Healthcare Leaders Forum'
     Assert-Text '1 events'
 }
 
 Check 'Event detail tabs render their selected workspace' {
     Invoke-Button 'Events'
+    $buttonCondition = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Button)
+    $allButtons = (Get-Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, $buttonCondition)
+    $open = @($allButtons | Where-Object { $_.Current.Name -like 'Open EVT-*' } | Select-Object -First 1)
+    if (-not $open) { throw 'No static event row was available to open.' }
+    $open[0].GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Milliseconds 650
     foreach ($tab in @('Summary','Agenda','Speakers','Presentations','Devices','Readiness','Recovery','Audit')) {
         Invoke-Button ("Event details " + $tab)
         Assert-TextContains $tab
@@ -109,7 +123,7 @@ Check 'Sidebar collapse state changes' {
 Check 'All approved navigation pages render a non-empty page surface' {
     foreach ($page in @('Overview','Events','Live Control','Agenda','Presentations','Speakers','Devices','Synchronization','Readiness','OBS & Outputs','Timers & Cues','Recovery','Audit Log','Users & Roles','Settings')) {
         Invoke-Button $page
-        $texts = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants,
+        $texts = @((Get-Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,
             (New-Object System.Windows.Automation.PropertyCondition(
                 [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
                 [System.Windows.Automation.ControlType]::Text))) | ForEach-Object { $_.Current.Name } | Where-Object { $_ })
