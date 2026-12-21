@@ -177,11 +177,11 @@ public sealed class LovableShell : Grid
     }
     private static FrameworkElement Avatar(string initials, double size = 48, int weight = 750, string? color = null, string? bg = null, double? fontSize = null)
     { var text = T(initials, fontSize ?? 17, color ?? Primary, weight); text.HorizontalAlignment = HorizontalAlignment.Center; text.RenderTransform = null; return new Border { Width = size, Height = size, CornerRadius = new(size / 2), Background = B(bg ?? Accent), Child = text, VerticalAlignment = VerticalAlignment.Center }; }
-    private static Border Pill(string text, string tone = "success", bool dot = true)
+    private static Border Pill(string text, string tone = "success", bool dot = true, double fontSize = 10)
     {
         var (fg, bg) = tone switch { "live" => (Live, LiveSoft), "warning" => (Warning, WarningSoft), "teal" => (Primary, Accent), "critical" => ("#D03739", "#FFECE9"), _ => (Success, SuccessSoft) };
         var content = H(5); if (dot) content.Children.Add(new Ellipse { Width = 5, Height = 5, Fill = B(fg), VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 5, 0) });
-        content.Children.Add(T(text, 10, fg, 650, 16));
+        content.Children.Add(T(text, fontSize, fg, 650, fontSize * 1.6));
         return new Border { Background = B(bg), CornerRadius = new(4), Padding = new(7, 3, 7, 3), Child = content, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
     }
     private static Style ButtonStyle()
@@ -419,13 +419,13 @@ public sealed class LovableShell : Grid
         layers.Children.Add(new Border { Child = child, Background = B(bg), BorderBrush = B(color), BorderThickness = border ?? new Thickness(1), CornerRadius = new(radius) });
         return new Border { Child = layers, VerticalAlignment = VerticalAlignment.Stretch };
     }
-    private UIElement PanelHeading(string title, string icon, UIElement action, bool timer = false, bool live = false)
+    private UIElement PanelHeading(string title, string icon, UIElement action, bool timer = false, bool live = false, double headingSize = 13)
     {
-        var p = Between(H(8, I(icon, 16, timer ? SideMuted : live ? Live : title == "Active alerts" ? Warning : Muted), T(title, Mobile ? 12 : 13, timer ? SideText : Fg, 750)), action);
+        var p = Between(H(8, I(icon, 16, timer ? SideMuted : live ? Live : title == "Active alerts" ? Warning : Muted), T(title, Mobile ? headingSize - 1 : headingSize, timer ? SideText : Fg, 750)), action);
         return new Border { Child = p, Padding = new(Mobile ? 12 : Compact ? 16 : 19, Mobile ? 12 : Compact ? 13 : 17, Mobile ? 12 : Compact ? 16 : 19, live ? 10 : Mobile ? 12 : Compact ? 13 : 17), BorderBrush = B(timer ? SideAccent : Line), BorderThickness = new(0, 0, 0, live ? 0 : 1) };
     }
-    private Button Link(string text, string key)
-    { var b = Btn(text, click: () => Nav(key), kind: "link", size: 10); b.Content = H(4, T(text, 10, Primary, 600), I("chevron-right", 12, Primary)); return b; }
+    private Button Link(string text, string key, double fontSize = 10)
+    { var b = Btn(text, click: () => Nav(key), kind: "link", size: fontSize); b.Content = H(4, T(text, fontSize, Primary, 600), I("chevron-right", 12, Primary)); return b; }
 
     private StackPanel BuildOverview()
     {
@@ -517,9 +517,9 @@ public sealed class LovableShell : Grid
     }
     private Border BuildDevices()
     {
-        var p = V(PanelHeading("Device health", "monitor", Link("View all", "devices")));
+        var p = V(PanelHeading("Device health", "monitor", Link("View all", "devices", 11), headingSize: 14));
         string[] names = ["Media Server", "Podium Laptop", "AV Control Laptop"], hosts = ["TECHNITE-MS01", "TECHNITE-PD01", "TECHNITE-AV01"], seen = ["Just now", "2 seconds ago", "4 seconds ago"];
-        for (int i = 0; i < 3; i++) { var icon = I(i == 0 ? "monitor" : "laptop", 16); icon.VerticalAlignment = VerticalAlignment.Top; icon.Margin = new(0, 3, 0, 0); var status = Pill(online ? "Connected" : "Offline"); status.VerticalAlignment = VerticalAlignment.Top; var content = Between(H(10, icon, V(T(names[i], 11, Fg, 750), Space(T(hosts[i] + " · v1.0.0", 9, Muted), Compact ? 3 : 5), Space(T((i == 2 ? "Verifying 1 file" : "Verified local files") + " · " + seen[i], 9, i == 2 ? Warning : Success), Compact ? 3 : 5))), status); p.Children.Add(new Border { Padding = new(Compact ? 16 : 18, Compact ? 11 : 14, Compact ? 16 : 18, Compact ? 11 : 14), Child = content, BorderBrush = B(Line), BorderThickness = new(0, 0, 0, i < 2 ? 1 : 0) }); }
+        for (int i = 0; i < 3; i++) { var icon = I(i == 0 ? "monitor" : "laptop", 16); icon.VerticalAlignment = VerticalAlignment.Top; icon.Margin = new(0, 3, 0, 0); var status = Pill(online ? "Connected" : "Offline", fontSize: 11); status.VerticalAlignment = VerticalAlignment.Top; var content = Between(H(10, icon, V(T(names[i], 12, Fg, 750), Space(T(hosts[i] + " · v1.0.0", 10, Muted), Compact ? 3 : 5), Space(T((i == 2 ? "Verifying 1 file" : "Verified local files") + " · " + seen[i], 10, i == 2 ? Warning : Success), Compact ? 3 : 5))), status); p.Children.Add(new Border { Padding = new(Compact ? 16 : 18, Compact ? 11 : 14, Compact ? 16 : 18, Compact ? 11 : 14), Child = content, BorderBrush = B(Line), BorderThickness = new(0, 0, 0, i < 2 ? 1 : 0) }); }
         return Card(p);
     }
     private Border BuildObs()
@@ -529,13 +529,13 @@ public sealed class LovableShell : Grid
         Func<AVSystem.Infrastructure.Obs.ObsSnapshot, string>[] values = [s => s.IsFresh ? "Connected" : "Unavailable / stale", s => s.Program ?? "Unknown", s => s.Preview ?? "Not available", s => s.Streaming?.ToString() ?? "Unknown", s => s.Recording?.ToString() ?? "Unknown", s => s.UpdatedAt?.ToString("HH:mm:ss") ?? "Never"];
         for (int i = 0; i < labels.Length; i++)
         {
-            var value = values[i]; var text = T(value(state), 11, Fg, 600);
+            var value = values[i]; var text = T(value(state), 12, Fg, 600);
             obsOverviewUpdates.Add(next => { var content = value(next); if (text.Text != content) text.Text = content; });
-            p.Children.Add(Space(Between(T(labels[i], 11, Muted), text), i == 0 ? 0 : 12));
+            p.Children.Add(Space(Between(T(labels[i], 12, Muted), text), i == 0 ? 0 : 12));
         }
-        p.Children.Add(Space(new Border { Padding = new(0, 12, 0, 0), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(Line), Child = Between(T("Status monitoring only", 9, Muted), Link("Details", "outputs")) }, 20));
+        p.Children.Add(Space(new Border { Padding = new(0, 12, 0, 0), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(Line), Child = Between(T("Status monitoring only", 10, Muted), Link("Details", "outputs", 11)) }, 20));
         obsOverviewBadge = new Border { Child = ObsConnectionBadge() };
-        return Card(V(PanelHeading("OBS status", "radio", obsOverviewBadge), new Border { Padding = new(BodyPad), Child = p }));
+        return Card(V(PanelHeading("OBS status", "radio", obsOverviewBadge, headingSize: 14), new Border { Padding = new(BodyPad), Child = p }));
     }
 
     private StackPanel BuildObsOutputs()
@@ -640,23 +640,23 @@ public sealed class LovableShell : Grid
     private Border BuildOutputs()
     {
         var p = V(); string[] names = ["Main Screen", "Chairperson Screen", "Podium Screen"];
-        for (int i = 0; i < 3; i++) p.Children.Add(new Border { Padding = new(0, 12, 0, 12), BorderBrush = B(Line), BorderThickness = new(0, 0, 0, i < 2 ? 1 : 0), Child = Between(H(7, I("monitor", 14), T(names[i], 11)), Pill(i == 1 ? "Unknown" : "Healthy", i == 1 ? "warning" : "success")) });
-        p.Children.Add(Space(T("Logical screen assignments · " + hall, 9, Muted), 20));
+        for (int i = 0; i < 3; i++) p.Children.Add(new Border { Padding = new(0, 12, 0, 12), BorderBrush = B(Line), BorderThickness = new(0, 0, 0, i < 2 ? 1 : 0), Child = Between(H(7, I("monitor", 14), T(names[i], 12)), Pill(i == 1 ? "Unknown" : "Healthy", i == 1 ? "warning" : "success", fontSize: 11)) });
+        p.Children.Add(Space(T("Logical screen assignments · " + hall, 10, Muted), 20));
         var more = Btn("", "ellipsis", () => Nav("outputs"), "ghost"); more.Width = 20; more.Height = 20; AutomationProperties.SetName(more, "Output details");
-        return Card(V(PanelHeading("Logical outputs", "tv", more), new Border { Padding = new(BodyPad), Child = p }));
+        return Card(V(PanelHeading("Logical outputs", "tv", more, headingSize: 14), new Border { Padding = new(BodyPad), Child = p }));
     }
     private Border BuildAlerts()
     {
-        var p = V(PanelHeading("Active alerts", "triangle-alert", Pill("2 attention required", "warning", false)));
+        var p = V(PanelHeading("Active alerts", "triangle-alert", Pill("2 attention required", "warning", false, 11), headingSize: 14));
         string[] titles = ["Presentation synchronization failed", "New agenda changes detected"], details = ["Omar El-Sayed · Checksum mismatch on AV Control Laptop", "2 updates awaiting review · Official agenda snapshot"];
-        for (int i = 0; i < 2; i++) { int row = i; var icon = I(i == 0 ? "triangle-alert" : "calendar-days", 16, i == 0 ? "#D03739" : Warning); icon.VerticalAlignment = VerticalAlignment.Top; icon.Margin = new(0, 2, 0, 0); var time = T(i == 0 ? "10:05" : "10:03", 9, Muted); time.VerticalAlignment = VerticalAlignment.Top; var content = Between(H(11, icon, V(T(titles[i], 11, Fg, 750), Space(T(details[i], 10, Muted), 4))), time); var b = Btn(titles[i], click: () => Nav(row == 0 ? "synchronization" : "agenda"), kind: "ghost"); b.Content = content; b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Height = double.NaN; b.Padding = new(18, 13, 18, 13); p.Children.Add(b); if (i == 0) p.Children.Add(Rule()); }
+        for (int i = 0; i < 2; i++) { int row = i; var icon = I(i == 0 ? "triangle-alert" : "calendar-days", 16, i == 0 ? "#D03739" : Warning); icon.VerticalAlignment = VerticalAlignment.Top; icon.Margin = new(0, 2, 0, 0); var time = T(i == 0 ? "10:05" : "10:03", 10, Muted); time.VerticalAlignment = VerticalAlignment.Top; var content = Between(H(11, icon, V(T(titles[i], 12, Fg, 750), Space(T(details[i], 11, Muted), 4))), time); var b = Btn(titles[i], click: () => Nav(row == 0 ? "synchronization" : "agenda"), kind: "ghost"); b.Content = content; b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Height = double.NaN; b.Padding = new(18, 13, 18, 13); p.Children.Add(b); if (i == 0) p.Children.Add(Rule()); }
         return Card(p);
     }
     private Border BuildActivity()
     {
-        var p = V(PanelHeading("Recent activity", "clock3", Link("View audit log", "audit")));
+        var p = V(PanelHeading("Recent activity", "clock3", Link("View audit log", "audit", 11), headingSize: 14));
         string[] descriptions = ["Mohamed Ali started presentation live · Dr. Ahmed Hassan · v3", "Mohamed Ali prepared next presentation · Sarah Mitchell · v2", "System synchronization completed · Podium Laptop · 24 files"], times = ["10:00:00", "09:58:42", "09:55:18"];
-        for (int i = 0; i < 3; i++) { var text = T("", 10, Fg, line: 16); var actor = i == 2 ? "System" : "Mohamed Ali"; text.Inlines.Add(new Run(actor) { FontFamily = Font(700) }); var rest = descriptions[i][actor.Length..]; var split = rest.IndexOf(" · ", StringComparison.Ordinal); text.Inlines.Add(new Run(split < 0 ? rest : rest[..split])); if (split >= 0) text.Inlines.Add(new Run(rest[split..]) { Foreground = B(Muted) }); var dot = new Ellipse { Width = 7, Height = 7, Fill = B(Primary), VerticalAlignment = VerticalAlignment.Top, Margin = new(0, 5, 0, 0) }; p.Children.Add(new Border { Padding = new(18, 12, 18, 12), Child = H(12, dot, V(text, T(times[i] + " · Media Server", 9, Muted, line: 19.5))) }); }
+        for (int i = 0; i < 3; i++) { var text = T("", 11, Fg, line: 17.6); var actor = i == 2 ? "System" : "Mohamed Ali"; text.Inlines.Add(new Run(actor) { FontFamily = Font(700) }); var rest = descriptions[i][actor.Length..]; var split = rest.IndexOf(" · ", StringComparison.Ordinal); text.Inlines.Add(new Run(split < 0 ? rest : rest[..split])); if (split >= 0) text.Inlines.Add(new Run(rest[split..]) { Foreground = B(Muted) }); var dot = new Ellipse { Width = 7, Height = 7, Fill = B(Primary), VerticalAlignment = VerticalAlignment.Top, Margin = new(0, 5, 0, 0) }; p.Children.Add(new Border { Padding = new(18, 12, 18, 12), Child = H(12, dot, V(text, T(times[i] + " · Media Server", 10, Muted, line: 15))) }); }
         return Card(p);
     }
     private static IEnumerable<T> Descendants<T>(DependencyObject? root) where T : DependencyObject
