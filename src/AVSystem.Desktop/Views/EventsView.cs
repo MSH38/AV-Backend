@@ -35,8 +35,7 @@ public sealed class EventsView : StackPanel
         var headingContent = EventsDesign.Stack(title, EventsDesign.Gap(headingDescription, 5));
         DockPanel.SetDock(headingContent, Dock.Left); heading.Children.Add(headingContent);
         heading.LastChildFill = false;
-        var create = EventsDesign.Button("Create event", () => ShowCreateDialog(), "primary", "plus");
-        DockPanel.SetDock(create, Dock.Right); heading.Children.Add(create); catalog.Children.Add(heading);
+        catalog.Children.Add(heading);
         Loaded += (_, _) => { title.FontSize = (Window.GetWindow(this)?.ActualWidth ?? 1360) <= 720 ? 21 : 25; title.LineHeight = title.FontSize * 1.35; heading.Margin = new(0, 0, 0, Compact ? 17 : 23); };
         var notice = EventsDesign.Text(model == null ? "Static Events test mode is disabled. No event service connected." : EventCatalogWorkspace.SafetyNotice, 11, 400, "#A36F00"); notice.TextWrapping = TextWrapping.Wrap;
         Children.Add(new Border { Background = EventsDesign.B("#FFF5D8"), BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(6), Padding = new(12), Margin = new(0, 16, 0, 8), Child = notice });
@@ -49,9 +48,9 @@ public sealed class EventsView : StackPanel
         search.TextChanged += (_, _) => hint.Visibility = search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searchWrap = new Border { Width = 260, MinWidth = 180, HorizontalAlignment = HorizontalAlignment.Left, Background = Brushes.White, BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1), CornerRadius = new(6), Padding = new(11, 0, 11, 0), Child = searchContent, Margin = new(0, 0, 10, 0) };
         search.ToolTip = "Search by event name or ID";
-        var filters = new StackPanel { Margin = new(0, 0, 0, 18) }; filters.Children.Add(searchWrap);
-        EventsDesign.StyleCombo(status); status.HorizontalAlignment = HorizontalAlignment.Stretch; status.Margin = new(0, 10, 0, 0); filters.Children.Add(status);
-        var count = EventsDesign.Text("", 12, 400, EventsDesign.Muted); count.HorizontalAlignment = HorizontalAlignment.Right; count.Margin = new(0, 10, 0, 0); filters.Children.Add(count); catalog.Children.Add(filters);
+        var filters = new DockPanel { Margin = new(0, 0, 0, 18) }; filters.Children.Add(searchWrap);
+        EventsDesign.StyleCombo(status); status.Width = 114; status.HorizontalAlignment = HorizontalAlignment.Left; status.Margin = new(10, 0, 0, 0); DockPanel.SetDock(status, Dock.Left); filters.Children.Add(status);
+        var count = EventsDesign.Text("", 12, 400, EventsDesign.Muted); count.HorizontalAlignment = HorizontalAlignment.Right; DockPanel.SetDock(count, Dock.Right); filters.Children.Add(count); catalog.Children.Add(filters);
         model.PropertyChanged += UpdateCount;
         void UpdateCount(object? sender, PropertyChangedEventArgs args) => count.Text = $"{model.Events.Count} events";
         Unloaded += (_, _) => model.PropertyChanged -= UpdateCount;
@@ -70,23 +69,6 @@ public sealed class EventsView : StackPanel
         Unloaded += (_, _) => model.PropertyChanged -= Changed;
         search.TextChanged += async (_, _) => await Query();
     }
-    private Task ShowCreateDialog()
-    {
-        var dialog = new Window { Title = "Create event", Width = 440, Height = 330, WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            ResizeMode = ResizeMode.NoResize, Owner = Window.GetWindow(this), Background = Brushes.White, ShowInTaskbar = false };
-        var body = new StackPanel { Margin = new Thickness(24) };
-        body.Children.Add(EventsDesign.Text("Create event", 18, 750));
-        body.Children.Add(EventsDesign.Gap(EventsDesign.Text("New events start in Draft and must pass preparation before becoming ready.", 12, 400, EventsDesign.Muted), 6));
-        var title = new TextBox { Height = 36, Margin = new Thickness(0, 18, 0, 10), Padding = new Thickness(10), ToolTip = "Event title" }; AutomationProperties.SetName(title, "Event title"); body.Children.Add(title);
-        var date = new TextBox { Height = 36, Margin = new Thickness(0, 0, 0, 10), Padding = new Thickness(10), ToolTip = "Date" }; AutomationProperties.SetName(date, "Date"); body.Children.Add(date);
-        var venue = new TextBox { Height = 36, Margin = new Thickness(0, 0, 0, 18), Padding = new Thickness(10), ToolTip = "Venue" }; AutomationProperties.SetName(venue, "Venue"); body.Children.Add(venue);
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var cancel = EventsDesign.Button("Cancel", () => { dialog.DialogResult = false; return Task.CompletedTask; }, "outline");
-        var create = EventsDesign.Button("Create draft event", () => { MessageBox.Show("Creating events is unavailable in static Demo Mode. No production event was created.", "Demo Mode", MessageBoxButton.OK, MessageBoxImage.Information); dialog.DialogResult = false; return Task.CompletedTask; }, "primary");
-        actions.Children.Add(cancel); actions.Children.Add(create); body.Children.Add(actions); dialog.Content = body; dialog.ShowDialog();
-        return Task.CompletedTask;
-    }
-
     private async Task Query()
     {
         if (model == null) return;

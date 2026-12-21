@@ -109,3 +109,12 @@ Approved owner-specific typography exceptions take precedence over the correspon
 If shared component changes could affect the approved Overview, isolate the changes or use existing approved resources without modifying their rendered behavior. Every future UI-related task must verify that the frozen Overview remains visually unchanged. Passing automated tests does not constitute owner visual approval. Only the project owner can approve new visual baselines or intentional design deviations.
 
 ## END OF APPROVED UI BASELINE RULE
+
+## OWNER-AUTHORIZED EVENTS EXCEPTIONS
+
+The project owner explicitly authorized two Events-page exceptions to the Lovable reference:
+
+1. Keep the Events search input and status filter on one compact horizontal row, with the event count right-aligned. This exception overrides the current Lovable Events toolbar wrapping behavior only on the native Events listing.
+2. Remove the native Events `Create event` button and Create Event dialog from the accessible desktop interface. Official event creation remains owned by the main Technite website; preserve the underlying event provider and operating services.
+
+These exceptions apply only to the Events listing and do not authorize changes to the Overview, shared shell, typography, other pages, or the Lovable frontend.
