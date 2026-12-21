@@ -87,3 +87,7 @@ If the project owner rejects a visual implementation, its visual acceptance stat
 ## TYPOGRAPHY REFERENCE RULE
 
 All typography decisions must be derived directly from the original Lovable frontend. Before modifying any text style, inspect the corresponding computed frontend font family, font size, font weight, line height, letter spacing, and text color. Verify the actual resolved native font and rendering quality. Never apply arbitrary global font-size, font-weight, or font-family changes. Approved typography must be preserved during all future backend and UI development.
+
+### OWNER-APPROVED WEIGHT EXCEPTION
+
+The project owner explicitly approved the readability adjustment for the Overview and shared shell typography: regular 400 targets 450, medium 500 targets 550, navigation 550 targets 600, and semibold 600 targets 650. Panel headings at 750, page titles at 800, and existing bold weights remain unchanged. The exact 450 face is unavailable in the bundled Manrope assets, so the shared typography resolver uses the nearest compatible bundled Manrope 500 face. This exception does not authorize any other independent visual change.

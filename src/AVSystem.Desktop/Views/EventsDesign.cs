@@ -19,7 +19,17 @@ internal static class EventsDesign
     internal static Brush B(string color) => (Brush)new BrushConverter().ConvertFromString(color)!;
     internal static FontFamily Font(int weight)
     {
-        var family = weight switch
+        // Shared owner-approved readability exception. The requested 450 face is not
+        // bundled; Manrope 500 is the nearest available compatible face.
+        var resolvedWeight = weight switch
+        {
+            400 => 500,
+            500 => 550,
+            550 => 600,
+            600 => 650,
+            _ => weight
+        };
+        var family = resolvedWeight switch
         {
             500 => "Manrope 500 Medium",
             600 => "Manrope 600 SemiBold",

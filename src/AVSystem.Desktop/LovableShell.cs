@@ -121,7 +121,18 @@ public sealed class LovableShell : Grid
     private static SolidColorBrush B(string hex) => (SolidColorBrush)new BrushConverter().ConvertFromString(hex)!;
     private static FontFamily Font(int weight)
     {
-        var family = weight switch
+        // Owner-approved readability exception for the shared Lovable typography map:
+        // 400 -> requested 450 (nearest bundled face 500), 500 -> 550,
+        // 550 -> 600, and 600 -> 650. 700/750/800 remain unchanged.
+        var resolvedWeight = weight switch
+        {
+            400 => 500,
+            500 => 550,
+            550 => 600,
+            600 => 650,
+            _ => weight
+        };
+        var family = resolvedWeight switch
         {
             500 => "Manrope 500 Medium",
             600 => "Manrope 600 SemiBold",
