@@ -26,3 +26,37 @@
 - Do not regenerate acceptance baselines merely to hide visual regressions.
 
 These rules apply to all future milestones unless the project owner explicitly authorizes an exception.
+
+## Mandatory Lovable-First Inspection
+
+Before creating, implementing, modifying, fixing, refactoring, or reviewing any UI-related component:
+
+1. Locate the corresponding route in `D:\Workshop\AV-System\Forntend-lovable`.
+2. Read the route and its shared components.
+3. Inspect the global CSS, Tailwind/design tokens, typography, icons, spacing, dimensions, and responsive breakpoints.
+4. Inspect the actual rendered Lovable interface at the affected viewport and interaction state.
+5. Compare the existing WPF implementation against that reference before changing code.
+6. Implement only the minimum required to reproduce the approved reference.
+
+If the corresponding Lovable reference cannot be located or accessed, stop the affected UI change and report the blocker. Do not guess or substitute another design.
+
+## Strict Design Freeze
+
+The Lovable design is frozen. Do not independently redesign, rearrange, modernize, simplify, or improve navigation, shell structure, typography, colors, icons, spacing, cards, tables, tabs, buttons, dialogs, controls, or responsive layouts. Backend and service work must preserve the approved appearance and must reuse existing Lovable controls. A visible control absent from Lovable requires explicit owner approval.
+
+## Mandatory UI Acceptance Gate
+
+Every UI completion report must identify:
+
+- Lovable source files inspected.
+- Desktop components modified.
+- Matching viewport comparisons performed and unavailable configurations.
+- Before/after screenshot evidence.
+- Remaining visual differences.
+- Functional and native UI automation results.
+
+Builds, navigation checks, accessibility checks, and passing automation alone do not establish visual fidelity. Never claim exact parity while visible differences remain.
+
+## UI and Backend Separation
+
+Preserve business logic, persistence, security boundaries, and existing operational services independently of the visual layer. If a completed service has no approved Lovable control, preserve the service and report the accessibility conflict instead of adding an unapproved visible interface.
