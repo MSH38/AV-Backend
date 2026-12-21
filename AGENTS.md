@@ -66,3 +66,20 @@ Preserve business logic, persistence, security boundaries, and existing operatio
 `D:\Workshop\AV-System\Forntend-lovable` is the single authoritative source for every desktop visual and interaction decision. Before any UI change—feature, bug fix, backend integration, Demo Mode change, refactor, navigation, dialog, control, or styling adjustment—the corresponding Lovable route, imported shared components, global styles/design tokens, and rendered interface must be inspected. Existing WPF code, prior desktop screenshots, and agent preferences are not design references.
 
 Reproduce the original Lovable component hierarchy and computed layout values rather than approximating or preserving a contradictory WPF design. Do not modify Lovable without explicit authorization. Backend implementation does not authorize visible UI changes; if no approved Lovable interface exists, keep the service available through its existing boundaries and request approval before adding a control. Mandatory security controls and Demo disclosures remain enforced, with unavoidable visual exceptions documented for owner approval. Every UI task must include direct rendered comparison evidence; passing builds or automated tests alone is not visual acceptance.
+## DESIGN REFERENCE AND OWNER ACCEPTANCE RULE
+
+Before making **ANY** UI-related change, the coding agent MUST inspect the corresponding original implementation in:
+
+`D:\Workshop\AV-System\Forntend-lovable`
+
+This inspection must include the original source code, shared components, styling definitions, and actual rendered interface.
+
+The Lovable frontend is the single source of truth. Existing native desktop code must never override the original Lovable design. The agent is not authorized to reinterpret, simplify, modernize, redesign, or independently improve the approved design.
+
+Backend development and Demo Mode must preserve the approved UI. If the original design cannot be accessed, stop the affected UI work instead of inventing a replacement.
+
+Automated tests, successful builds, route navigation, screenshot generation, and agent-generated acceptance reports do not constitute final visual approval. Only the project owner can approve visual fidelity or intentional design deviations.
+
+If the project owner rejects a visual implementation, its visual acceptance status must remain **Failed** or **Pending**, regardless of automated test results. Do not propagate unapproved visual components across the application.
+
+## END OF RULE
