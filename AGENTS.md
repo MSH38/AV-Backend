@@ -118,3 +118,7 @@ The project owner explicitly authorized two Events-page exceptions to the Lovabl
 2. Remove the native Events `Create event` button and Create Event dialog from the accessible desktop interface. Official event creation remains owned by the main Technite website; preserve the underlying event provider and operating services.
 
 These exceptions apply only to the Events listing and do not authorize changes to the Overview, shared shell, typography, other pages, or the Lovable frontend.
+
+## CURRENT UI WORK RULE
+
+Lovable frontend is the mandatory visual reference. Before any UI work, inspect the matching Lovable page first. Do not change approved UI unless explicitly requested. Overview is frozen and must not be altered. Events is already approved and should not be altered except by explicit request.

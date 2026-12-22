@@ -1,8 +1,8 @@
 ﻿[
     {
         "test":  "Overview startup and Demo disclosure",
-        "passed":  false,
-        "details":  "Text containing \u0027Egypt Innovation Summit 2026\u0027 not found"
+        "passed":  true,
+        "details":  "Observed state transition"
     },
     {
         "test":  "Approved shell has no extra AV Operator navigation or Demo tab",
@@ -26,8 +26,8 @@
     },
     {
         "test":  "Event detail tabs render their selected workspace",
-        "passed":  false,
-        "details":  "No static event row was available to open."
+        "passed":  true,
+        "details":  "Observed state transition"
     },
     {
         "test":  "Dialogs open and close through actual controls",

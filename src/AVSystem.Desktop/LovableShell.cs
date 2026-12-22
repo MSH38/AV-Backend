@@ -442,7 +442,9 @@ public sealed class LovableShell : Grid
             var tab = vm.CurrentPageKey switch { "events" or "agenda" => "events", "speakers" => "speakers", "presentations" => "presentations", "av-operator" => "av-operator", "audit" => "audit", _ => "overview" };
             return V(new AVSystem.Desktop.Views.DemoConferenceView(vm.Demo, tab, key => vm.NavigateCommand.Execute(key)));
         }
-        if (vm!.Demo != null && vm.CurrentPageKey is ("live-control" or "synchronization" or "readiness" or "recovery"))
+        if (vm!.Demo != null && vm.CurrentPageKey == "live-control")
+            return V(new AVSystem.Desktop.Views.LiveControlView(vm.Demo));
+        if (vm!.Demo != null && vm.CurrentPageKey is ("synchronization" or "readiness" or "recovery"))
             return V(new AVSystem.Desktop.Views.DemoOperationsView(vm.Demo, vm.CurrentPageKey, key => vm.NavigateCommand.Execute(key)));
         if (vm!.CurrentPageKey == "events") return V(new AVSystem.Desktop.Views.EventsView(vm.Events));
         if (vm!.CurrentPageKey == "timers") return V(new AVSystem.Desktop.Views.TimersView(vm.Timers, vm.TimerAudio, vm.TimerOutputs));
