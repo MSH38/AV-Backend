@@ -121,4 +121,8 @@ These exceptions apply only to the Events listing and do not authorize changes t
 
 ## CURRENT UI WORK RULE
 
+### OWNER-AUTHORIZED AGENDA MODAL EXCEPTION
+
+Add Speaker and Edit Agenda share a centered, light-theme, left-to-right in-app modal. The owner authorizes the custom hierarchy for these dialogs only: header with close icon, segmented New/Existing Speaker modes, Speaker information, Agenda assignment with read-only Event and paired Day/Hall and Start/End fields, full-width Session, calculated duration and optional Notes, and a pinned footer with Cancel on the left and Save locally only / Save & Sync Online on the right. Use Lovable dialog and field styling, preserve Demo isolation, and do not apply this exception to the Agenda listing or shared shell. The former native window was rejected; visual acceptance requires owner review.
+
 Lovable frontend is the mandatory visual reference. Before any UI work, inspect the matching Lovable page first. Do not change approved UI unless explicitly requested. Overview is frozen and must not be altered. Events is already approved and should not be altered except by explicit request.

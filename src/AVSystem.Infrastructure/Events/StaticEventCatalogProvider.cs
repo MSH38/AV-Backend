@@ -59,6 +59,10 @@ public sealed class StaticEventCatalogProvider : IEventCatalogProvider
             i == 7 ? null : new[] { "Clinical Medicine", "طب القلب", "Diagnostic Imaging", "الصحة الرقمية", "Translational Research", "المعلوماتية الصحية", "Medical Education" }[i % 7])).ToImmutableArray();
         var sessions = sessionTitles.Select((s, i) => new CatalogSession($"{id}-SES-{i + 1:00}", days[i / 2].Id, halls[i % 2].Id, s,
             [speakers[(i + 4) % speakers.Length].Id], [speakers[(i + 5) % speakers.Length].Id])).ToImmutableArray();
+        // Explicit fictional window for the Lovable keynote fixture. Never infer
+        // official session boundaries from the first or last scheduled talk.
+        if (id == "EVT-2026-042")
+            sessions = sessions.SetItem(0, sessions[0] with { Start = new(9, 45), End = new(15, 0) });
         var talks = talkTitles.Select((title, i) => {
             var talkId = $"{id}-TALK-{i + 1:00}";
             // Each session has two talks; speaker 1 recurs on successive days.

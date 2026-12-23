@@ -7,7 +7,8 @@ namespace AVSystem.Core.Events;
 public sealed record CatalogDay(string Id, int Number, DateOnly Date);
 public sealed record CatalogHall(string Id, string Name);
 public sealed record CatalogSession(string Id, string DayId, string HallId, string Title,
-    ImmutableArray<string> ChairpersonIds = default, ImmutableArray<string> ModeratorIds = default);
+    ImmutableArray<string> ChairpersonIds = default, ImmutableArray<string> ModeratorIds = default,
+    TimeOnly? Start = null, TimeOnly? End = null);
 public sealed record CatalogSpeaker(string Id, string Name, string? Title = null, string? Affiliation = null, string? Specialty = null);
 public sealed record CatalogVersion(string Id, int Number);
 public sealed record CatalogPresentation(string Id, string Title, ImmutableArray<CatalogVersion> Versions, string? DefaultVersionId = null);
