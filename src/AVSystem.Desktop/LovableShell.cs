@@ -307,7 +307,9 @@ public sealed class LovableShell : Grid
             var content = V(BuildNavbar());
             if (!online && vm.CurrentPageKey is not ("events" or "timers" or "outputs")) content.Children.Add(new Border { Background = B(WarningSoft), Padding = new(22, 12, 22, 12), Child = H(10, I("wifi", 16, Warning), T("Offline mode · Synchronized presentations remain available. Transfers are queued until reconnection.", 12, Warning)) });
             if (vm.Events?.ActiveEvent != null && vm.CurrentPageKey is not ("events" or "av-operator" or "timers"))
-                content.Children.Add(T("TEST DATA — STATIC API: active event is session-only. This demo page is not connected to its data.", 12, Warning));
+                content.Children.Add(T(vm.CurrentPageKey == "presentations"
+                    ? "TEST DATA — STATIC API: fictional event. Local file operations only."
+                    : "TEST DATA — STATIC API: active event is session-only. This demo page is not connected to its data.", 12, Warning));
             var main = BuildOverview(); main.Margin = new(Pad, Compact ? 20 : Mobile ? 18 : ActualWidth >= 1600 ? 30 : Narrow ? 22 : 26, Pad, 20); main.MaxWidth = 1800 - 2 * Pad; content.Children.Add(main);
             workspace = new ScrollViewer { Content = content, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, CanContentScroll = false };
             Grid.SetColumn(workspace, 1); Children.Add(workspace); workspace.ScrollToVerticalOffset(oldOffset);
@@ -437,7 +439,9 @@ public sealed class LovableShell : Grid
             return V(new AVSystem.Desktop.Views.EventsView(vm.Events));
         // Demo changes the data provider and capabilities, not the approved visual component.
         // Overview therefore uses this shared LovableShell dashboard in both modes.
-        if (vm!.Demo != null && vm.CurrentPageKey is ("events" or "presentations" or "speakers" or "av-operator" or "audit"))
+        if (vm!.CurrentPageKey == "presentations")
+            return V(new AVSystem.Desktop.Views.PresentationsView(vm.Demo, vm.Administration, vm.Events?.ActiveEvent, hall));
+        if (vm!.Demo != null && vm.CurrentPageKey is ("events" or "speakers" or "av-operator" or "audit"))
         {
             var tab = vm.CurrentPageKey switch { "events" or "agenda" => "events", "speakers" => "speakers", "presentations" => "presentations", "av-operator" => "av-operator", "audit" => "audit", _ => "overview" };
             return V(new AVSystem.Desktop.Views.DemoConferenceView(vm.Demo, tab, key => vm.NavigateCommand.Execute(key)));

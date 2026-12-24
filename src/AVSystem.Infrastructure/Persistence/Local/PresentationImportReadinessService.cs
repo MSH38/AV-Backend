@@ -7,7 +7,10 @@ namespace AVSystem.Infrastructure.Persistence.Local;
 public sealed record PresentationImportOptions(
     long MaxFileSizeBytes = 500L * 1024 * 1024,
     bool AllowMacroEnabledFiles = false,
-    IReadOnlySet<string>? AllowedExtensions = null);
+    IReadOnlySet<string>? AllowedExtensions = null)
+{
+    public static IReadOnlyList<string> SupportedExtensions { get; } = Array.AsReadOnly(new[] { ".pptx", ".pdf", ".ppt" });
+}
 
 public sealed record PresentationImportResult(
     PresentationRegistrationResult Registration,
@@ -67,6 +70,8 @@ public sealed class PresentationImportReadinessService(
 
         var registration = await lifecycle.RegisterAsync(db, packageRoot, talkId, sourceFilePath, "USBImport", presentationKey, cancellationToken);
         var version = registration.Version;
+        if (registration.AlreadyRegistered)
+            return new PresentationImportResult(registration, version.ValidationStatus == "Valid", validation.Messages);
         version.Source = $"USB:{importedBy}";
         version.ValidationStatus = "Pending";
         version.ScanStatus = "Pending";
@@ -219,7 +224,7 @@ public sealed class PresentationImportReadinessService(
         if (messages.Count > 0) return (false, messages);
         if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0) messages.Add("Reparse-point files are not accepted.");
         var extension = Path.GetExtension(path).ToLowerInvariant();
-        var allowed = options.AllowedExtensions ?? new HashSet<string>([".ppt", ".pptx", ".pdf"], StringComparer.OrdinalIgnoreCase);
+        var allowed = options.AllowedExtensions ?? new HashSet<string>(PresentationImportOptions.SupportedExtensions, StringComparer.OrdinalIgnoreCase);
         if (!allowed.Contains(extension)) messages.Add($"The file extension '{extension}' is not allowed.");
         if (!options.AllowMacroEnabledFiles && extension is ".pptm" or ".ppsm" or ".potm") messages.Add("Macro-enabled presentation files are disabled by default.");
         var info = new FileInfo(path);
@@ -244,7 +249,7 @@ public sealed class PresentationImportReadinessService(
         return Convert.ToHexString(await SHA256.HashDataAsync(stream, cancellationToken)).ToLowerInvariant();
     }
 
-    private static string ResolvePackagePath(string root, string relativePath)
+    internal static string ResolvePackagePath(string root, string relativePath)
     {
         var normalized = relativePath.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
         if (Path.IsPathRooted(normalized) || normalized.Split(Path.DirectorySeparatorChar).Any(x => x is "" or "." or ".." || x.Contains(':') || x.EndsWith('.') || x.EndsWith(' '))) throw new ArgumentException("Unsafe package path.");

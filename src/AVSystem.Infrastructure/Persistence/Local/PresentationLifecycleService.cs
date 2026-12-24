@@ -145,8 +145,14 @@ public sealed class PresentationLifecycleService
             .OrderByDescending(x => x.SelectedAtUtc)
             .ThenByDescending(x => x.Id)
             .FirstOrDefaultAsync(cancellationToken);
+        var reviewRows = await db.AuditEvents.Where(a => a.LocalEventId == presentation.LocalEventId &&
+            a.Action == "PresentationHumanReview").OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id)
+            .Select(a => new { a.TargetId, a.Result }).ToListAsync(cancellationToken);
+        var rejected = reviewRows.GroupBy(a => a.TargetId).Where(g => g.First().Result == "Rejected")
+            .Select(g => g.Key).ToHashSet();
         var selected = explicitSelection is null
-            ? presentation.Versions.Where(IsOperationallyReady).OrderByDescending(x => x.CreatedAtUtc).ThenByDescending(x => x.VersionNumber).FirstOrDefault()
+            ? presentation.Versions.Where(v => IsOperationallyReady(v) && !rejected.Contains(v.Id.ToString("D")))
+                .OrderByDescending(x => x.CreatedAtUtc).ThenByDescending(x => x.VersionNumber).FirstOrDefault()
             : presentation.Versions.SingleOrDefault(x => x.Id == explicitSelection.LocalPresentationVersionId);
         if (presentation.DefaultVersionId != selected?.Id)
         {

@@ -613,7 +613,7 @@ public sealed partial class AgendaView : StackPanel
         return button;
     }
 
-    private static TextBox Input(string name, string text = "")
+    internal static TextBox Input(string name, string text = "")
     {
         var box = new TextBox { Text = text, Height = 38, Padding = new(11, 7, 11, 7),
             FontFamily = EventsDesign.Font(400), FontSize = 13, VerticalContentAlignment = VerticalAlignment.Center,
