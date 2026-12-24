@@ -121,6 +121,10 @@ These exceptions apply only to the Events listing and do not authorize changes t
 
 ## CURRENT UI WORK RULE
 
+### OWNER-AUTHORIZED PRESENTATIONS EXCEPTIONS
+
+Presentations uses one compact horizontal toolbar at desktop widths: search, file type, hall, day, and session. It wraps at smaller widths. Preserve the header upload button. Group the existing Lovable table by conference day and session, show each session's hall and scheduled time range, and include talk time in the speaker/presentation cell. These exceptions do not change other pages or shared styles.
+
 ### OWNER-AUTHORIZED AGENDA MODAL EXCEPTION
 
 Add Speaker and Edit Agenda share a centered, light-theme, left-to-right in-app modal. The owner authorizes the custom hierarchy for these dialogs only: header with close icon, segmented New/Existing Speaker modes, Speaker information, Agenda assignment with read-only Event and paired Day/Hall and Start/End fields, full-width Session, calculated duration and optional Notes, and a pinned footer with Cancel on the left and Save locally only / Save & Sync Online on the right. Use Lovable dialog and field styling, preserve Demo isolation, and do not apply this exception to the Agenda listing or shared shell. The former native window was rejected; visual acceptance requires owner review.
