@@ -441,6 +441,8 @@ public sealed class LovableShell : Grid
         // Overview therefore uses this shared LovableShell dashboard in both modes.
         if (vm!.CurrentPageKey == "presentations")
             return V(new AVSystem.Desktop.Views.PresentationsView(vm.Demo, vm.Administration, vm.Events?.ActiveEvent, hall));
+        if (vm!.Demo != null && vm.CurrentPageKey == "speakers")
+            return V(new AVSystem.Desktop.Views.SpeakersView(vm.Demo, vm.Administration, key => vm.NavigateCommand.Execute(key)));
         if (vm!.Demo != null && vm.CurrentPageKey is ("events" or "speakers" or "av-operator" or "audit"))
         {
             var tab = vm.CurrentPageKey switch { "events" or "agenda" => "events", "speakers" => "speakers", "presentations" => "presentations", "av-operator" => "av-operator", "audit" => "audit", _ => "overview" };

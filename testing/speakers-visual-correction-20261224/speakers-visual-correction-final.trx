@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="130ca1ce-1428-4a4c-a105-103e26714ff2" name="Mahmoud Heikal@DESKTOP-T92CH15 2026-12-24 13:15:46" runUser="DESKTOP-T92CH15\Mahmoud Heikal" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-24T13:15:46.0765970+02:00" queuing="2026-12-24T13:15:46.0765974+02:00" start="2026-12-24T13:15:44.6193724+02:00" finish="2026-12-24T13:15:54.5314922+02:00" />
+  <TestSettings name="default" id="e0b64f0f-3054-46cd-9355-01ee82dced44">
+    <Deployment runDeploymentRoot="Mahmoud_Heikal_DESKTOP-T92CH15_2026-12-24_13_15_46" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f0d00e93-48ac-4053-874b-a0dc683d5322" testId="3d7c4d8d-1584-cee9-2372-8eb64a3c4b2e" testName="AVSystem.Core.Tests.AgendaScheduleTests.Four_workflows_keep_identity_and_schedule_and_queue_only_explicit_demo_intents" computerName="DESKTOP-T92CH15" duration="00:00:00.1397228" startTime="2026-12-24T13:15:45.9425321+02:00" endTime="2026-12-24T13:15:45.9425328+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0d00e93-48ac-4053-874b-a0dc683d5322" />
+    <UnitTestResult executionId="ba9e588d-44ec-4986-8b5b-11b9f2a81a4b" testId="731b5184-630b-6c11-db9f-92038126bc91" testName="AVSystem.Core.Tests.AgendaInsertionTests.Available_position_adds_only_the_new_talk(kind: AfterTalk, anchor: 3, time: &quot;11:20&quot;, expectedIndex: 4)" computerName="DESKTOP-T92CH15" duration="00:00:00.0561294" startTime="2026-12-24T13:15:46.0081730+02:00" endTime="2026-12-24T13:15:46.0081733+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba9e588d-44ec-4986-8b5b-11b9f2a81a4b" />
+    <UnitTestResult executionId="b03805bd-75be-49bf-88c0-de823fa819c3" testId="57f9c7c8-aa68-b8b6-7264-3a5b5c1a647a" testName="AVSystem.Core.Tests.AgendaInsertionTests.Available_position_adds_only_the_new_talk(kind: End, anchor: -1, time: &quot;11:55&quot;, expectedIndex: 5)" computerName="DESKTOP-T92CH15" duration="00:00:00.1038029" startTime="2026-12-24T13:15:45.8874999+02:00" endTime="2026-12-24T13:15:45.8875005+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b03805bd-75be-49bf-88c0-de823fa819c3" />
+    <UnitTestResult executionId="b8248a6c-fd6e-4309-9449-59c4763fbc5c" testId="1e59aa57-8357-5289-9f33-734d46415715" testName="AVSystem.Core.Tests.AgendaScheduleTests.Hall_or_speaker_overlap_is_rejected_without_writing_a_partial_edit" computerName="DESKTOP-T92CH15" duration="00:00:00.1145071" startTime="2026-12-24T13:15:45.6566580+02:00" endTime="2026-12-24T13:15:45.6567406+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8248a6c-fd6e-4309-9449-59c4763fbc5c" />
+    <UnitTestResult executionId="31dfae83-8035-4a2b-b3dd-f85eb5017856" testId="b077db6e-9341-7032-6d6b-9d006ad2fee6" testName="AVSystem.Core.Tests.AgendaInsertionTests.Rejects_live_or_denied_shift_and_invalid_time_without_persisting" computerName="DESKTOP-T92CH15" duration="00:00:00.1206662" startTime="2026-12-24T13:15:45.6637275+02:00" endTime="2026-12-24T13:15:45.6637277+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31dfae83-8035-4a2b-b3dd-f85eb5017856" />
+    <UnitTestResult executionId="f564f504-73fe-4fa3-8536-1d80a172eb80" testId="37cf60fa-38aa-5fcc-3977-a4e1fadec644" testName="AVSystem.Core.Tests.DemoPresentationWorkspaceTests.Imports_are_talk_scoped_idempotent_and_fail_closed_after_reopen" computerName="DESKTOP-T92CH15" duration="00:00:06.6769729" startTime="2026-12-24T13:15:52.2194314+02:00" endTime="2026-12-24T13:15:52.2194324+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f564f504-73fe-4fa3-8536-1d80a172eb80" />
+    <UnitTestResult executionId="9a5bc4eb-fb3a-4aa3-94b1-29685ac3aef2" testId="977232bd-7a8f-b0a2-d128-2fc7d480b7b4" testName="AVSystem.Core.Tests.DemoPresentationWorkspaceTests.Review_is_authorized_and_version_scoped_without_replacing_an_explicit_default" computerName="DESKTOP-T92CH15" duration="00:00:02.0977875" startTime="2026-12-24T13:15:54.3209618+02:00" endTime="2026-12-24T13:15:54.3209626+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a5bc4eb-fb3a-4aa3-94b1-29685ac3aef2" />
+    <UnitTestResult executionId="dfa2f425-d693-451c-b376-4f3a901a35d4" testId="ad651256-c1a5-375d-cb4c-3209f906f971" testName="AVSystem.Core.Tests.AgendaInsertionTests.Rejects_other_hall_co_speaker_conflicts_and_subsequent_session_windows" computerName="DESKTOP-T92CH15" duration="00:00:00.0046658" startTime="2026-12-24T13:15:46.0744514+02:00" endTime="2026-12-24T13:15:46.0744517+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dfa2f425-d693-451c-b376-4f3a901a35d4" />
+    <UnitTestResult executionId="af9f18d7-f571-42ad-b568-4d854b5de78d" testId="2210d5af-2b1a-dd65-e4b8-bb74ea930bdb" testName="AVSystem.Core.Tests.AgendaScheduleTests.Local_only_survives_restart_without_outbox_and_online_save_is_explicitly_queued" computerName="DESKTOP-T92CH15" duration="00:00:00.1473035" startTime="2026-12-24T13:15:45.8026848+02:00" endTime="2026-12-24T13:15:45.8026851+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af9f18d7-f571-42ad-b568-4d854b5de78d" />
+    <UnitTestResult executionId="7c12d31c-20e7-4d3e-84eb-24ca52f5784f" testId="2d94ea48-b452-df6f-ec64-e290737a8f35" testName="AVSystem.Core.Tests.AgendaInsertionTests.Storage_error_rolls_back_new_talk_shifts_and_online_intent" computerName="DESKTOP-T92CH15" duration="00:00:00.0613588" startTime="2026-12-24T13:15:46.0696670+02:00" endTime="2026-12-24T13:15:46.0696673+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c12d31c-20e7-4d3e-84eb-24ca52f5784f" />
+    <UnitTestResult executionId="ecd917f7-c3d9-4d04-96b4-a0497c4607c1" testId="245c76d9-23b7-5459-ce5c-9cdf42e8715e" testName="AVSystem.Core.Tests.AgendaInsertionTests.Available_position_adds_only_the_new_talk(kind: Beginning, anchor: -1, time: &quot;09:45&quot;, expectedIndex: 0)" computerName="DESKTOP-T92CH15" duration="00:00:00.0643510" startTime="2026-12-24T13:15:45.9519405+02:00" endTime="2026-12-24T13:15:45.9519409+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ecd917f7-c3d9-4d04-96b4-a0497c4607c1" />
+    <UnitTestResult executionId="98effe00-9ed4-4f63-a953-75b52e557a3f" testId="9766f03a-1ea7-65da-21ff-499fdd4b1bfe" testName="AVSystem.Core.Tests.AgendaInsertionTests.Confirmed_shift_preserves_metadata_and_queues_one_correlated_operation" computerName="DESKTOP-T92CH15" duration="00:00:00.1263815" startTime="2026-12-24T13:15:45.7834815+02:00" endTime="2026-12-24T13:15:45.7834821+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98effe00-9ed4-4f63-a953-75b52e557a3f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Rejects_other_hall_co_speaker_conflicts_and_subsequent_session_windows" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="ad651256-c1a5-375d-cb4c-3209f906f971">
+      <Execution id="dfa2f425-d693-451c-b376-4f3a901a35d4" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Rejects_other_hall_co_speaker_conflicts_and_subsequent_session_windows" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Rejects_live_or_denied_shift_and_invalid_time_without_persisting" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="b077db6e-9341-7032-6d6b-9d006ad2fee6">
+      <Execution id="31dfae83-8035-4a2b-b3dd-f85eb5017856" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Rejects_live_or_denied_shift_and_invalid_time_without_persisting" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Available_position_adds_only_the_new_talk(kind: End, anchor: -1, time: &quot;11:55&quot;, expectedIndex: 5)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="57f9c7c8-aa68-b8b6-7264-3a5b5c1a647a">
+      <Execution id="b03805bd-75be-49bf-88c0-de823fa819c3" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Available_position_adds_only_the_new_talk" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaScheduleTests.Four_workflows_keep_identity_and_schedule_and_queue_only_explicit_demo_intents" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="3d7c4d8d-1584-cee9-2372-8eb64a3c4b2e">
+      <Execution id="f0d00e93-48ac-4053-874b-a0dc683d5322" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaScheduleTests" name="Four_workflows_keep_identity_and_schedule_and_queue_only_explicit_demo_intents" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaScheduleTests.Hall_or_speaker_overlap_is_rejected_without_writing_a_partial_edit" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="1e59aa57-8357-5289-9f33-734d46415715">
+      <Execution id="b8248a6c-fd6e-4309-9449-59c4763fbc5c" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaScheduleTests" name="Hall_or_speaker_overlap_is_rejected_without_writing_a_partial_edit" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaScheduleTests.Local_only_survives_restart_without_outbox_and_online_save_is_explicitly_queued" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="2210d5af-2b1a-dd65-e4b8-bb74ea930bdb">
+      <Execution id="af9f18d7-f571-42ad-b568-4d854b5de78d" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaScheduleTests" name="Local_only_survives_restart_without_outbox_and_online_save_is_explicitly_queued" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Available_position_adds_only_the_new_talk(kind: AfterTalk, anchor: 3, time: &quot;11:20&quot;, expectedIndex: 4)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="731b5184-630b-6c11-db9f-92038126bc91">
+      <Execution id="ba9e588d-44ec-4986-8b5b-11b9f2a81a4b" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Available_position_adds_only_the_new_talk" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Storage_error_rolls_back_new_talk_shifts_and_online_intent" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="2d94ea48-b452-df6f-ec64-e290737a8f35">
+      <Execution id="7c12d31c-20e7-4d3e-84eb-24ca52f5784f" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Storage_error_rolls_back_new_talk_shifts_and_online_intent" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DemoPresentationWorkspaceTests.Imports_are_talk_scoped_idempotent_and_fail_closed_after_reopen" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="37cf60fa-38aa-5fcc-3977-a4e1fadec644">
+      <Execution id="f564f504-73fe-4fa3-8536-1d80a172eb80" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DemoPresentationWorkspaceTests" name="Imports_are_talk_scoped_idempotent_and_fail_closed_after_reopen" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Available_position_adds_only_the_new_talk(kind: Beginning, anchor: -1, time: &quot;09:45&quot;, expectedIndex: 0)" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="245c76d9-23b7-5459-ce5c-9cdf42e8715e">
+      <Execution id="ecd917f7-c3d9-4d04-96b4-a0497c4607c1" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Available_position_adds_only_the_new_talk" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.DemoPresentationWorkspaceTests.Review_is_authorized_and_version_scoped_without_replacing_an_explicit_default" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="977232bd-7a8f-b0a2-d128-2fc7d480b7b4">
+      <Execution id="9a5bc4eb-fb3a-4aa3-94b1-29685ac3aef2" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.DemoPresentationWorkspaceTests" name="Review_is_authorized_and_version_scoped_without_replacing_an_explicit_default" />
+    </UnitTest>
+    <UnitTest name="AVSystem.Core.Tests.AgendaInsertionTests.Confirmed_shift_preserves_metadata_and_queues_one_correlated_operation" storage="d:\workshop\av-system\av-backend\tests\avsystem.core.tests\bin\release\net10.0\avsystem.core.tests.dll" id="9766f03a-1ea7-65da-21ff-499fdd4b1bfe">
+      <Execution id="98effe00-9ed4-4f63-a953-75b52e557a3f" />
+      <TestMethod codeBase="D:\Workshop\AV-System\AV-Backend\tests\AVSystem.Core.Tests\bin\Release\net10.0\AVSystem.Core.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="AVSystem.Core.Tests.AgendaInsertionTests" name="Confirmed_shift_preserves_metadata_and_queues_one_correlated_operation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3d7c4d8d-1584-cee9-2372-8eb64a3c4b2e" executionId="f0d00e93-48ac-4053-874b-a0dc683d5322" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="731b5184-630b-6c11-db9f-92038126bc91" executionId="ba9e588d-44ec-4986-8b5b-11b9f2a81a4b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57f9c7c8-aa68-b8b6-7264-3a5b5c1a647a" executionId="b03805bd-75be-49bf-88c0-de823fa819c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e59aa57-8357-5289-9f33-734d46415715" executionId="b8248a6c-fd6e-4309-9449-59c4763fbc5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b077db6e-9341-7032-6d6b-9d006ad2fee6" executionId="31dfae83-8035-4a2b-b3dd-f85eb5017856" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37cf60fa-38aa-5fcc-3977-a4e1fadec644" executionId="f564f504-73fe-4fa3-8536-1d80a172eb80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="977232bd-7a8f-b0a2-d128-2fc7d480b7b4" executionId="9a5bc4eb-fb3a-4aa3-94b1-29685ac3aef2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad651256-c1a5-375d-cb4c-3209f906f971" executionId="dfa2f425-d693-451c-b376-4f3a901a35d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2210d5af-2b1a-dd65-e4b8-bb74ea930bdb" executionId="af9f18d7-f571-42ad-b568-4d854b5de78d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d94ea48-b452-df6f-ec64-e290737a8f35" executionId="7c12d31c-20e7-4d3e-84eb-24ca52f5784f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="245c76d9-23b7-5459-ce5c-9cdf42e8715e" executionId="ecd917f7-c3d9-4d04-96b4-a0497c4607c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9766f03a-1ea7-65da-21ff-499fdd4b1bfe" executionId="98effe00-9ed4-4f63-a953-75b52e557a3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="12" executed="12" passed="12" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.11]   Discovering: AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.21]   Discovered:  AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:00.22]   Starting:    AVSystem.Core.Tests&#xD;
+[xUnit.net 00:00:09.09]   Finished:    AVSystem.Core.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

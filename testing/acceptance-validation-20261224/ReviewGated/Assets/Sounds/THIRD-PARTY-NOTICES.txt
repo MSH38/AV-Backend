@@ -1,0 +1,13 @@
+DigitalAlarm.mp3: Alarm Clock.wav by bcginn, Freesound, April 23, 2013.
+Stereo recording of an alarm clock. Publisher's high-quality MP3 preview, unchanged.
+Source: https://freesound.org/people/bcginn/sounds/185708/
+Download: https://cdn.freesound.org/previews/185/185708_2793459-hq.mp3
+License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+MechanicalAlarm.wav: Alarm clock, Konrad Gutkowski / Jonathan Nicolai, February 10, 2015.
+Recording of a mechanical Kaiser alarm clock, LWL-Industriemuseum Zeche Zollern.
+Source: https://www.soundsofchanges.eu/sound/konrad-gutkowski-50/
+Download: https://www.soundsofchanges.eu/soundfiles/55c/55cd97f9b0061.wav
+License: Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+Licensing policy: https://www.soundsofchanges.eu/use-the-sounds/
+Unmodified WAV recording. Attribution must accompany redistribution.
