@@ -67,6 +67,7 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
                 var speaker = slot.Speakers[i];
                 if (!people.TryGetValue(speaker.Id, out var person))
                     people.Add(speaker.Id, person = db.Speakers.Add(new() { LocalEvent = ev, ExternalSpeakerId = speaker.Id, DisplayName = speaker.Name }).Entity);
+                else person.DisplayName = StaticEventCatalogProvider.NormalizeLegacySpeakerName(catalog, person.ExternalSpeakerId, person.DisplayName);
                 requested.Add(person.Id);
                 var relation = talk.TalkSpeakers.FirstOrDefault(x => x.LocalSpeakerId == person.Id)
                     ?? db.TalkSpeakers.Add(new() { Talk = talk, Speaker = person }).Entity;

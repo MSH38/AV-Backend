@@ -1,5 +1,11 @@
 # AV System Development Rules
 
+## CURRENT DEVELOPMENT LANGUAGE AND DEMO IDENTITY
+
+English and left-to-right layout are the current development defaults. Fictional Demo seeds use English; preserve Unicode and Arabic user-provided content. English/Arabic resource dictionaries, language switching, localized formatting and LTR/RTL layouts remain a future dedicated milestone, not a restriction on accepted input.
+
+The centralized authorized Demo operator is Mahmoud Heikal (MH), retaining the existing stable user ID, permissions and Media Server Operator profile label. This owner-authorized data-only update does not authorize visual redesign or changes to production authentication. Preserve historical actor display-name snapshots and immutable presentation files. Compatibility updates must match verified fictional seed values and never translate custom user records.
+
 ## UI/UX Source of Truth
 
 - `D:\Workshop\AV-System\Forntend-lovable` is the authoritative visual and interaction reference.

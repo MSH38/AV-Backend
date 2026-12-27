@@ -6,10 +6,12 @@ namespace AVSystem.Infrastructure.Events;
 
 public sealed record AgendaSlot(string TalkId, string Title, string SessionId, TimeOnly Start, TimeOnly End,
     CatalogSpeaker[] Speakers, string Notes);
-public sealed record AgendaEdit(long Sequence, Guid Operation, AgendaSlot? Before, AgendaSlot After, string Intent);
+public sealed record AgendaEdit(long Sequence, Guid Operation, AgendaSlot? Before, AgendaSlot After, string Intent,
+    string? ActorId = null, string? ActorName = null);
+public sealed record AgendaOperatorIdentity(string Id, string Name);
 
 // Append-only operational overlays in the isolated Demo package. No network transport consumes this table.
-public sealed class DemoAgendaSchedule(string databasePath)
+public sealed class DemoAgendaSchedule(string databasePath, Func<AgendaOperatorIdentity>? currentOperator = null)
 {
     private SqliteConnection Open()
     {
@@ -24,6 +26,20 @@ public sealed class DemoAgendaSchedule(string databasePath)
             CREATE INDEX IF NOT EXISTS IX_DemoAgendaEdits_Event ON DemoAgendaEdits(EventId,Sequence);
             """;
         command.ExecuteNonQuery();
+        var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using (var inspect = db.CreateCommand())
+        {
+            inspect.CommandText = "PRAGMA table_info(DemoAgendaEdits)";
+            using var reader = inspect.ExecuteReader();
+            while (reader.Read()) columns.Add(reader.GetString(1));
+        }
+        foreach (var column in new[] { "ActorId", "ActorName" })
+            if (!columns.Contains(column))
+            {
+                using var upgrade = db.CreateCommand();
+                upgrade.CommandText = $"ALTER TABLE DemoAgendaEdits ADD COLUMN {column} TEXT";
+                upgrade.ExecuteNonQuery();
+            }
         return db;
     }
 
@@ -37,13 +53,14 @@ public sealed class DemoAgendaSchedule(string databasePath)
     {
         using var cmd = db.CreateCommand();
         cmd.Transaction = tx;
-        cmd.CommandText = "SELECT Sequence,Operation,BeforeSlot,AfterSlot,Intent FROM DemoAgendaEdits WHERE EventId=$event ORDER BY Sequence";
+        cmd.CommandText = "SELECT Sequence,Operation,BeforeSlot,AfterSlot,Intent,ActorId,ActorName FROM DemoAgendaEdits WHERE EventId=$event ORDER BY Sequence";
         cmd.Parameters.AddWithValue("$event", eventId);
         using var reader = cmd.ExecuteReader();
         var rows = new List<AgendaEdit>();
         while (reader.Read()) rows.Add(new(reader.GetInt64(0), Guid.Parse(reader.GetString(1)),
             reader.IsDBNull(2) ? null : JsonSerializer.Deserialize<AgendaSlot>(reader.GetString(2)),
-            JsonSerializer.Deserialize<AgendaSlot>(reader.GetString(3))!, reader.GetString(4)));
+            JsonSerializer.Deserialize<AgendaSlot>(reader.GetString(3))!, reader.GetString(4),
+            reader.IsDBNull(5) ? null : reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetString(6)));
         return rows;
     }
 
@@ -61,7 +78,7 @@ public sealed class DemoAgendaSchedule(string databasePath)
                 .Concat(additions.GetValueOrDefault(talk.Id) ?? []).DistinctBy(s => s.Id).ToArray();
             result.Add(talk.Id, new(talk.Id, talk.Title, talk.SessionId, start, start.AddMinutes(reference ? durations[i] : talk.DurationMinutes), people, ""));
         }
-        foreach (var change in history) result[change.After.TalkId] = change.After;
+        foreach (var change in history) result[change.After.TalkId] = StaticEventCatalogProvider.NormalizeLegacySlot(catalog, change.After);
         return result;
     }
 
@@ -120,6 +137,12 @@ public sealed class DemoAgendaSchedule(string databasePath)
         bool online, Guid operation, Func<Dictionary<string, AgendaSlot>, List<AgendaEdit>, IReadOnlyList<AgendaSlot>> prepare,
         bool assignmentOnly = false)
     {
+        var actor = currentOperator?.Invoke();
+        if (actor is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(actor.Id);
+            ArgumentException.ThrowIfNullOrWhiteSpace(actor.Name);
+        }
         using var db = Open();
         using var tx = db.BeginTransaction();
         var history = Read(db, tx, catalog.Id);
@@ -133,10 +156,12 @@ public sealed class DemoAgendaSchedule(string databasePath)
         {
             previous.TryGetValue(slot.TalkId, out var old);
             using var cmd = db.CreateCommand(); cmd.Transaction = tx;
-            cmd.CommandText = "INSERT INTO DemoAgendaEdits(EventId,Operation,BeforeSlot,AfterSlot,Intent) VALUES($e,$o,$b,$a,$i)";
+            cmd.CommandText = "INSERT INTO DemoAgendaEdits(EventId,Operation,BeforeSlot,AfterSlot,Intent,ActorId,ActorName) VALUES($e,$o,$b,$a,$i,$actorId,$actorName)";
             cmd.Parameters.AddWithValue("$e", catalog.Id); cmd.Parameters.AddWithValue("$o", operation.ToString());
             cmd.Parameters.AddWithValue("$b", old is not null ? JsonSerializer.Serialize(old) : DBNull.Value);
             cmd.Parameters.AddWithValue("$a", JsonSerializer.Serialize(slot)); cmd.Parameters.AddWithValue("$i", online ? "Pending Online Sync" : "Local Only");
+            cmd.Parameters.AddWithValue("$actorId", (object?)actor?.Id ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("$actorName", (object?)actor?.Name ?? DBNull.Value);
             cmd.ExecuteNonQuery();
         }
         if (online && changes.FirstOrDefault() is { } primary)

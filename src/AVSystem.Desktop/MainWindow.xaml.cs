@@ -37,8 +37,8 @@ public partial class MainWindow : Window
         {
             var provider = AVSystem.Infrastructure.Events.StaticEventCatalogProvider.ForLovableReference();
             catalog = new AVSystem.Core.Events.EventCatalogWorkspace(provider);
-            demo = new AVSystem.Core.Events.DemoConferenceWorkspace(provider, System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "state.json"));
             administration = new AVSystem.Core.Demo.DemoAdministrationWorkspace(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "administration.json"));
+            demo = new AVSystem.Core.Events.DemoConferenceWorkspace(provider, System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo", "state.json"), () => administration.CurrentUser);
         }
         DataContext = new AVSystem.Desktop.ViewModels.ShellViewModel(
             new AVSystem.Desktop.ViewModels.AvOperatorViewModel(services), catalog, demo, administration);

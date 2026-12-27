@@ -31,7 +31,7 @@ public sealed partial class AgendaView : StackPanel
 
     public AgendaView(DemoConferenceWorkspace model, Func<bool> canShiftAgenda,
         Func<TalkNavigation?>? consumeNavigation = null, Func<string, string, bool>? authorize = null,
-        Action<TalkNavigation>? navigationCompleted = null)
+        Action<TalkNavigation>? navigationCompleted = null, Func<AgendaOperatorIdentity>? currentOperator = null)
     {
         this.model = model;
         this.canShiftAgenda = canShiftAgenda;
@@ -42,7 +42,7 @@ public sealed partial class AgendaView : StackPanel
             databasePath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Technite", "Demo", "agenda-assignments.sqlite");
         assignments = new(databasePath);
-        schedule = new(databasePath);
+        schedule = new(databasePath, currentOperator);
         Margin = new(0, 0, 0, 20);
         Loaded += async (_, _) =>
         {

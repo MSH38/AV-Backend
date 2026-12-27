@@ -11,6 +11,33 @@ namespace AVSystem.Core.Tests;
 public sealed class PresentationReviewIdentityTests
 {
     [Fact]
+    public async Task Central_demo_identity_is_snapshotted_for_new_upload_review_rejection_and_default_audits()
+    {
+        await using var f = await Fixture.Create();
+        var admin = new AVSystem.Core.Demo.DemoAdministrationWorkspace(Path.Combine(f.Root, "admin.json"));
+        await admin.LoadAsync();
+        f.Operator = new(admin.CurrentUser.Id, admin.CurrentUser.Name, "Authorized Demo identity");
+        var talk = (await f.Workspace.ReadAsync()).Single(t => t.Presentations.Any(p => p.Id == f.Version.LocalPresentationId));
+        var source = Path.Combine(f.Root, "english-demo.pdf");
+        await File.WriteAllTextAsync(source, "%PDF-1.4\n% English Demo identity fixture\n%%EOF");
+        await f.Workspace.ImportAsync(talk.Id, talk.Presentations.Single().StablePresentationId, source, "Untrusted caller");
+        await f.Workspace.ReviewAsync(f.Version.Id, false, "Untrusted caller", "Revise examples");
+        await f.Workspace.ReviewAsync(f.Version.Id, true, "Untrusted caller", "Reviewed examples");
+        await f.Workspace.PromoteAsync(f.Version.LocalPresentationId, f.Version.Id, "Untrusted caller");
+        await f.Workspace.ReadAsync();
+        Assert.Equal("Mahmoud Heikal", f.Workspace.ReviewDecisions[f.Version.Id].ReviewerName);
+        Assert.Equal("USR-001", f.Workspace.DefaultSelections[f.Version.LocalPresentationId].UserId);
+        Assert.Equal("Mahmoud Heikal", f.Workspace.DefaultSelections[f.Version.LocalPresentationId].UserName);
+        Assert.Contains(f.Workspace.Uploaders.Values, u => u.Id == "USR-001" && u.DisplayName == "Mahmoud Heikal");
+        await using var db = f.Open();
+        var reviews = await db.AuditEvents.Where(a => a.Action == "PresentationHumanReview").ToListAsync();
+        Assert.Equal(2, reviews.Count);
+        Assert.All(reviews, a => Assert.Contains("Mahmoud Heikal", a.AfterJson!));
+        Assert.Equal("Amir Fictional Operator", f.Workspace.Uploaders[f.Version.Id].DisplayName);
+        Assert.Empty(await db.SyncQueue.ToListAsync());
+    }
+
+    [Fact]
     public async Task Default_selection_records_selector_not_reviewer_and_preserves_the_version_chain_after_restart()
     {
         await using var f = await Fixture.Create();

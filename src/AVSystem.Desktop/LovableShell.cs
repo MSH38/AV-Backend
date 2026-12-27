@@ -1,4 +1,5 @@
 using System.Globalization;
+using AVSystem.Core.Demo;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Automation;
@@ -108,9 +109,11 @@ public sealed class LovableShell : Grid
         };
         DataContextChanged += (_, e) =>
         {
+            if (vm?.Administration != null) vm.Administration.IdentityChanged -= DemoIdentityChanged;
             if (vm != null) vm.PropertyChanged -= PageChanged;
             vm = e.NewValue as ShellViewModel;
             if (vm != null) vm.PropertyChanged += PageChanged;
+            if (vm?.Administration != null) vm.Administration.IdentityChanged += DemoIdentityChanged;
             Rebuild();
         };
         SizeChanged += (_, _) => { if (Math.Abs(lastWidth - ActualWidth) > .5 || Math.Abs(lastHeight - ActualHeight) > .5) Rebuild(); };
@@ -118,6 +121,15 @@ public sealed class LovableShell : Grid
     private void PageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     { if (e.PropertyName is nameof(ShellViewModel.CurrentPageKey) or nameof(ShellViewModel.CurrentPageTitle) or nameof(ShellViewModel.CurrentPageDescription) or nameof(ShellViewModel.CurrentEventText)) Rebuild(); }
     private void Nav(string key) => vm?.NavigateCommand.Execute(key);
+    private DemoUser? DemoIdentity => vm?.IsDemoMode == true && vm.Administration is { Users.Count: > 0 } admin ? admin.CurrentUser : null;
+    private void DemoIdentityChanged() => _ = Dispatcher.InvokeAsync(Rebuild);
+    private void ShowOperatorProfile()
+    {
+        var identity = DemoIdentity;
+        Dialog(identity is null ? "Not authenticated" : $"Welcome, {identity.Name}", identity is null
+            ? "No authenticated operator is connected."
+            : $"Operator profile · TECHNITE-MS01\n{identity.ProfileRole}\nAuthorized Demo identity");
+    }
     private static SolidColorBrush B(string hex) => (SolidColorBrush)new BrushConverter().ConvertFromString(hex)!;
     private static FontFamily Font(int weight)
     {
@@ -344,9 +356,11 @@ public sealed class LovableShell : Grid
         AutomationProperties.SetName(collapse, collapsed ? "Expand sidebar" : "Collapse sidebar");
         collapse.Content = I(collapsed ? "chevron-right" : "chevron-left", 16, SideMuted);
         bottom.Children.Add(Space(Between(Small ? new Border() : T("TECHNITE v1.0.0", 9, SideMuted), collapse), 0, 0, 16));
-        var operatorWorkspace = vm!.CurrentPageKey == "av-operator" || (!vm.IsDemoMode && vm.CurrentPageKey is "events" or "timers" or "outputs");
-        var profile = Small ? H(0, Avatar(operatorWorkspace ? "?" : "MA")) : H(8, Avatar(operatorWorkspace ? "?" : "MA"), V(T(operatorWorkspace ? "Not authenticated" : "Mohamed Ali", 11, SideText, 700), Space(T(operatorWorkspace ? "No operator role loaded" : "Media Server Operator", 9, SideMuted), 4)));
-        var profileButton = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator\nLocal operator session · No authentication connected"), kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
+        var operatorWorkspace = vm!.CurrentPageKey == "av-operator" || !vm.IsDemoMode;
+        var identity = operatorWorkspace ? null : DemoIdentity;
+        var profile = Small ? H(0, Avatar(identity?.Initials ?? "?")) : H(8, Avatar(identity?.Initials ?? "?"), V(T(identity?.Name ?? "Not authenticated", 11, SideText, 700), Space(T(identity?.ProfileRole ?? "No operator role loaded", 9, SideMuted), 4)));
+        var profileButton = Btn("", click: ShowOperatorProfile, kind: "ghost"); profileButton.Content = profile; profileButton.Height = 48; profileButton.HorizontalContentAlignment = HorizontalAlignment.Left;
+        AutomationProperties.SetName(profileButton, "Sidebar user profile");
         if (operatorWorkspace) profileButton.IsEnabled = false;
         AutomationProperties.SetName(profileButton, "Operator profile"); bottom.Children.Add(profileButton);
         var foot = new Border { Child = bottom, Margin = new(14), BorderThickness = new(0, 1, 0, 0), BorderBrush = B(SideAccent), Padding = new(0, 16, 0, 0) };
@@ -397,8 +411,10 @@ public sealed class LovableShell : Grid
         var network = Btn(online ? "Online" : "Offline", "wifi", () => { online = !online; Rebuild(); }, "ghost", 10); network.Width = 62.25; network.Content = Mobile ? I("wifi", 16, Success) : H(8, I("wifi", 16, Success), T(online ? "Online" : "Offline", 10, Success, 500)); controls.Children.Add(network); if (!Mobile) controls.Children.Add(Divider());
         var bell = Btn("", "bell", () => Dialog("Notification center", "2 agenda changes awaiting review\nReview official changes before applying them locally.\n\nPresentation checksum mismatch\nOmar El-Sayed · AV Control Laptop"), "ghost"); bell.Width = 36; bell.Height = 36; AutomationProperties.SetName(bell, "Notifications");
         var bellContent = new Grid(); bellContent.Children.Add(I("bell", 16, Fg)); bellContent.Children.Add(new Ellipse { Width = 6, Height = 6, Fill = B(Live), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new(12, -3, -1, 0) }); bell.Content = bellContent; controls.Children.Add(bell);
-        var help = Btn("", "circle-question-mark", () => Dialog("Technite operations help", "Operator support\n\nOperations desk: Mohamed Ali\nHall: " + hall + "\nApplication: Technite AV Operations 1.0.0\nEnvironment: Simulated devices · local prototype"), "ghost"); help.Width = 36; help.Height = 36; AutomationProperties.SetName(help, "Help"); controls.Children.Add(help);
-        var user = Btn("", click: () => Dialog("Welcome, Mohamed Ali", "Operator profile · TECHNITE-MS01\nMedia Server Operator"), kind: "ghost"); user.Width = Mobile ? 30 : 36; user.Height = 36; user.Content = new OverflowAvatar { Width = Mobile ? 30 : 36, Height = 36 }; AutomationProperties.SetName(user, "User profile"); controls.Children.Add(user);
+        var help = Btn("", "circle-question-mark", () => Dialog("Technite operations help", $"Operator support\n\nOperations desk: {DemoIdentity?.Name ?? "Unavailable"}\nHall: " + hall + "\nApplication: Technite AV Operations 1.0.0\nEnvironment: Simulated devices · local prototype"), "ghost"); help.Width = 36; help.Height = 36; AutomationProperties.SetName(help, "Help"); controls.Children.Add(help);
+        var user = Btn("", click: ShowOperatorProfile, kind: "ghost"); user.Width = Mobile ? 30 : 36; user.Height = 36; user.Content = new OverflowAvatar { Width = Mobile ? 30 : 36, Height = 36, Initials = DemoIdentity?.Initials ?? "?" }; AutomationProperties.SetName(user, "User profile");
+        AutomationProperties.SetItemStatus(user, $"Name={DemoIdentity?.Name ?? "Not authenticated"}; Initials={DemoIdentity?.Initials ?? "?"}; Role={DemoIdentity?.ProfileRole ?? "Unavailable"}");
+        user.IsEnabled = DemoIdentity is not null; controls.Children.Add(user);
         for (var i = 1; i < controls.Children.Count; i++) ((FrameworkElement)controls.Children[i]).Margin = new(Mobile ? 1 : Narrow ? 10 : 20, 0, 0, 0);
         if (Mobile) foreach (var button in controls.Children.OfType<Button>()) if (button != eventButton) button.Width = 30;
         if (Mobile) controls.HorizontalAlignment = HorizontalAlignment.Left;
@@ -463,7 +479,9 @@ public sealed class LovableShell : Grid
         if (vm!.Demo != null && vm.CurrentPageKey == "agenda")
             return V(new AVSystem.Desktop.Views.AgendaView(vm.Demo,
                 () => vm.Administration is { Users.Count: > 0 } admin && admin.Can("Manage agenda"),
-                vm.PendingTalkNavigation, vm.MayViewTalk, vm.CompleteTalkNavigation));
+                vm.PendingTalkNavigation, vm.MayViewTalk, vm.CompleteTalkNavigation,
+                () => vm.Administration is { Users.Count: > 0 } actor ? new(actor.CurrentUser.Id, actor.CurrentUser.Name) :
+                    throw new UnauthorizedAccessException("The Demo operator identity is unavailable.")));
         if (vm!.Demo != null && vm.CurrentPageKey is ("synchronization" or "readiness" or "recovery"))
             return V(new AVSystem.Desktop.Views.DemoOperationsView(vm.Demo, vm.CurrentPageKey, key => vm.NavigateCommand.Execute(key)));
         if (vm!.CurrentPageKey == "events") return V(new AVSystem.Desktop.Views.EventsView(vm.Events));
@@ -698,10 +716,11 @@ public sealed class LovableShell : Grid
     // without WPF's automatic layout clip on an oversized child control.
     private sealed class OverflowAvatar : FrameworkElement
     {
+        public string Initials { get; init; } = "?";
         protected override void OnRender(DrawingContext dc)
         {
             var center = new Point(ActualWidth / 2, ActualHeight / 2); dc.DrawEllipse(B(Accent), null, center, 24, 24);
-            var text = new FormattedText("MA", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Font(750), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 17, B(Primary), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+            var text = new FormattedText(Initials, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(Font(750), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 17, B(Primary), VisualTreeHelper.GetDpi(this).PixelsPerDip);
             dc.DrawText(text, new Point(center.X - text.Width / 2, center.Y - text.Height / 2));
         }
     }

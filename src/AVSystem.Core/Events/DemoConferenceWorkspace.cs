@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace AVSystem.Core.Events;
 
 public sealed record DemoTalkState(string TalkId, string? PresentationId, string Status, string FileName, string Version, string TargetDevice, DateTimeOffset UpdatedAt);
-public sealed record DemoActivity(string Id, string Message, DateTimeOffset At);
+public sealed record DemoActivity(string Id, string Message, DateTimeOffset At, string? ActorId = null, string? ActorName = null);
 public sealed record DemoStatistics(int Events, int Days, int Halls, int Sessions, int Lectures, int Speakers, int Presentations, int Ready, int Attention);
 
 // Demo-only state layered over the gated static catalog. It is not an API, cloud sync, or transfer journal.
@@ -12,6 +12,7 @@ public sealed class DemoConferenceWorkspace
     private sealed record Persisted(Dictionary<string, DemoTalkState> States, List<DemoActivity> Activity);
     private readonly IEventCatalogProvider provider;
     private readonly string statePath;
+    private readonly Func<AVSystem.Core.Demo.DemoUser>? currentOperator;
     private readonly object gate = new();
     private Dictionary<string, DemoTalkState> states = new(StringComparer.Ordinal);
     private List<DemoActivity> activity = [];
@@ -23,7 +24,12 @@ public sealed class DemoConferenceWorkspace
         Catalog.Talks.Sum(t => t.Presentations.Length), States.Values.Count(s => s.Status is "Ready" or "Verified"), States.Values.Count(s => s.Status is "Needs attention" or "Missing"));
     public IEnumerable<CatalogTalk> CurrentLectures => Catalog.Talks.Take(2);
     public IEnumerable<CatalogTalk> UpcomingLectures => Catalog.Talks.Skip(2).Take(4);
-    public DemoConferenceWorkspace(IEventCatalogProvider provider, string statePath) { this.provider = provider; this.statePath = statePath; }
+    public DemoConferenceWorkspace(IEventCatalogProvider provider, string statePath, Func<AVSystem.Core.Demo.DemoUser>? currentOperator = null) { this.provider = provider; this.statePath = statePath; this.currentOperator = currentOperator; }
+    private DemoActivity NewActivity(string id, string message)
+    {
+        var actor = currentOperator?.Invoke();
+        return new(id, message, DateTimeOffset.UtcNow, actor?.Id, actor?.Name);
+    }
     public async Task LoadAsync(CancellationToken ct = default)
     {
         AvailableEvents = await provider.GetEventsAsync(new CatalogQuery(), ct);
@@ -45,17 +51,17 @@ public sealed class DemoConferenceWorkspace
     {
         var selected = await provider.GetDetailsAsync(eventId, ct) ?? throw new InvalidOperationException("The selected demo event is unavailable.");
         Catalog = selected;
-        lock (gate) { states = Defaults(selected); activity.Insert(0, new("event-" + Guid.NewGuid().ToString("N"), $"Demo event selected: {selected.Name}", DateTimeOffset.UtcNow)); }
+        lock (gate) { states = Defaults(selected); activity.Insert(0, NewActivity("event-" + Guid.NewGuid().ToString("N"), $"Demo event selected: {selected.Name}")); }
         await SaveAsync();
     }
     public async Task SetStatusAsync(string talkId, string status)
     {
-        lock (gate) { if (!states.TryGetValue(talkId, out var state)) return; states[talkId] = state with { Status = status, UpdatedAt = DateTimeOffset.UtcNow }; activity.Insert(0, new("status-" + Guid.NewGuid().ToString("N"), $"Demo status changed: {Talk(talkId).Title} → {status}", DateTimeOffset.UtcNow)); }
+        lock (gate) { if (!states.TryGetValue(talkId, out var state)) return; states[talkId] = state with { Status = status, UpdatedAt = DateTimeOffset.UtcNow }; activity.Insert(0, NewActivity("status-" + Guid.NewGuid().ToString("N"), $"Demo status changed: {Talk(talkId).Title} → {status}")); }
         await SaveAsync();
     }
     public async Task AssignAsync(string talkId, string presentationId, string fileName)
     {
-        lock (gate) { if (!states.TryGetValue(talkId, out var state)) return; states[talkId] = state with { PresentationId = presentationId, FileName = fileName, Status = "Prepared", Version = "v2", UpdatedAt = DateTimeOffset.UtcNow }; activity.Insert(0, new("assign-" + Guid.NewGuid().ToString("N"), $"Demo presentation assigned: {Talk(talkId).Title}", DateTimeOffset.UtcNow)); }
+        lock (gate) { if (!states.TryGetValue(talkId, out var state)) return; states[talkId] = state with { PresentationId = presentationId, FileName = fileName, Status = "Prepared", Version = "v2", UpdatedAt = DateTimeOffset.UtcNow }; activity.Insert(0, NewActivity("assign-" + Guid.NewGuid().ToString("N"), $"Demo presentation assigned: {Talk(talkId).Title}")); }
         await SaveAsync();
     }
     public async Task ResetAsync() { lock (gate) { states = Defaults(Catalog); activity = [new("demo-reset", "Demo data reset locally", DateTimeOffset.UtcNow)]; } await SaveAsync(); }

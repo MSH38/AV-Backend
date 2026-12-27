@@ -917,8 +917,8 @@ public sealed class PresentationsView : StackPanel
         if (name is not null && (Guid.TryParse(name, out _) || name.StartsWith("USR-", StringComparison.OrdinalIgnoreCase) ||
             name.StartsWith("operator-", StringComparison.OrdinalIgnoreCase) || name.Contains('@')))
         {
-            var matches = admin?.Users.Where(u => u.Id == name || u.Email == name).ToArray();
-            return matches is { Length: 1 } ? matches[0].Name : "Unavailable";
+            // A current profile cannot supply a missing historical name snapshot.
+            return "Unavailable";
         }
         return IdentityName(name, null);
     }
@@ -936,6 +936,7 @@ public sealed class PresentationsView : StackPanel
         // Legacy local uploads carry a name in Source, but never infer the uploader
         // from associated speakers or expose unknown/internal source identifiers.
         var legacy = version.Source.StartsWith("USB:", StringComparison.Ordinal) ? version.Source[4..] : "";
+        if (legacy == DemoAdministrationWorkspace.LegacyOperatorName) return legacy;
         var matches = admin?.Users.Where(u => u.Id == legacy || u.Name == legacy).ToArray();
         return matches is { Length: 1 } ? matches[0].Name : "Unavailable";
     }

@@ -5,6 +5,7 @@ using Microsoft.Data.Sqlite;
 
 var mode = args[0]; var root = Path.GetFullPath(args[1]);
 var catalog = (await StaticEventCatalogProvider.ForLovableReference().GetDetailsAsync("EVT-2026-042"))!;
+if (mode is "english-checkpoint" or "english-verify") { await EnglishIdentityFixtures.Run(root, mode == "english-checkpoint"); return; }
 if (mode == "historical-seed") { await HistoricalFixtures.Seed(root, catalog); return; }
 if (mode == "historical-verify") { await HistoricalFixtures.Verify(root, catalog, int.Parse(args[2])); return; }
 if (mode == "review-checkpoint") { await ReviewFixtures.Checkpoint(root); return; }

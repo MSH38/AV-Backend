@@ -26,7 +26,7 @@ public sealed class EventCatalogTests
         Assert.Equal(16, events.Sum(e => e.Speakers.Length));
         foreach (var e in events)
         {
-            Assert.Contains(e.Speakers, s => s.Name.Any(c => c is >= '\u0600' and <= '\u06ff'));
+            Assert.All(e.Speakers, s => Assert.DoesNotMatch(@"\p{IsArabic}", $"{s.Name} {s.Title} {s.Affiliation} {s.Specialty}"));
             Assert.Contains(e.Speakers, s => s.Title != null && s.Affiliation != null && s.Specialty != null);
             Assert.Contains(e.Speakers, s => s.Title == null && s.Affiliation == null && s.Specialty == null);
             Assert.Contains(e.Speakers, s => s.Name.Length > 40);

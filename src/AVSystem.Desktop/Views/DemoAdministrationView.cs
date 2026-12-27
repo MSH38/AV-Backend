@@ -50,8 +50,9 @@ public sealed class DemoAdministrationView : StackPanel
         Refresh();
         return root;
     }
-    private UIElement AssignmentTab() => EventsDesign.Panel("Device assignments", EventsDesign.Text("Media Server · Mohamed Ali\nPodium A · Youssef Ibrahim\nAV Control Laptop · Nadia Farouk\n\nAssignments are fictional demo records and do not alter the trusted-device registry.", 12));
-    private UIElement HallTab() => EventsDesign.Panel("Hall setups", EventsDesign.Text("Grand Ballroom · Mohamed Ali · Assigned\nHall B · Youssef Ibrahim · Assigned\nHall C · Nadia Farouk · Assigned\n\nProduction authority remains with the existing OBS and timer services.", 12));
+    private string MediaServerOperator => model.Users.SingleOrDefault(u => u.Id == DemoAdministrationWorkspace.DevelopmentOperatorId)?.Name ?? "Unavailable";
+    private UIElement AssignmentTab() => EventsDesign.Panel("Device assignments", EventsDesign.Text($"Media Server · {MediaServerOperator}\nPodium A · Youssef Ibrahim\nAV Control Laptop · Nadia Farouk\n\nAssignments are fictional demo records and do not alter the trusted-device registry.", 12));
+    private UIElement HallTab() => EventsDesign.Panel("Hall setups", EventsDesign.Text($"Grand Ballroom · {MediaServerOperator} · Assigned\nHall B · Youssef Ibrahim · Assigned\nHall C · Nadia Farouk · Assigned\n\nProduction authority remains with the existing OBS and timer services.", 12));
     private UIElement RolesTab()
     {
         var root = new StackPanel { Margin = new(14) }; var selected = new ComboBox { ItemsSource = model.Roles.ToArray(), DisplayMemberPath = "Name", SelectedIndex = 0, Width = 280 }; EventsDesign.StyleCombo(selected); var perms = EventsDesign.Text("", 12); var update = new Button();
