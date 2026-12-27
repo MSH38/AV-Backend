@@ -9,6 +9,9 @@ if (mode == "historical-seed") { await HistoricalFixtures.Seed(root, catalog); r
 if (mode == "historical-verify") { await HistoricalFixtures.Verify(root, catalog, int.Parse(args[2])); return; }
 if (mode == "review-checkpoint") { await ReviewFixtures.Checkpoint(root); return; }
 if (mode == "review-verify") { await ReviewFixtures.Verify(root); return; }
+if (mode == "default-inspect") { await DefaultSelectionFixtures.Inspect(root); return; }
+if (mode == "default-checkpoint") { await DefaultSelectionFixtures.Checkpoint(root); return; }
+if (mode == "default-verify") { await DefaultSelectionFixtures.Verify(root); return; }
 if (mode == "layout-longname")
 {
     if (!root.Contains(Path.Combine("testing", "speakers-functional-acceptance", "actual-run-history-"), StringComparison.OrdinalIgnoreCase))

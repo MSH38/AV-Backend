@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][int]$ProcessId,[Parameter(Mandatory)][string]$FixtureRoot,[switch]$VisualOnly,[switch]$ReviewDetails,[switch]$RestartReviews)
+param([Parameter(Mandatory)][int]$ProcessId,[Parameter(Mandatory)][string]$FixtureRoot,[switch]$VisualOnly,[switch]$ReviewDetails,[switch]$RestartReviews,[switch]$DefaultIdentity,[switch]$RestartDefault)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
@@ -18,12 +18,13 @@ public static class CleanupMouse{
  [DllImport("user32.dll")]public static extern void keybd_event(byte key,byte scan,uint flags,UIntPtr extra);
  [DllImport("user32.dll")]public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
  [DllImport("user32.dll")]public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+ [DllImport("user32.dll")]public static extern uint GetDpiForWindow(IntPtr h);
  public static void Resize(IntPtr h,int width,int height){SetThreadDpiAwarenessContext(new IntPtr(-4));for(int i=0;i<5;i++){R c,w;GetClientRect(h,out c);GetWindowRect(h,out w);MoveWindow(h,0,0,width+w.Right-w.L-c.Right,height+w.Bottom-w.T-c.Bottom,true);System.Threading.Thread.Sleep(250);GetClientRect(h,out c);if(c.Right==width&&c.Bottom==height)return;}throw new Exception("Requested viewport unavailable");}
  public static void Save(IntPtr h,string path){System.Threading.Thread.Sleep(600);R r;GetClientRect(h,out r);using(var b=new Bitmap(r.Right,r.Bottom))using(var g=Graphics.FromImage(b)){var dc=g.GetHdc();try{if(!PrintWindow(h,dc,3))throw new Exception("Native capture failed");}finally{g.ReleaseHdc(dc);}b.Save(path,System.Drawing.Imaging.ImageFormat.Png);}}
 }
 '@
 $p=Get-Process -Id $ProcessId
-$required=if($ReviewDetails){'*ReviewDetails-Demo-Release\AVSystem.Desktop.exe'}else{'*HistoryCleanup-Demo-Release\AVSystem.Desktop.exe'}
+$required=if($DefaultIdentity){'*DefaultIdentity-Demo-Release\AVSystem.Desktop.exe'}elseif($ReviewDetails){'*ReviewDetails-Demo-Release\AVSystem.Desktop.exe'}else{'*HistoryCleanup-Demo-Release\AVSystem.Desktop.exe'}
 if($p.Path -notlike $required){throw 'Exact corrected executable required'}
 $wc=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty,$ProcessId)
 for($i=0;$i -lt 150;$i++){$window=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,$wc)|Where-Object {$_.Current.Name -like 'Technite*Event Operations'}|Select-Object -First 1;if($window){break};Start-Sleep -Milliseconds 100}
@@ -52,6 +53,58 @@ function Click($value,[switch]$Id){
 function Key($key){Focus-Native;[CleanupMouse]::keybd_event($key,0,0,[UIntPtr]::Zero);[CleanupMouse]::keybd_event($key,0,2,[UIntPtr]::Zero);Start-Sleep -Milliseconds 350}
 $pres='EVT-2026-042-TALK-02-PRES-01'
 function Open-History{Click ('History:EVT-2026-042-TALK-02:'+$pres) -Id;$null=Wait HistoryCloseTop -Id}
+if($DefaultIdentity){
+ $expected=Get-Content -Raw (Join-Path $FixtureRoot 'default-selection-before.json')|ConvertFrom-Json
+ [CleanupMouse]::Resize($handle,1440,900)
+ if(Find PromoteVersionCloseTop -Id){Click PromoteVersionCloseTop -Id}
+ if(Find VersionDetailsCloseTop -Id){Click VersionDetailsCloseTop -Id}
+ if(!(Find HistoryCloseTop -Id)){Click Presentations;Open-History}
+ function Check-Selection($number){
+  $null=Wait ('Default presentation: v'+$number+' '+[char]0xB7+' Explicit selection')
+  $null=Wait ('Set by: '+$expected.UserName)
+  $date=Wait DefaultSelectedAt -Id
+  if([string]::IsNullOrWhiteSpace($date.Current.Name)){throw 'Selection timestamp missing'}
+ }
+ function Promotion($number){Click ('DefaultVersion:'+('{0}-V{1:000}' -f $pres,$number)) -Id;$null=Wait PromoteVersionCloseTop -Id}
+ function Check-Details{
+  Click ('DetailsVersion:'+('{0}-V{1:000}' -f $pres,$expected.OriginalVersion)) -Id
+  $null=Wait VersionDetailsCloseTop -Id
+  $null=Wait ('Set by: '+$expected.UserName)
+  $c=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Text)
+  if(!((Root).FindAll([Windows.Automation.TreeScope]::Descendants,$c)|Where-Object {$_.Current.IsEnabled -and $_.Current.Name -like 'Selected at: *'})){throw 'Details selection timestamp missing'}
+  [CleanupMouse]::Save($handle,(Join-Path $FixtureRoot 'default-selection-details.png'))
+  Click VersionDetailsCloseTop -Id
+ }
+ if($RestartDefault){
+  Check-Selection $expected.OriginalVersion;Check-Details
+  [CleanupMouse]::Save($handle,(Join-Path $FixtureRoot 'default-selection-after-restart.png'))
+  Write-Output 'PASS: actual selector and timestamp persist after restart in History and Details. History left open.'
+  return
+ }
+ Promotion $expected.FirstVersion
+ $cancel=(Wait Cancel -Button).Current.BoundingRectangle;$confirm=(Wait Confirm -Button).Current.BoundingRectangle
+ $c=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Text)
+ $event=(Root).FindAll([Windows.Automation.TreeScope]::Descendants,$c)|Where-Object {$_.Current.IsEnabled -and $_.Current.Name -like 'Event: *'}|Select-Object -Last 1
+ $scale=96.0/[CleanupMouse]::GetDpiForWindow($handle)
+ $gap=($confirm.Left-$cancel.Right)*$scale;$above=($cancel.Top-$event.Current.BoundingRectangle.Bottom)*$scale
+ if([Math]::Abs($gap-12) -gt 0.1 -or [Math]::Abs($above-16) -gt 0.1 -or $cancel.Height*$scale -ne 32 -or $confirm.Height*$scale -ne 32){throw 'Confirmation spacing/heights regressed'}
+ [pscustomobject]@{GapDIP=$gap;AboveDIP=$above;HeightDIP=$cancel.Height*$scale}|ConvertTo-Json|Set-Content (Join-Path $FixtureRoot 'default-selection-spacing.json')
+ [CleanupMouse]::Save($handle,(Join-Path $FixtureRoot 'default-selection-danger-close.png'))
+ if($VisualOnly){Write-Output 'Visual-only confirmation inspection; no selections modified.';return}
+ Click PromoteVersionCloseTop -Id
+ $null=Wait ('Default presentation: v'+$expected.OriginalVersion+' '+[char]0xB7+' Explicit selection')
+ Promotion $expected.FirstVersion;Click Cancel
+ $null=Wait ('Default presentation: v'+$expected.OriginalVersion+' '+[char]0xB7+' Explicit selection')
+ Promotion $expected.FirstVersion;Key 27
+ if(Find PromoteVersionCloseTop -Id){throw 'Escape did not dismiss promotion'}
+ Promotion $expected.FirstVersion;Click Confirm;Check-Selection $expected.FirstVersion
+ [CleanupMouse]::Save($handle,(Join-Path $FixtureRoot 'default-selection-first.png'))
+ Promotion $expected.OriginalVersion;Click Confirm;Check-Selection $expected.OriginalVersion
+ Check-Details
+ [CleanupMouse]::Save($handle,(Join-Path $FixtureRoot 'default-selection-identity.png'))
+ Write-Output 'PASS: red X, Cancel and Escape leave default unchanged; two actual Confirm promotions refresh selector/timestamp; Details attribution and 12/16/32 DIP geometry verified.'
+ return
+}
 if($ReviewDetails){
  $expected=Get-Content -Raw (Join-Path $FixtureRoot 'review-checkpoint.json')|ConvertFrom-Json
  [CleanupMouse]::Resize($handle,1440,900)

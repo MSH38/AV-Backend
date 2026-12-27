@@ -12,6 +12,8 @@ namespace AVSystem.Infrastructure.Events;
 public sealed record PresentationOperatorIdentity(string? Id, string DisplayName, string Kind);
 public sealed record PresentationReviewDecision(string Status, string? ReviewerId, string? ReviewerName,
     string? IdentitySource, DateTime ReviewedAtUtc, string Notes);
+public sealed record PresentationDefaultSelection(Guid VersionId, string? UserId, string? UserName,
+    DateTime SelectedAtUtc, string? IdentitySource);
 
 public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorizeReview = null,
     Func<PresentationOperatorIdentity>? currentOperator = null)
@@ -27,6 +29,7 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
     public IReadOnlyDictionary<Guid, PresentationOperatorIdentity> Uploaders { get; private set; } = new Dictionary<Guid, PresentationOperatorIdentity>();
     public IReadOnlyDictionary<Guid, string> VersionNotes { get; private set; } = new Dictionary<Guid, string>();
     public IReadOnlyDictionary<Guid, Guid> ExplicitDefaults { get; private set; } = new Dictionary<Guid, Guid>();
+    public IReadOnlyDictionary<Guid, PresentationDefaultSelection> DefaultSelections { get; private set; } = new Dictionary<Guid, PresentationDefaultSelection>();
     private LocalDbContext Open() => new LocalDbContextFactory().CreateDbContext([layout!.DatabasePath]);
 
     public async Task InitializeAsync(CatalogEvent catalog, IEnumerable<AgendaSlot> slots)
@@ -120,7 +123,22 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
         ExplicitDefaults = defaults.GroupBy(d => d.LocalPresentationId)
             .ToDictionary(g => g.Key, g => g.First().LocalPresentationVersionId);
         var audit = await db.AuditEvents.AsNoTracking().Where(a => a.LocalEventId == eventId &&
-            (a.Action == "PresentationHumanReview" || a.Action == "PresentationVersionNote" || a.Action == "PresentationUploader")).ToListAsync();
+            (a.Action == "PresentationHumanReview" || a.Action == "PresentationVersionNote" || a.Action == "PresentationUploader" ||
+                a.Action == "PresentationDefaultSelected")).ToListAsync();
+        DefaultSelections = defaults.GroupBy(d => d.LocalPresentationId).ToDictionary(g => g.Key, g =>
+        {
+            var selection = g.First();
+            var latest = audit.Where(a => a.Action == "PresentationDefaultSelected" && a.TargetId == selection.LocalPresentationId.ToString("D"))
+                .OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id).FirstOrDefault();
+            using var payload = JsonDocument.Parse(latest?.AfterJson ?? "{}");
+            var json = payload.RootElement;
+            string? Text(string name) => json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+            var matching = Guid.TryParse(Text("versionId"), out var versionId) && versionId == selection.LocalPresentationVersionId;
+            return new PresentationDefaultSelection(selection.LocalPresentationVersionId,
+                matching ? Text("actorId") : null,
+                matching ? Text("actorDisplayName") ?? Text("actor") ?? selection.SelectedBy : selection.SelectedBy,
+                selection.SelectedAtUtc, matching ? Text("identitySource") : null);
+        });
         ReviewStatus = audit.Where(a => a.Action == "PresentationHumanReview" && Guid.TryParse(a.TargetId, out _))
             .GroupBy(a => Guid.Parse(a.TargetId!)).ToDictionary(g => g.Key,
                 g => g.OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id).First().Result!);
@@ -351,6 +369,12 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
     public async Task PromoteAsync(Guid presentationId, Guid versionId, string actor)
     {
         if (authorizeReview is not null) EnsureReviewAuthorized();
+        var selector = currentOperator?.Invoke();
+        if (currentOperator is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(selector?.Id);
+            ArgumentException.ThrowIfNullOrWhiteSpace(selector?.DisplayName);
+        }
         await using var db = Open();
         var item = await db.Presentations.Include(x => x.RuntimeState).Include(x => x.Versions)
             .SingleAsync(x => x.Id == presentationId && x.LocalEventId == eventId);
@@ -369,7 +393,11 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
                 .Select(a => a.Result).FirstOrDefaultAsync();
             if (decision != "Approved") throw new InvalidOperationException("Approve the eligible version before setting it as default.");
         }
-        await lifecycle.SelectDefaultVersionAsync(db, presentationId, versionId, actor);
+        if (authorizeReview is not null) EnsureReviewAuthorized();
+        if (selector is not null && currentOperator!().Id != selector.Id)
+            throw new UnauthorizedAccessException("The operator changed during default selection. Please retry.");
+        await lifecycle.SelectDefaultVersionAsync(db, presentationId, versionId, selector?.DisplayName ?? actor,
+            selectedByUserId: selector?.Id, identitySource: selector?.Kind);
         if (item.LocalTalkId is { } talkId)
             await lifecycle.SynchronizeTalkFolderAsync(db, layout.RootPath, talkId);
     }

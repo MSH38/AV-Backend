@@ -11,6 +11,88 @@ namespace AVSystem.Core.Tests;
 public sealed class PresentationReviewIdentityTests
 {
     [Fact]
+    public async Task Default_selection_records_selector_not_reviewer_and_preserves_the_version_chain_after_restart()
+    {
+        await using var f = await Fixture.Create();
+        var talk = (await f.Workspace.ReadAsync()).Single(t => t.Presentations.Any(p => p.Id == f.Version.LocalPresentationId));
+        var source = Path.Combine(f.Root, "second.pdf");
+        await File.WriteAllTextAsync(source, "%PDF-1.4\n% A distinct fictional default selection version\n%%EOF");
+        await f.Workspace.ImportAsync(talk.Id, talk.Presentations.Single().StablePresentationId, source, "Uploader");
+        var second = (await f.Workspace.ReadAsync()).Single(t => t.Id == talk.Id).Presentations.Single().Versions.MaxBy(v => v.VersionNumber)!;
+        await using (var db = f.Open())
+            await new PresentationImportReadinessService(scanner: new IsolatedScanner()).CompleteScanAsync(db, Path.GetDirectoryName(db.Database.GetDbConnection().DataSource)!, second.Id);
+        await f.Workspace.ReviewAsync(f.Version.Id, true, "Reviewer", "Approved first");
+        await f.Workspace.ReviewAsync(second.Id, true, "Reviewer", "Approved second");
+        f.Operator = new("selector-2", "Lina Fictional Selector", "Authorized test identity");
+        await f.Workspace.PromoteAsync(f.Version.LocalPresentationId, f.Version.Id, "Untrusted caller label");
+        f.Operator = new("selector-3", "Omar Fictional Selector", "Authorized test identity");
+        await f.Workspace.PromoteAsync(f.Version.LocalPresentationId, second.Id, "Untrusted caller label");
+        var restarted = new DemoPresentationWorkspace(f.Root, () => true);
+        await restarted.InitializeAsync(f.Catalog, DemoAgendaSchedule.Effective(f.Catalog, [], []).Values);
+        await restarted.ReadAsync();
+        var selection = restarted.DefaultSelections[f.Version.LocalPresentationId];
+        Assert.Equal("selector-3", selection.UserId);
+        Assert.Equal("Omar Fictional Selector", selection.UserName);
+        Assert.Equal(second.Id, selection.VersionId);
+        await using var check = f.Open();
+        var history = await check.AuditEvents.Where(a => a.Action == "PresentationDefaultSelected").OrderBy(a => a.OccurredAtUtc).ToListAsync();
+        Assert.Equal(2, history.Count);
+        using var first = JsonDocument.Parse(history[0].AfterJson!);
+        using var last = JsonDocument.Parse(history[1].AfterJson!);
+        Assert.Equal(second.Id, first.RootElement.GetProperty("previousVersionId").GetGuid());
+        Assert.Equal("selector-2", first.RootElement.GetProperty("actorId").GetString());
+        Assert.Equal(f.Version.Id, last.RootElement.GetProperty("previousVersionId").GetGuid());
+        Assert.Equal(talk.Id, last.RootElement.GetProperty("talkId").GetGuid());
+        Assert.Equal(talk.ExternalTalkId, last.RootElement.GetProperty("stableTalkId").GetString());
+        Assert.Equal(history[1].OccurredAtUtc, selection.SelectedAtUtc);
+        Assert.Equal(2, await check.AuditEvents.CountAsync(a => a.Action == "PresentationHumanReview"));
+        Assert.Empty(await check.SyncQueue.ToListAsync());
+    }
+
+    [Fact]
+    public async Task Default_and_audit_roll_back_together_when_audit_persistence_fails()
+    {
+        await using var f = await Fixture.Create();
+        await f.Workspace.ReviewAsync(f.Version.Id, true, "Reviewer", "Eligible");
+        await using (var db = f.Open())
+            await db.Database.ExecuteSqlRawAsync("CREATE TRIGGER reject_default_audit BEFORE INSERT ON AuditEvents WHEN NEW.Action='PresentationDefaultSelected' BEGIN SELECT RAISE(ABORT, 'isolated selection failure'); END;");
+        await Assert.ThrowsAnyAsync<Exception>(() => f.Workspace.PromoteAsync(f.Version.LocalPresentationId, f.Version.Id, "Selector"));
+        await using var check = f.Open();
+        Assert.Null((await check.Presentations.SingleAsync(p => p.Id == f.Version.LocalPresentationId)).DefaultVersionId);
+        Assert.Empty(await check.DefaultVersionSelections.ToListAsync());
+        Assert.Equal(0, await check.AuditEvents.CountAsync(a => a.Action == "PresentationDefaultSelected"));
+    }
+
+    [Fact]
+    public async Task Historical_missing_selector_stays_unknown_and_automatic_fallback_creates_no_explicit_actor()
+    {
+        await using var f = await Fixture.Create();
+        await f.Workspace.ReadAsync();
+        Assert.Empty(f.Workspace.DefaultSelections);
+        await using (var db = f.Open())
+        {
+            db.DefaultVersionSelections.Add(new() { LocalPresentationId = f.Version.LocalPresentationId,
+                LocalPresentationVersionId = f.Version.Id, SelectedBy = null, SelectionSource = "Explicit", SelectedAtUtc = DateTime.UtcNow });
+            await db.SaveChangesAsync();
+        }
+        await f.Workspace.ReadAsync();
+        Assert.Null(f.Workspace.DefaultSelections[f.Version.LocalPresentationId].UserId);
+        Assert.Null(f.Workspace.DefaultSelections[f.Version.LocalPresentationId].UserName);
+    }
+
+    [Fact]
+    public async Task Unauthorized_default_selection_does_not_add_an_audit_or_change_the_default()
+    {
+        await using var f = await Fixture.Create();
+        await f.Workspace.ReviewAsync(f.Version.Id, true, "Reviewer", "Eligible");
+        f.Authorized = false;
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => f.Workspace.PromoteAsync(f.Version.LocalPresentationId, f.Version.Id, "Selector"));
+        await using var check = f.Open();
+        Assert.Empty(await check.DefaultVersionSelections.ToListAsync());
+        Assert.Equal(0, await check.AuditEvents.CountAsync(a => a.Action == "PresentationDefaultSelected"));
+    }
+
+    [Fact]
     public async Task Decisions_keep_stable_identity_name_timestamp_notes_and_append_only_history_after_restart()
     {
         await using var fixture = await Fixture.Create();

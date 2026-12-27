@@ -666,8 +666,11 @@ public sealed class PresentationsView : StackPanel
                         }
                     }, "primary");
                     var cancel = EventsDesign.Button("Cancel", () => { dismiss(); return Task.CompletedTask; }, "outline");
-                    dismiss = Modal($"Promote version {v.VersionNumber}?", "This version will become the default for future preparation. The previous default is preserved.",
-                        Sub($"Event: {demo?.Catalog.Name}"), new StackPanel { Orientation = Orientation.Horizontal, Children = { cancel, confirm } }, 512);
+                    cancel.Margin = new(0, 0, 12, 0);
+                    // This confirmation's existing modal footer supplies 16 DIP above the row.
+                    dismiss = ShowModal(this, $"Promote version {v.VersionNumber}?", "This version will become the default for future preparation. The previous default is preserved.",
+                        Sub($"Event: {demo?.Catalog.Name}"), new StackPanel { Orientation = Orientation.Horizontal, Children = { cancel, confirm } },
+                        512, historyStyle: true, scope: "PromoteVersion");
                     return Task.CompletedTask;
                 }, "teal-outline", "star");
                 button.IsEnabled = MayManage && review == "Approved" && v.IsEligible && v.IsLocallyAvailable && presentation.RuntimeState?.ActiveVersionId is null &&
@@ -702,7 +705,7 @@ public sealed class PresentationsView : StackPanel
                 EventsDesign.Stack(statusBadges,
                     WrappedSub($"Validation: {v.ValidationStatus} · Antivirus: {v.ScanStatus}"),
                     Sub(data.DeviceStatus.GetValueOrDefault(v.Id, "Devices not connected"))),
-                Badge(v.Id == selected?.Id ? "Current default" : "Not default", v.Id == selected?.Id ? "teal" : ""));
+                DefaultSelectionCell(presentation, v.Id == selected?.Id));
             foreach (Border cell in ((Grid)metadataRow.Child).Children) cell.Padding = new(17, 8, 17, 8);
             var metadataGrid = (Grid)metadataRow.Child;
             metadataGrid.RowDefinitions.Add(new() { Height = GridLength.Auto });
@@ -832,10 +835,23 @@ public sealed class PresentationsView : StackPanel
         note.TextChanged += (_, _) => Controls();
         Controls();
 
-        body.Children.Add(DetailSection("Presentation information",
+        var presentationInfo = new List<UIElement> {
             DetailValue("Speaker", Names(talk)), DetailValue("Version", $"v{version.VersionNumber}"),
             DetailValue("Uploaded by", UploaderName(version)),
-            DetailValue("Uploaded at", version.CreatedAtUtc.ToLocalTime().ToString("f", CultureInfo.CurrentCulture))));
+            DetailValue("Uploaded at", version.CreatedAtUtc.ToLocalTime().ToString("f", CultureInfo.CurrentCulture)) };
+        if (Default(presentation)?.Id == version.Id)
+        {
+            presentationInfo.Add(DetailValue("Default", "Current default"));
+            if (data.ExplicitDefaults.ContainsKey(presentation.Id))
+            {
+                var selection = data.DefaultSelections.GetValueOrDefault(presentation.Id);
+                presentationInfo.Add(DetailValue("Set by", DefaultSelectorName(selection)));
+                if (selection is { SelectedAtUtc: var at } && at != default)
+                    presentationInfo.Add(DetailValue("Selected at", at.ToLocalTime().ToString("f", CultureInfo.CurrentCulture)));
+            }
+            else presentationInfo.Add(DetailValue("Default selection", "Automatically selected"));
+        }
+        body.Children.Add(DetailSection("Presentation information", presentationInfo.ToArray()));
         body.Children.Add(DetailSection("Validation status",
             DetailValue("File validation", version.ValidationStatus), DetailValue("Antivirus scan", version.ScanStatus), eligibility));
         var decision = data.ReviewDecisions.GetValueOrDefault(version.Id);
@@ -872,6 +888,40 @@ public sealed class PresentationsView : StackPanel
         BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 1, 0, 0), Padding = new(0, 12, 0, 12),
         Child = EventsDesign.Stack(EventsDesign.Text(title, 13, 600), EventsDesign.Gap(EventsDesign.Stack(fields), 8))
     };
+
+    private FrameworkElement DefaultSelectionCell(LocalPresentation presentation, bool selected)
+    {
+        if (!selected) return Badge("Not default", "");
+        var cell = EventsDesign.Stack(Badge("Current default", "teal"));
+        if (!data.ExplicitDefaults.ContainsKey(presentation.Id))
+            cell.Children.Add(EventsDesign.Gap(WrappedSub("Automatically selected"), 4));
+        else
+        {
+            var selection = data.DefaultSelections.GetValueOrDefault(presentation.Id);
+            var actor = WrappedSub("Set by: " + DefaultSelectorName(selection));
+            AutomationProperties.SetAutomationId(actor, "DefaultSelectedBy");
+            cell.Children.Add(EventsDesign.Gap(actor, 4));
+            if (selection is { SelectedAtUtc: var at } && at != default)
+            {
+                var date = WrappedSub(at.ToLocalTime().ToString("dd MMM yyyy · HH:mm", CultureInfo.CurrentCulture));
+                AutomationProperties.SetAutomationId(date, "DefaultSelectedAt");
+                cell.Children.Add(date);
+            }
+        }
+        return cell;
+    }
+
+    private string DefaultSelectorName(PresentationDefaultSelection? selection)
+    {
+        var name = selection?.UserName;
+        if (name is not null && (Guid.TryParse(name, out _) || name.StartsWith("USR-", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("operator-", StringComparison.OrdinalIgnoreCase) || name.Contains('@')))
+        {
+            var matches = admin?.Users.Where(u => u.Id == name || u.Email == name).ToArray();
+            return matches is { Length: 1 } ? matches[0].Name : "Unavailable";
+        }
+        return IdentityName(name, null);
+    }
 
     private static TextBlock DetailValue(string label, string value)
     {

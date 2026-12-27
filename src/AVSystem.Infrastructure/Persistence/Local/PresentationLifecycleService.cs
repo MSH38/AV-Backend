@@ -112,19 +112,25 @@ public sealed class PresentationLifecycleService
         Guid presentationId,
         Guid versionId,
         string selectedBy,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? selectedByUserId = null,
+        string? identitySource = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(selectedBy);
-        var presentation = await db.Presentations.Include(x => x.Versions).SingleAsync(x => x.Id == presentationId, cancellationToken);
+        if (selectedByUserId is not null) ArgumentException.ThrowIfNullOrWhiteSpace(selectedByUserId);
+        await using var transaction = db.Database.CurrentTransaction is null
+            ? await db.Database.BeginTransactionAsync(cancellationToken) : null;
+        var presentation = await db.Presentations.Include(x => x.Versions).Include(x => x.Talk)
+            .SingleAsync(x => x.Id == presentationId, cancellationToken);
         var version = presentation.Versions.SingleOrDefault(x => x.Id == versionId)
             ?? throw new InvalidOperationException("The selected version does not belong to the presentation.");
         EnsureOperationallyReady(version);
+        var previous = (await ResolveDefaultVersionAsync(db, presentationId, cancellationToken))?.Id;
         // This relationship has a unique presentation key: it stores the current
         // explicit choice, not an append-only selection list. Preserve changes in
         // the audit journal while updating that choice in the same transaction.
         var selection = await db.DefaultVersionSelections.Where(x => x.LocalPresentationId == presentationId)
             .OrderByDescending(x => x.SelectedAtUtc).ThenByDescending(x => x.Id).FirstOrDefaultAsync(cancellationToken);
-        var previous = selection?.LocalPresentationVersionId;
         if (selection is null)
             db.DefaultVersionSelections.Add(selection = new LocalDefaultVersionSelection { LocalPresentationId = presentationId });
         selection.LocalPresentationVersionId = versionId;
@@ -133,10 +139,15 @@ public sealed class PresentationLifecycleService
         selection.SelectionSource = "Explicit";
         db.AuditEvents.Add(new LocalAuditEvent { LocalEventId = presentation.LocalEventId,
             Action = "PresentationDefaultSelected", TargetType = nameof(LocalPresentation), TargetId = presentationId.ToString("D"),
-            Result = "Selected", BeforeJson = System.Text.Json.JsonSerializer.Serialize(new { versionId = previous }),
-            AfterJson = System.Text.Json.JsonSerializer.Serialize(new { versionId, actor = selectedBy }) });
+            Result = "Selected", OccurredAtUtc = selection.SelectedAtUtc,
+            BeforeJson = System.Text.Json.JsonSerializer.Serialize(new { versionId = previous }),
+            AfterJson = System.Text.Json.JsonSerializer.Serialize(new { versionId, previousVersionId = previous,
+                stableVersionId = version.StableVersionId, actor = selectedBy, actorId = selectedByUserId,
+                actorDisplayName = selectedBy, identitySource, selectedAtUtc = selection.SelectedAtUtc,
+                talkId = presentation.LocalTalkId, stableTalkId = presentation.Talk?.ExternalTalkId }) });
         presentation.DefaultVersionId = versionId;
         await db.SaveChangesAsync(cancellationToken);
+        if (transaction is not null) await transaction.CommitAsync(cancellationToken);
         return version;
     }
 
