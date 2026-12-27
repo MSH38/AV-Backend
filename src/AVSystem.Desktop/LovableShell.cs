@@ -291,8 +291,17 @@ public sealed class LovableShell : Grid
     private static Dictionary<string, string> LoadIcons()
     { using var s = Application.GetResourceStream(new Uri("Assets/LovableIcons.json", UriKind.Relative))!.Stream; return JsonSerializer.Deserialize<Dictionary<string, string>>(s)!; }
 
+    internal void ResumeTalkLayout()
+    {
+        if (Math.Abs(lastWidth - ActualWidth) > .5 || Math.Abs(lastHeight - ActualHeight) > .5)
+            Dispatcher.InvokeAsync(Rebuild, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
     private void Rebuild()
     {
+        // Keep the existing talk chooser/editor/history alive through size and
+        // related page-property notifications. Each modal already handles sizing.
+        if (Children.OfType<FrameworkElement>().Any(e => Equals(e.Tag, "TalkWorkflowModal"))) return;
         if (rebuilding || ActualWidth < 100 || vm == null) return; rebuilding = true;
         try
         {
@@ -440,9 +449,10 @@ public sealed class LovableShell : Grid
         // Demo changes the data provider and capabilities, not the approved visual component.
         // Overview therefore uses this shared LovableShell dashboard in both modes.
         if (vm!.CurrentPageKey == "presentations")
-            return V(new AVSystem.Desktop.Views.PresentationsView(vm.Demo, vm.Administration, vm.Events?.ActiveEvent, hall));
+            return V(new AVSystem.Desktop.Views.PresentationsView(vm.Demo, vm.Administration, vm.Events?.ActiveEvent, hall,
+                vm.PendingTalkNavigation, vm.MayViewTalk, vm.CompleteTalkNavigation));
         if (vm!.Demo != null && vm.CurrentPageKey == "speakers")
-            return V(new AVSystem.Desktop.Views.SpeakersView(vm.Demo, vm.Administration, key => vm.NavigateCommand.Execute(key)));
+            return V(new AVSystem.Desktop.Views.SpeakersView(vm.Demo, vm.Administration, key => vm.NavigateCommand.Execute(key), vm.NavigateToTalkAsync));
         if (vm!.Demo != null && vm.CurrentPageKey is ("events" or "speakers" or "av-operator" or "audit"))
         {
             var tab = vm.CurrentPageKey switch { "events" or "agenda" => "events", "speakers" => "speakers", "presentations" => "presentations", "av-operator" => "av-operator", "audit" => "audit", _ => "overview" };
@@ -452,7 +462,8 @@ public sealed class LovableShell : Grid
             return V(new AVSystem.Desktop.Views.LiveControlView(vm.Demo));
         if (vm!.Demo != null && vm.CurrentPageKey == "agenda")
             return V(new AVSystem.Desktop.Views.AgendaView(vm.Demo,
-                () => vm.Administration is { Users.Count: > 0 } admin && admin.Can("Manage agenda")));
+                () => vm.Administration is { Users.Count: > 0 } admin && admin.Can("Manage agenda"),
+                vm.PendingTalkNavigation, vm.MayViewTalk, vm.CompleteTalkNavigation));
         if (vm!.Demo != null && vm.CurrentPageKey is ("synchronization" or "readiness" or "recovery"))
             return V(new AVSystem.Desktop.Views.DemoOperationsView(vm.Demo, vm.CurrentPageKey, key => vm.NavigateCommand.Execute(key)));
         if (vm!.CurrentPageKey == "events") return V(new AVSystem.Desktop.Views.EventsView(vm.Events));

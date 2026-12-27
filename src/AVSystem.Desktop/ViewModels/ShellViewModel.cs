@@ -45,7 +45,7 @@ public sealed class ShellViewModel : INotifyPropertyChanged
         if (events != null) events.PropertyChanged += (_, e) => {
             if (e.PropertyName == nameof(events.ActiveEvent)) PropertyChanged?.Invoke(this, new(nameof(CurrentEventText)));
         };
-        NavigateCommand = new RelayCommand(parameter => SelectPage(parameter?.ToString()));
+        NavigateCommand = new RelayCommand(parameter => { pendingTalk = null; SelectPage(parameter?.ToString()); });
         NavigationItems =
         [
             new("Overview", "overview", LayoutDashboardIcon, "WORKSPACE", null, true),
@@ -69,6 +69,32 @@ public sealed class ShellViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
     public ObservableCollection<NavigationItem> NavigationItems { get; }
     public ICommand NavigateCommand { get; }
+    private AVSystem.Infrastructure.Events.TalkNavigation? pendingTalk;
+    public async Task NavigateToTalkAsync(string page, AVSystem.Infrastructure.Events.TalkNavigation request)
+    {
+        if (page is not ("agenda" or "presentations")) throw new ArgumentException("Unsupported talk destination.");
+        if (Events is not null && Events.ActiveEvent?.Id != request.EventId && Demo?.Catalog is { } catalog &&
+            catalog.Id == request.EventId && Administration is { Users.Count: > 0 } admin && admin.Can("View events"))
+            await Events.OpenAsync(request.EventId);
+        pendingTalk = request;
+        SelectPage(page);
+    }
+    public AVSystem.Infrastructure.Events.TalkNavigation? ConsumeTalkNavigation()
+    {
+        var request = pendingTalk;
+        pendingTalk = null;
+        return request;
+    }
+    public AVSystem.Infrastructure.Events.TalkNavigation? PendingTalkNavigation() => pendingTalk;
+    public void CompleteTalkNavigation(AVSystem.Infrastructure.Events.TalkNavigation request)
+    {
+        if (ReferenceEquals(pendingTalk, request)) pendingTalk = null;
+    }
+    // Demo authorization is restricted to its loaded fictional event/halls.
+    // Production has no connected identity/package and therefore fails closed.
+    public bool MayViewTalk(string eventId, string hallId) => Demo?.Catalog is { } catalog &&
+        catalog.Id == eventId && catalog.Halls.Any(h => h.Id == hallId) &&
+        Administration is { Users.Count: > 0 } admin && admin.Can("View events");
     public AvOperatorViewModel AvOperator { get; }
     public AVSystem.Core.Events.EventCatalogWorkspace? Events { get; }
     public AVSystem.Core.Events.DemoConferenceWorkspace? Demo { get; }

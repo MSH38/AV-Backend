@@ -119,14 +119,22 @@ public sealed class PresentationLifecycleService
         var version = presentation.Versions.SingleOrDefault(x => x.Id == versionId)
             ?? throw new InvalidOperationException("The selected version does not belong to the presentation.");
         EnsureOperationallyReady(version);
-        var selection = new LocalDefaultVersionSelection
-        {
-            LocalPresentationId = presentationId,
-            LocalPresentationVersionId = versionId,
-            SelectedBy = selectedBy,
-            SelectionSource = "Explicit"
-        };
-        db.DefaultVersionSelections.Add(selection);
+        // This relationship has a unique presentation key: it stores the current
+        // explicit choice, not an append-only selection list. Preserve changes in
+        // the audit journal while updating that choice in the same transaction.
+        var selection = await db.DefaultVersionSelections.Where(x => x.LocalPresentationId == presentationId)
+            .OrderByDescending(x => x.SelectedAtUtc).ThenByDescending(x => x.Id).FirstOrDefaultAsync(cancellationToken);
+        var previous = selection?.LocalPresentationVersionId;
+        if (selection is null)
+            db.DefaultVersionSelections.Add(selection = new LocalDefaultVersionSelection { LocalPresentationId = presentationId });
+        selection.LocalPresentationVersionId = versionId;
+        selection.SelectedAtUtc = DateTime.UtcNow;
+        selection.SelectedBy = selectedBy;
+        selection.SelectionSource = "Explicit";
+        db.AuditEvents.Add(new LocalAuditEvent { LocalEventId = presentation.LocalEventId,
+            Action = "PresentationDefaultSelected", TargetType = nameof(LocalPresentation), TargetId = presentationId.ToString("D"),
+            Result = "Selected", BeforeJson = System.Text.Json.JsonSerializer.Serialize(new { versionId = previous }),
+            AfterJson = System.Text.Json.JsonSerializer.Serialize(new { versionId, actor = selectedBy }) });
         presentation.DefaultVersionId = versionId;
         await db.SaveChangesAsync(cancellationToken);
         return version;

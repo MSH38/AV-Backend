@@ -1,0 +1,9 @@
+NativeHarness/bin/
+NativeHarness/obj/
+FixtureTool/bin/
+FixtureTool/obj/
+actual-run-*/
+native-run-*/
+final-results/
+owner-inspection/
+*.trx

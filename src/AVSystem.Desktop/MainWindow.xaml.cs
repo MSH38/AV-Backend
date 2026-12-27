@@ -42,6 +42,12 @@ public partial class MainWindow : Window
         }
         DataContext = new AVSystem.Desktop.ViewModels.ShellViewModel(
             new AVSystem.Desktop.ViewModels.AvOperatorViewModel(services), catalog, demo, administration);
+        // Nonvisual diagnostics for native acceptance against the actual process.
+        System.Windows.Automation.AutomationProperties.SetItemStatus(this,
+            $"Mode={(demo is null ? "Production" : "Gated Static Demo")}; StaticBuild={eventsTestBuild}; " +
+            $"Provider={Environment.GetEnvironmentVariable("TECHNITE_EVENTS_PROVIDER")}; Shell=LovableShell; " +
+            $"Agenda={Environment.GetEnvironmentVariable("TECHNITE_DEMO_AGENDA_DB")}; " +
+            $"Packages={Environment.GetEnvironmentVariable("TECHNITE_DEMO_PRESENTATION_ROOT")}");
         if (administration != null) _ = administration.LoadAsync();
     }
 }

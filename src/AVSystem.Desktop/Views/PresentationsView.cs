@@ -32,14 +32,21 @@ public sealed class PresentationsView : StackPanel
     private string? message;
     private bool loaded;
     private Button? uploadButton;
+    private TalkLocation? navigationLocation;
+    private readonly Func<string, string, bool> authorizeNavigation;
 
-    public PresentationsView(DemoConferenceWorkspace? demo, DemoAdministrationWorkspace? admin, CatalogEvent? activeEvent, string currentHall)
+    public PresentationsView(DemoConferenceWorkspace? demo, DemoAdministrationWorkspace? admin, CatalogEvent? activeEvent, string currentHall,
+        Func<TalkNavigation?>? consumeNavigation = null, Func<string, string, bool>? authorizeNavigation = null,
+        Action<TalkNavigation>? navigationCompleted = null)
     {
         this.demo = demo;
         this.admin = admin;
+        this.authorizeNavigation = authorizeNavigation ?? ((_, _) => false);
         var demoRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Technite", "Demo");
         data = new(Environment.GetEnvironmentVariable("TECHNITE_DEMO_PRESENTATION_ROOT") is { Length: > 0 } root
-            ? root : Path.Combine(demoRoot, "PresentationPackages"), () => MayManage);
+            ? root : Path.Combine(demoRoot, "PresentationPackages"), () => MayManage,
+            () => MayManage ? new(admin!.CurrentUser.Id, admin.CurrentUser.Name, "Authorized Demo identity") :
+                throw new UnauthorizedAccessException("The current operator cannot manage presentations."));
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
         TextOptions.SetTextRenderingMode(this, TextRenderingMode.ClearType);
         Layout();
@@ -47,6 +54,7 @@ public sealed class PresentationsView : StackPanel
         {
             if (loaded) return;
             loaded = true;
+            var request = consumeNavigation?.Invoke();
             if (demo is null) { message = "No authorized event package is connected."; RenderRows(); return; }
             message = "Loading presentations…";
             RenderRows();
@@ -60,7 +68,10 @@ public sealed class PresentationsView : StackPanel
                 {
                     var assignments = File.Exists(agendaPath) ? await new DemoAgendaAssignments(agendaPath).ReadAsync(catalog.Id) : [];
                     var history = File.Exists(agendaPath) ? new DemoAgendaSchedule(agendaPath).History(catalog.Id) : [];
-                    await data.InitializeAsync(catalog, DemoAgendaSchedule.Effective(catalog, assignments, history).Values);
+                    var current = DemoAgendaSchedule.Effective(catalog, assignments, history).Values;
+                    if (request is not null)
+                        navigationLocation = SpeakersQuery.Resolve(catalog, current, request, this.authorizeNavigation);
+                    await data.InitializeAsync(catalog, current);
                 };
                 await refreshAgenda();
                 eventCatalog = catalog;
@@ -72,12 +83,36 @@ public sealed class PresentationsView : StackPanel
                 UpdateSessions();
                 updatingFilters = false;
                 await Reload();
+                if (!IsLoaded) return; // Do not consume a request in a superseded visual tree.
+                if (navigationLocation is { } location)
+                {
+                    updatingFilters = true;
+                    search.Clear(); filter.SelectedIndex = 0;
+                    hallFilter.SelectedItem = hallFilter.Items.Cast<FilterOption>().Single(x => x.Id == location.Hall.Id);
+                    dayFilter.SelectedItem = dayFilter.Items.Cast<FilterOption>().Single(x => x.Id == location.Day.Id);
+                    UpdateSessions();
+                    sessionFilter.SelectedItem = sessionFilter.Items.Cast<FilterOption>().Single(x => x.Id == location.Session.Id);
+                    updatingFilters = false;
+                    if (!talks.Any(t => t.ExternalTalkId == location.Talk.TalkId)) throw new InvalidOperationException("The requested presentation talk is unavailable.");
+                    AutomationProperties.SetItemStatus(this, "Selected talk " + location.Talk.TalkId);
+                    RenderRows();
+                    if (request?.Action == TalkNavigationAction.OpenHistory)
+                    {
+                        var target = talks.Single(t => t.ExternalTalkId == location.Talk.TalkId);
+                        if (!target.Presentations.Any(p => p.Versions.Count > 0)) Upload();
+                        else History(target, target.Presentations.First());
+                    }
+                }
+                if (request is not null) navigationCompleted?.Invoke(request);
             }
             catch (Exception error)
             {
+                if (!IsLoaded) return;
                 System.Diagnostics.Trace.TraceError("Presentations load: {0}", error);
-                message = "The local presentation package could not be opened.";
+                message = request is not null ? error.Message : "The local presentation package could not be opened.";
+                eventCatalog = null;
                 RenderRows();
+                if (request is not null) navigationCompleted?.Invoke(request);
             }
         };
     }
@@ -88,7 +123,16 @@ public sealed class PresentationsView : StackPanel
     private void Layout()
     {
         var heading = new DockPanel();
-        uploadButton = EventsDesign.Button("Upload presentation", () => { Upload(); return Task.CompletedTask; }, "primary");
+        uploadButton = EventsDesign.Button("Upload presentation", async () =>
+        {
+            try
+            {
+                if (refreshAgenda is not null) await refreshAgenda();
+                await Reload();
+                Upload();
+            }
+            catch (Exception error) { message = error.Message; eventCatalog = null; RenderRows(); }
+        }, "primary");
         ((StackPanel)uploadButton.Content).Children.Insert(0, Icon("M12 3v12 M17 8l-5-5-5 5 M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "#FFFFFF"));
         uploadButton.IsEnabled = false;
         DockPanel.SetDock(uploadButton, Dock.Right);
@@ -292,7 +336,18 @@ public sealed class PresentationsView : StackPanel
                         BorderThickness = new(0, 1, 0, 1), Child = heading });
                     var table = new StackPanel { MinWidth = 946 };
                     table.Children.Add(Header(TableWidths, "Speaker & presentation", "Default", "Versions", "File", "Verification", "Devices", ""));
-                    foreach (var row in group.Rows) table.Children.Add(PresentationRow(row, zone));
+                    foreach (var row in group.Rows)
+                    {
+                        var element = PresentationRow(row, zone);
+                        AutomationProperties.SetAutomationId(element, "PresentationTalk:" + row.Talk.ExternalTalkId + ":" + row.Presentation?.StablePresentationId);
+                        if (row.Talk.ExternalTalkId == navigationLocation?.Talk.TalkId)
+                        {
+                            element.Background = EventsDesign.B(EventsDesign.Accent);
+                            AutomationProperties.SetItemStatus(element, "Selected");
+                            element.Loaded += (_, _) => element.Dispatcher.BeginInvoke(new Action(() => element.BringIntoView()));
+                        }
+                        table.Children.Add(element);
+                    }
                     var scroll = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
                         VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = table };
                     scroll.Resources[typeof(ScrollBar)] = new Style(typeof(ScrollBar));
@@ -342,6 +397,8 @@ public sealed class PresentationsView : StackPanel
     {
             var (talk, presentation) = row;
             var names = EventsDesign.Text(Names(talk), 11, 700);
+            AutomationProperties.SetAutomationId(names, "PresentationTalk:" + talk.ExternalTalkId + ":" + presentation?.StablePresentationId);
+            AutomationProperties.SetItemStatus(names, talk.ExternalTalkId == navigationLocation?.Talk.TalkId ? "Selected" : "");
             names.TextTrimming = TextTrimming.CharacterEllipsis;
             names.ToolTip = names.Text;
             var scheduled = LocalStart(talk, zone);
@@ -372,12 +429,15 @@ public sealed class PresentationsView : StackPanel
                 presentation.Versions.Any(v => v.VersionNumber > selected.VersionNumber)))
                 versions.Children.Add(EventsDesign.Text("Pending update", 10, 400, "#A36F00"));
             var open = EventsDesign.Button("Version history", () => { History(talk, presentation); return Task.CompletedTask; }, "outline", "arrow");
+            AutomationProperties.SetAutomationId(open, "History:" + talk.ExternalTalkId + ":" + presentation.StablePresentationId);
             return TableRow(TableWidths, false, identity,
                 Badge(selected is null ? "—" : $"v{selected.VersionNumber}", selected is null ? "" : "teal"),
                 versions,
                 EventsDesign.Stack(EventsDesign.Text(FileType(file), 11), EventsDesign.Gap(Sub(file is null ? "No local file" : Size(file)), 5)),
                 EventsDesign.Stack(Badge(status == "Available" ? "Checksum verified" : status,
                     status == "Available" ? "success" : status == "Failed" ? "critical" : file is null ? "" : "warning"),
+                    file is null ? Sub("") : Badge(data.ReviewStatus.GetValueOrDefault(file.Id, "Not reviewed"),
+                        data.ReviewStatus.GetValueOrDefault(file.Id) == "Approved" ? "success" : data.ReviewStatus.GetValueOrDefault(file.Id) == "Rejected" ? "critical" : ""),
                     EventsDesign.Gap(Sub(file is null ? "No registered version" : status == "Scan pending" ? "Checksum verified" :
                         $"Imported {file.CreatedAtUtc.ToLocalTime():dd MMM · HH:mm}"), 5)),
                 EventsDesign.Text(file is null ? "Not connected" : data.DeviceStatus.GetValueOrDefault(file.Id, "Not connected"), 11), open);
@@ -393,6 +453,7 @@ public sealed class PresentationsView : StackPanel
         var hall = new ComboBox();
         var session = new ComboBox();
         var choices = new ComboBox();
+        AutomationProperties.SetAutomationId(choices, "UploadTalkChoice");
         var notes = AgendaView.Input("Version notes");
         var context = Sub("");
         context.TextWrapping = TextWrapping.Wrap;
@@ -490,6 +551,22 @@ public sealed class PresentationsView : StackPanel
         session.SelectionChanged += (_, _) => RefreshAssignment();
         choices.SelectionChanged += (_, _) => { if (!updating) RefreshContext(); };
         RefreshAssignment();
+        if (navigationLocation is { } target)
+        {
+            // An explicit Upload click uses the current stable target, never a row index.
+            var selectedTalk = talks.SingleOrDefault(t => t.ExternalTalkId == target.Talk.TalkId);
+            if (selectedTalk is null || !authorizeNavigation(catalog.Id, target.Hall.Id)) return;
+            updating = true;
+            day.SelectedItem = day.Items.Cast<FilterOption>().Single(x => x.Id == target.Day.Id);
+            SetOptions(hall, "Select hall", catalog.Halls.Select(h => new FilterOption(h.Id, h.Name)), target.Hall.Id);
+            SetOptions(session, "Select session", catalog.Sessions.Where(s => s.DayId == target.Day.Id && s.HallId == target.Hall.Id)
+                .Select(s => new FilterOption(s.Id, s.Title)), target.Session.Id);
+            updating = false;
+            RefreshAssignment();
+            choices.SelectedItem = choices.Items.Cast<TalkChoice>().FirstOrDefault(x => x.Talk.ExternalTalkId == target.Talk.TalkId);
+            AutomationProperties.SetItemStatus(choices, "Selected talk " + target.Talk.TalkId);
+            RefreshContext();
+        }
         var filePicker = new DockPanel { Children = { choose, new Border { Padding = new(8, 0, 0, 0), Child = filename } } };
         Modal("Upload a new presentation version", "Uploads create a new immutable version. Existing files and active presentations are never overwritten.",
             EventsDesign.Stack(UploadField("Event", eventField), UploadField("Day", day), UploadField("Hall", hall),
@@ -504,23 +581,31 @@ public sealed class PresentationsView : StackPanel
     private static string TalkTime(LocalTalk talk, TimeZoneInfo zone) => LocalStart(talk, zone) is { } start
         ? $"{start:HH:mm}–{start.AddMinutes(talk.DurationMinutes):HH:mm}" : "Time not specified";
 
-    private void History(LocalTalk talk, LocalPresentation presentation)
+    private void History(LocalTalk talk, LocalPresentation presentation, Guid? openDetails = null)
     {
-        double[] widths = [170, 220, 160, 150];
+        // Owner-authorized history-only layout: metadata above a full-width action strip.
+        double[] widths = [170, 330, 230, 150];
         var body = new StackPanel();
+        AutomationProperties.SetAutomationId(body, "HistoryContext:" + talk.ExternalTalkId + ":" + presentation.StablePresentationId);
+        AutomationProperties.SetItemStatus(body, string.Join(";", presentation.Versions.Select(v => v.StableVersionId)));
         if (eventCatalog is { } catalog)
         {
             var session = catalog.Sessions.Single(s => s.Id == talk.Session.ExternalSessionId);
             var context = Sub($"{catalog.Name} · Day {catalog.Days.Single(d => d.Id == session.DayId).Number} · " +
                 $"{catalog.Halls.Single(h => h.Id == session.HallId).Name} · {session.Title} · {TalkTime(talk, TimeZoneInfo.FindSystemTimeZoneById(catalog.Timezone))}");
             context.TextWrapping = TextWrapping.Wrap;
+            AutomationProperties.SetAutomationId(context, "HistoryContext:" + talk.ExternalTalkId + ":" + presentation.StablePresentationId);
+            AutomationProperties.SetItemStatus(context, string.Join(";", presentation.Versions.Select(v => v.StableVersionId)));
             body.Children.Add(context);
         }
         var selected = Default(presentation);
         body.Children.Add(EventsDesign.Gap(EventsDesign.Text(selected is null ? "Default presentation: None" :
             $"Default presentation: v{selected.VersionNumber} · {(data.ExplicitDefaults.ContainsKey(presentation.Id) ? "Explicit selection" : "Latest eligible")}", 12, 600), 8));
-        body.Children.Add(Header(widths, "Immutable version", "File details", "Validation / devices", "Default"));
+        var historyHeader = Header(widths, "Immutable version", "File details", "Validation / devices", "Default");
+        body.SizeChanged += (_, _) => historyHeader.Visibility = body.ActualWidth < 640 ? Visibility.Collapsed : Visibility.Visible;
+        body.Children.Add(historyHeader);
         var feedback = Sub("");
+        feedback.TextWrapping = TextWrapping.Wrap;
         var busy = false;
         Action close = () => { };
         async Task Update(Func<Task<string>> action)
@@ -533,14 +618,40 @@ public sealed class PresentationsView : StackPanel
         }
 
         var latest = presentation.Versions.MaxBy(v => v.VersionNumber);
+        var reviewActions = new List<(Guid Id, Button Button, TextBlock Reason)>();
         foreach (var v in presentation.Versions.OrderByDescending(v => v.VersionNumber))
         {
             var review = data.ReviewStatus.GetValueOrDefault(v.Id, "Not reviewed");
-            var action = new StackPanel();
-            if (v.Id == selected?.Id) action.Children.Add(Badge("Current default", "teal"));
-            if (v.Id != data.ExplicitDefaults.GetValueOrDefault(presentation.Id))
+            var action = new WrapPanel { Margin = new(0, 12, 0, 0) };
+            var unavailable = Sub("Checking file eligibility…");
+            unavailable.TextWrapping = TextWrapping.Wrap;
+            Button? openPresentation = null;
+            openPresentation = HistoryButton("Open presentation", async () =>
             {
-                var button = EventsDesign.Button($"Set v{v.VersionNumber} as default", () =>
+                if (busy) return;
+                busy = true;
+                openPresentation!.IsEnabled = false;
+                try
+                {
+                    await data.OpenForReviewAsync(presentation.Id, v.Id, Actor, PresentationReviewLauncher.Open);
+                    feedback.Text = $"Opened v{v.VersionNumber} as a verified read-only review copy. Upload edits as a new version.";
+                }
+                catch (Exception error) { feedback.Text = $"Unable to open v{v.VersionNumber}: {HistoryReviewMessage(error.Message)}"; }
+                finally
+                {
+                    busy = false;
+                    await CheckReviewAction(v.Id, openPresentation!, unavailable);
+                }
+            }, "primary", "eye");
+            openPresentation.IsEnabled = false;
+            AutomationProperties.SetAutomationId(openPresentation, "OpenVersion:" + v.StableVersionId);
+            AutomationProperties.SetName(openPresentation, $"Open presentation v{v.VersionNumber}");
+            action.Children.Add(openPresentation);
+            reviewActions.Add((v.Id, openPresentation, unavailable));
+            FrameworkElement? defaultAction = null;
+            if (v.Id != selected?.Id)
+            {
+                var button = HistoryButton("Set as default", () =>
                 {
                     Action dismiss = () => { };
                     var confirm = EventsDesign.Button("Confirm", async () =>
@@ -558,102 +669,295 @@ public sealed class PresentationsView : StackPanel
                     dismiss = Modal($"Promote version {v.VersionNumber}?", "This version will become the default for future preparation. The previous default is preserved.",
                         Sub($"Event: {demo?.Catalog.Name}"), new StackPanel { Orientation = Orientation.Horizontal, Children = { cancel, confirm } }, 512);
                     return Task.CompletedTask;
-                }, "outline");
+                }, "teal-outline", "star");
                 button.IsEnabled = MayManage && review == "Approved" && v.IsEligible && v.IsLocallyAvailable && presentation.RuntimeState?.ActiveVersionId is null &&
                     presentation.RuntimeState?.OpenedVersionId is null && !presentation.Versions.Any(x => x.State == LocalFileState.Live);
-                action.Children.Add(button);
+                AutomationProperties.SetAutomationId(button, "DefaultVersion:" + v.StableVersionId);
+                defaultAction = button;
             }
-            var details = EventsDesign.Button("View details", () =>
+            var details = HistoryButton("View details", () =>
             {
-                var note = AgendaView.Input("Review note or rejection reason");
-                var result = Sub("");
-                result.TextWrapping = TextWrapping.Wrap;
-                Action dismiss = () => { };
-                var changes = new WrapPanel();
-                async Task Review(bool approve)
-                {
-                    try
-                    {
-                        await data.ReviewAsync(v.Id, approve, Actor, note.Text);
-                        await Reload();
-                        dismiss();
-                        close();
-                        var fresh = talks.Single(t => t.Id == talk.Id);
-                        History(fresh, fresh.Presentations.Single(p => p.Id == presentation.Id));
-                    }
-                    catch (Exception error) { result.Text = error.Message; }
-                }
-                var approve = EventsDesign.Button("Approve", () => Review(true), "primary");
-                var reject = EventsDesign.Button("Reject", () => Review(false), "outline");
-                var opening = false;
-                var open = EventsDesign.Button("Open for review", async () =>
-                {
-                    if (opening) return;
-                    opening = true;
-                    try
-                    {
-                        await data.OpenForReviewAsync(presentation.Id, v.Id, Actor, PresentationReviewLauncher.Open);
-                        result.Text = "Review copy sent to the viewer. Save changes as a new version through Upload.";
-                    }
-                    catch (Exception error) { result.Text = error.Message; }
-                    finally { opening = false; }
-                }, "outline");
-                var protectedVersion = v.State == LocalFileState.Live ||
-                    presentation.RuntimeState?.ActiveVersionId == v.Id || presentation.RuntimeState?.OpenedVersionId == v.Id;
-                approve.IsEnabled = MayManage && !protectedVersion && v.IsEligible && v.IsLocallyAvailable;
-                reject.IsEnabled = MayManage && !protectedVersion && data.ExplicitDefaults.GetValueOrDefault(presentation.Id) != v.Id;
-                open.IsEnabled = MayManage;
-                changes.Children.Add(open);
-                changes.Children.Add(approve);
-                changes.Children.Add(reject);
-                var metadata = Sub($"SHA-256: {v.ChecksumSha256}\nValidation: {v.ValidationStatus}\nAntivirus: {v.ScanStatus}\nReview: {review}\n" +
-                    $"Upload notes: {data.VersionNotes.GetValueOrDefault(v.Id, "None")}\n" +
-                    $"Review history: {data.ReviewHistory.GetValueOrDefault(v.Id, "No decisions recorded")}\n" +
-                    $"{(approve.IsEnabled ? "" : "Approval requires an eligible, scanned file and an authorized operator.")}");
-                metadata.TextWrapping = TextWrapping.Wrap;
-                dismiss = Modal($"Version v{v.VersionNumber} details", v.OriginalFileName ?? talk.Title,
-                    EventsDesign.Stack(metadata, UploadField("Review note or rejection reason", note), result), changes, 600);
+                ShowDetails(v);
                 return Task.CompletedTask;
-            }, "outline");
-            action.Children.Add(EventsDesign.Gap(details, 4));
-            var hash = v.ChecksumSha256;
-            var versionLabel = EventsDesign.Text(v.StableVersionId, 11, 700);
+            }, "secondary", "info");
+            AutomationProperties.SetAutomationId(details, "DetailsVersion:" + v.StableVersionId);
+            action.Children.Add(details);
+            if (defaultAction is not null) { defaultAction.Margin = new(0, 0, 8, 8); action.Children.Add(defaultAction); }
+            var versionLabel = EventsDesign.Text($"v{v.VersionNumber}", 11, 700);
+            versionLabel.ToolTip = v.StableVersionId;
             versionLabel.TextWrapping = TextWrapping.Wrap;
-            var versionCell = EventsDesign.Stack(versionLabel, Sub($"Imported {v.CreatedAtUtc.ToLocalTime():dd MMM · HH:mm}"), Sub(v.Source));
+            var versionCell = EventsDesign.Stack(versionLabel, Sub($"Imported {v.CreatedAtUtc.ToLocalTime():dd MMM · HH:mm}"));
             if (v.Id == latest?.Id) versionCell.Children.Add(Sub("Latest version"));
+            else versionCell.Children.Add(Sub("Historical version"));
             var fileLabel = EventsDesign.Text(v.OriginalFileName ?? "—", 11);
             fileLabel.TextWrapping = TextWrapping.Wrap;
-            body.Children.Add(TableRow(widths, false,
+            var row = new StackPanel();
+            var statusBadges = new WrapPanel();
+            var availability = Badge(Status(v), Status(v) == "Available" ? "success" : "warning");
+            availability.Margin = new(0, 0, 8, 0); statusBadges.Children.Add(availability);
+            statusBadges.Children.Add(Badge(review, review == "Approved" ? "success" : review == "Rejected" ? "critical" : ""));
+            var metadataRow = TableRow(widths, false,
                 versionCell,
-                EventsDesign.Stack(fileLabel, Sub(Size(v)),
-                    Sub($"SHA-256: {hash[..Math.Min(8, hash.Length)]}…{hash[Math.Max(0, hash.Length - 8)..]}")),
-                EventsDesign.Stack(Badge(Status(v), Status(v) == "Available" ? "success" : "warning"),
-                    Sub($"Validation: {v.ValidationStatus}"),
-                    Sub($"Antivirus: {v.ScanStatus}"),
-                    Badge(review, review == "Approved" ? "success" : review == "Rejected" ? "critical" : ""),
-                    Sub(data.DeviceStatus.GetValueOrDefault(v.Id, "Devices not connected"))), action));
+                EventsDesign.Stack(fileLabel, Sub(FileType(v) + " · " + Size(v))),
+                EventsDesign.Stack(statusBadges,
+                    WrappedSub($"Validation: {v.ValidationStatus} · Antivirus: {v.ScanStatus}"),
+                    Sub(data.DeviceStatus.GetValueOrDefault(v.Id, "Devices not connected"))),
+                Badge(v.Id == selected?.Id ? "Current default" : "Not default", v.Id == selected?.Id ? "teal" : ""));
+            foreach (Border cell in ((Grid)metadataRow.Child).Children) cell.Padding = new(17, 8, 17, 8);
+            var metadataGrid = (Grid)metadataRow.Child;
+            metadataGrid.RowDefinitions.Add(new() { Height = GridLength.Auto });
+            metadataGrid.RowDefinitions.Add(new() { Height = GridLength.Auto });
+            bool? narrowMetadata = null;
+            metadataRow.SizeChanged += (_, _) =>
+            {
+                var narrow = metadataRow.ActualWidth < 640;
+                if (narrowMetadata == narrow) return;
+                narrowMetadata = narrow;
+                metadataGrid.ColumnDefinitions.Clear();
+                foreach (var weight in narrow ? new double[] { 1, 1.5 } : widths)
+                    metadataGrid.ColumnDefinitions.Add(new() { Width = new(weight, GridUnitType.Star) });
+                for (var index = 0; index < metadataGrid.Children.Count; index++)
+                {
+                    Grid.SetColumn(metadataGrid.Children[index], narrow ? index % 2 : index);
+                    Grid.SetRow(metadataGrid.Children[index], narrow ? index / 2 : 0);
+                }
+            };
+            row.Children.Add(metadataRow);
+            // Long eligibility explanations never split the horizontal button group.
+            row.Children.Add(new Border { Padding = new(17, 0, 17, 8), Child = EventsDesign.Stack(action, unavailable) });
+            body.Children.Add(new Border { BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 0, 0, 1), Child = row });
         }
         if (presentation.Versions.Count == 0) body.Children.Add(EventsDesign.Gap(Sub("No local versions registered."), 16));
-        var footer = EventsDesign.Stack(Sub("Default selection requires file validation, antivirus clearance, and human approval. Device delivery is separate."), feedback);
+        var footer = EventsDesign.Stack(WrappedSub("Default selection requires file validation, antivirus clearance, and human approval. Device delivery is separate."), feedback);
         if (presentation.Versions.OrderByDescending(v => v.VersionNumber).FirstOrDefault(v => !v.IsEligible) is { } pending)
         {
             var validate = EventsDesign.Button("Validate pending upload", () => Update(() => data.ValidateAsync(pending.Id)), "outline");
             validate.IsEnabled = MayManage;
             footer.Children.Add(EventsDesign.Gap(validate, 8));
         }
-        close = Modal($"{Names(talk)} · Version history", $"{talk.Title} · Earlier versions are preserved. Live and prepared files are protected.",
-            body, footer, 768, () => !busy);
+        close = ShowModal(this, $"{Names(talk)} · Version history", $"{talk.Title} · Earlier versions are preserved. Live and prepared files are protected.",
+            body, footer, 1040, () => !busy, historyStyle: true);
+        _ = CheckAllReviewActions();
+        if (openDetails is { } requested) ShowDetails(presentation.Versions.Single(v => v.Id == requested));
+
+        void ShowDetails(LocalPresentationVersion version) => VersionDetails(talk, presentation, version, () =>
+        {
+            close();
+            var fresh = talks.Single(t => t.Id == talk.Id);
+            History(fresh, fresh.Presentations.Single(p => p.Id == presentation.Id), version.Id);
+        });
+
+        async Task CheckReviewAction(Guid id, Button button, TextBlock reason)
+        {
+            string? blocked;
+            try { blocked = await data.ReviewUnavailableReasonAsync(presentation.Id, id); }
+            catch (Exception error) { blocked = "Eligibility check unavailable: " + error.Message; }
+            button.IsEnabled = blocked is null && MayManage;
+            reason.Text = blocked is not null ? HistoryReviewMessage(blocked) :
+                MayManage ? "" : "The operator is not authorized to open presentations.";
+            reason.Visibility = string.IsNullOrEmpty(reason.Text) ? Visibility.Collapsed : Visibility.Visible;
+            button.ToolTip = blocked is null && MayManage ? "Ready for read-only review" : reason.Text;
+            AutomationProperties.SetItemStatus(button, blocked ?? "Eligible for read-only review");
+        }
+        async Task CheckAllReviewActions()
+        {
+            foreach (var item in reviewActions) await CheckReviewAction(item.Id, item.Button, item.Reason);
+        }
     }
 
-    private Action Modal(string title, string description, UIElement body, UIElement footer, double width, Func<bool>? canClose = null)
+    private void VersionDetails(LocalTalk talk, LocalPresentation presentation, LocalPresentationVersion version, Action refreshHistory)
     {
-        DependencyObject? ancestor = this;
+        var body = new StackPanel();
+        AutomationProperties.SetAutomationId(body, "VersionDetailsContent");
+        var note = AgendaView.Input("Review note / Rejection reason");
+        AutomationProperties.SetAutomationId(note, "VersionReviewNote");
+        AutomationProperties.SetName(note, "Review note / Rejection reason");
+        var feedback = WrappedSub("");
+        AutomationProperties.SetAutomationId(feedback, "VersionReviewFeedback");
+        var eligibility = WrappedSub("");
+        var busy = false;
+        string? openBlocked = "Checking file eligibility…";
+        Action dismiss = () => { };
+        Button open = null!, approve = null!, reject = null!;
+        bool Active() => presentation.RuntimeState is { ActiveVersionId: not null } or { OpenedVersionId: not null } ||
+            presentation.Versions.Any(v => v.State == LocalFileState.Live);
+        void Controls()
+        {
+            open.IsEnabled = !busy && MayManage && openBlocked is null;
+            approve.IsEnabled = !busy && MayManage && !Active() && version.IsEligible && version.IsLocallyAvailable &&
+                version.State != LocalFileState.Failed && version.ValidationStatus == "Valid" && version.ScanStatus is "Passed" or "Complete";
+            reject.IsEnabled = !busy && MayManage && !Active() && !string.IsNullOrWhiteSpace(note.Text) &&
+                data.ExplicitDefaults.GetValueOrDefault(presentation.Id) != version.Id && presentation.DefaultVersionId != version.Id;
+            note.IsEnabled = !busy;
+            open.ToolTip = openBlocked ?? "Open a protected read-only review copy";
+        }
+        async Task Review(bool accepted)
+        {
+            if (busy) return;
+            busy = true; Controls();
+            var saved = false;
+            try
+            {
+                await data.ReviewAsync(version.Id, accepted, Actor, note.Text);
+                saved = true;
+                await Reload();
+                busy = false;
+                dismiss();
+                refreshHistory(); // Reopens this exact version with freshly persisted state and badges.
+            }
+            catch (Exception error)
+            {
+                feedback.Text = saved ? "The decision was saved, but the display could not refresh. Reopen Version Details." : ReviewFeedback(error);
+            }
+            finally { busy = false; Controls(); }
+        }
+        open = HistoryButton("Open for review", async () =>
+        {
+            if (busy) return;
+            busy = true; Controls();
+            try
+            {
+                await data.OpenForReviewAsync(presentation.Id, version.Id, Actor, PresentationReviewLauncher.Open);
+                feedback.Text = "Opened a protected review copy. Upload any edits as a new version.";
+            }
+            catch (Exception error) { feedback.Text = ReviewFeedback(error); }
+            finally { busy = false; Controls(); }
+        }, "secondary", "eye");
+        approve = HistoryButton("Approve", () => Review(true), "success", "check");
+        reject = HistoryButton("Reject", () => Review(false), "danger", "close");
+        AutomationProperties.SetAutomationId(open, "VersionReviewOpen");
+        AutomationProperties.SetAutomationId(approve, "VersionReviewApprove");
+        AutomationProperties.SetAutomationId(reject, "VersionReviewReject");
+        var actions = new WrapPanel { Margin = new(0, 16, 0, 0), Children = { open, approve, reject } };
+        note.TextChanged += (_, _) => Controls();
+        Controls();
+
+        body.Children.Add(DetailSection("Presentation information",
+            DetailValue("Speaker", Names(talk)), DetailValue("Version", $"v{version.VersionNumber}"),
+            DetailValue("Uploaded by", UploaderName(version)),
+            DetailValue("Uploaded at", version.CreatedAtUtc.ToLocalTime().ToString("f", CultureInfo.CurrentCulture))));
+        body.Children.Add(DetailSection("Validation status",
+            DetailValue("File validation", version.ValidationStatus), DetailValue("Antivirus scan", version.ScanStatus), eligibility));
+        var decision = data.ReviewDecisions.GetValueOrDefault(version.Id);
+        var review = decision?.Status ?? "Not reviewed";
+        var reviewInfo = new List<UIElement> { Badge(review, review == "Approved" ? "success" : review == "Rejected" ? "critical" : "") };
+        if (decision is not null)
+        {
+            var approved = review == "Approved";
+            reviewInfo.Add(DetailValue(approved ? "Approved by" : "Rejected by", IdentityName(decision.ReviewerName, decision.IdentitySource)));
+            reviewInfo.Add(DetailValue(approved ? "Approved at" : "Rejected at", decision.ReviewedAtUtc.ToLocalTime().ToString("f", CultureInfo.CurrentCulture)));
+            if (!string.IsNullOrWhiteSpace(decision.Notes)) reviewInfo.Add(DetailValue(approved ? "Review note" : "Reason", decision.Notes));
+        }
+        body.Children.Add(DetailSection("Review information", reviewInfo.ToArray()));
+        var reviewActionSection = DetailSection("Review actions", UploadField("Review note / Rejection reason", note),
+            WrappedSub("A rejection reason is required. Approval does not change the default presentation."));
+        reviewActionSection.Padding = new(0, 12, 0, 0);
+        body.Children.Add(reviewActionSection);
+        dismiss = ShowModal(this, $"Version v{version.VersionNumber} details",
+            $"{version.OriginalFileName ?? "Filename unavailable"}\n{FileType(version)} · {Size(version)}", body,
+            EventsDesign.Stack(actions, feedback), 680, () => !busy, historyStyle: true, scope: "VersionDetails");
+        _ = CheckOpening();
+        async Task CheckOpening()
+        {
+            try { openBlocked = await data.ReviewUnavailableReasonAsync(presentation.Id, version.Id); }
+            catch (Exception error) { openBlocked = ReviewFeedback(error); }
+            eligibility.Text = openBlocked is null ? "" : HistoryReviewMessage(openBlocked);
+            eligibility.Visibility = openBlocked is null ? Visibility.Collapsed : Visibility.Visible;
+            Controls();
+        }
+    }
+
+    private static Border DetailSection(string title, params UIElement[] fields) => new()
+    {
+        BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 1, 0, 0), Padding = new(0, 12, 0, 12),
+        Child = EventsDesign.Stack(EventsDesign.Text(title, 13, 600), EventsDesign.Gap(EventsDesign.Stack(fields), 8))
+    };
+
+    private static TextBlock DetailValue(string label, string value)
+    {
+        var text = EventsDesign.Text($"{label}: {value}", 12);
+        text.TextWrapping = TextWrapping.Wrap;
+        return text;
+    }
+
+    private string UploaderName(LocalPresentationVersion version)
+    {
+        if (data.Uploaders.TryGetValue(version.Id, out var uploader)) return IdentityName(uploader.DisplayName, uploader.Kind);
+        // Legacy local uploads carry a name in Source, but never infer the uploader
+        // from associated speakers or expose unknown/internal source identifiers.
+        var legacy = version.Source.StartsWith("USB:", StringComparison.Ordinal) ? version.Source[4..] : "";
+        var matches = admin?.Users.Where(u => u.Id == legacy || u.Name == legacy).ToArray();
+        return matches is { Length: 1 } ? matches[0].Name : "Unavailable";
+    }
+
+    private static string IdentityName(string? name, string? source)
+    {
+        if (string.IsNullOrWhiteSpace(name) || name.Contains("ISOLATED", StringComparison.OrdinalIgnoreCase) ||
+            name.Contains("fixture", StringComparison.OrdinalIgnoreCase)) return "Unavailable";
+        return name + (source == "Authorized Demo identity" ? " (Demo operator)" : "");
+    }
+
+    private static string ReviewFeedback(Exception error) => error switch
+    {
+        Microsoft.EntityFrameworkCore.DbUpdateException => "The decision could not be saved to the local database. Please retry.",
+        Microsoft.Data.Sqlite.SqliteException => "The local database is unavailable. The decision was not saved.",
+        IOException => "The required local file could not be read. Check file availability and try again.",
+        _ => HistoryReviewMessage(error.Message)
+    };
+
+    private static TextBlock WrappedSub(string value)
+    { var text = Sub(value); text.TextWrapping = TextWrapping.Wrap; return text; }
+
+    private static string HistoryReviewMessage(string value) =>
+        value.Replace("SHA-256", "File integrity", StringComparison.OrdinalIgnoreCase)
+            .Replace("SHA256", "File integrity", StringComparison.OrdinalIgnoreCase);
+
+    private static Button HistoryButton(string label, Func<Task> action, string variant, string icon)
+    {
+        // sRGB values measured from the original Lovable CSS tokens in Chromium:
+        // --primary, --secondary, --destructive, --primary-foreground.
+        var fill = variant == "danger" ? "#D03739" : variant == "success" ? "#007049" : variant == "primary" ? EventsDesign.Primary :
+            variant == "secondary" ? "#EBF0F5" : EventsDesign.Background;
+        var ink = variant is "primary" or "danger" or "success" ? "#FFFFFF" : variant == "teal-outline" ? EventsDesign.Primary : EventsDesign.Fg;
+        var button = EventsDesign.Button(label, action, variant is "primary" or "danger" or "success" ? "primary" : "outline");
+        var path = icon switch
+        {
+            "eye" => "M2 12C6 4 18 4 22 12C18 20 6 20 2 12 M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12",
+            "star" => "M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.3L6.4 20.2L7.5 14L3 9.6L9.2 8.7Z",
+            "close" => "M6 6L18 18 M18 6L6 18",
+            "check" => "M5 12L9 16L19 6",
+            _ => "M12 22A10 10 0 1 1 12 2A10 10 0 1 1 12 22 M12 11V17 M12 7V7.1"
+        };
+        var text = EventsDesign.Text(label, 12, 500, ink);
+        button.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { Icon(path, ink), text } };
+        void Colors(bool hover)
+        {
+            button.Background = EventsDesign.B(hover && variant == "teal-outline" ? EventsDesign.Accent : fill);
+            button.Foreground = EventsDesign.B(ink);
+            button.BorderBrush = EventsDesign.B(variant == "teal-outline" ? EventsDesign.Primary : variant == "secondary" ? EventsDesign.Line : fill);
+            button.BorderThickness = new(variant is "teal-outline" or "secondary" ? 1 : 0);
+        }
+        Colors(false);
+        button.MouseEnter += (_, _) => Colors(true);
+        button.MouseLeave += (_, _) => Colors(false);
+        button.Margin = new(0, 0, 8, 8);
+        return button;
+    }
+
+    private Action Modal(string title, string description, UIElement body, UIElement footer, double width, Func<bool>? canClose = null) =>
+        ShowModal(this, title, description, body, footer, width, canClose);
+
+    internal static Action ShowModal(FrameworkElement owner, string title, string description, UIElement body, UIElement footer,
+        double width, Func<bool>? canClose = null, bool historyStyle = false, string scope = "History")
+    {
+        DependencyObject? ancestor = owner;
         while (ancestor is not null && ancestor is not LovableShell) ancestor = VisualTreeHelper.GetParent(ancestor);
-        if (ancestor is not LovableShell shell) return () => { };
+        var shell = ancestor as LovableShell ?? Application.Current.MainWindow?.Content as LovableShell
+            ?? throw new InvalidOperationException("No active application shell is available for this dialog. Reopen the page and try again.");
         var focus = Keyboard.FocusedElement;
         var enabled = shell.Children.Cast<UIElement>().Where(e => e.IsEnabled).ToArray();
         foreach (var control in enabled) control.IsEnabled = false;
-        var overlay = new Grid { Background = EventsDesign.B("#991B212F") };
+        var overlay = new Grid { Background = EventsDesign.B("#991B212F"), Tag = "TalkWorkflowModal" };
         Panel.SetZIndex(overlay, 100 + shell.Children.Count);
         Grid.SetColumnSpan(overlay, Math.Max(1, shell.ColumnDefinitions.Count));
         Grid.SetRowSpan(overlay, Math.Max(1, shell.RowDefinitions.Count));
@@ -665,7 +969,12 @@ public sealed class PresentationsView : StackPanel
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Child = layout,
             Background = EventsDesign.B(EventsDesign.Background), BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(1),
             Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 24, ShadowDepth = 5, Opacity = .18 } };
-        void Resize(object _, SizeChangedEventArgs args) => surface.Width = Math.Min(width, Math.Max(1, args.NewSize.Width - 32));
+        if (historyStyle) surface.MaxHeight = Math.Max(1, shell.ActualHeight - 32);
+        void Resize(object _, SizeChangedEventArgs args)
+        {
+            surface.Width = Math.Min(width, Math.Max(1, args.NewSize.Width - 32));
+            if (historyStyle) surface.MaxHeight = Math.Max(1, args.NewSize.Height - 32);
+        }
         shell.SizeChanged += Resize;
         void Restore()
         {
@@ -676,11 +985,14 @@ public sealed class PresentationsView : StackPanel
         {
             if (canClose?.Invoke() == false || !shell.Children.Contains(overlay)) return;
             shell.Children.Remove(overlay);
+            shell.ResumeTalkLayout();
             if (focus is not null) Keyboard.Focus(focus);
         }
         overlay.Unloaded += (_, _) => Restore();
-        var close = EventsDesign.Button("Close", () => { Close(); return Task.CompletedTask; }, "ghost");
-        var cross = Icon("M6 6l12 12 M18 6L6 18");
+        var close = historyStyle ? HistoryButton("Close", () => { Close(); return Task.CompletedTask; }, "danger", "close") :
+            EventsDesign.Button("Close", () => { Close(); return Task.CompletedTask; }, "ghost");
+        if (historyStyle) AutomationProperties.SetAutomationId(close, scope + "CloseTop");
+        var cross = Icon("M6 6l12 12 M18 6L6 18", historyStyle ? "#FFFFFF" : EventsDesign.Fg);
         cross.Margin = new(0);
         close.Content = cross;
         close.Width = 30;
@@ -696,11 +1008,19 @@ public sealed class PresentationsView : StackPanel
         heading.Children.Add(EventsDesign.Stack(caption, EventsDesign.Gap(detail, 6)));
         DockPanel.SetDock(heading, Dock.Top);
         layout.Children.Add(heading);
-        var actions = new Border { Margin = new(0, 16, 0, 0), Child = footer };
+        var actions = new Border { Margin = scope == "VersionDetails" ? new(0) : new(0, 16, 0, 0), Child = footer };
         DockPanel.SetDock(actions, Dock.Bottom);
         layout.Children.Add(actions);
         var scroll = new ScrollViewer { Margin = new(0, 16, 0, 0), Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        if (historyStyle)
+        {
+            // ScrollViewer's default keyboard FocusVisualStyle draws a dotted
+            // rectangle around the whole viewport. Keep keyboard scrolling and
+            // button/input focus indicators, suppress only this container adorner.
+            scroll.FocusVisualStyle = null;
+            AutomationProperties.SetAutomationId(scroll, scope + "ScrollBody");
+        }
         layout.Children.Add(scroll);
         overlay.Children.Add(surface);
         overlay.PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };

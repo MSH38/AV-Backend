@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>Speakers.NativeAcceptance</AssemblyName></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../../src/AVSystem.Desktop/AVSystem.Desktop.csproj" /></ItemGroup>
+  <ItemGroup><Resource Include="../../../src/AVSystem.Desktop/Assets/*.png;../../../src/AVSystem.Desktop/Assets/*.json"><Link>Assets/%(Filename)%(Extension)</Link></Resource><Resource Include="../../../src/AVSystem.Desktop/Assets/Fonts/*.ttf"><Link>Assets/Fonts/%(Filename)%(Extension)</Link></Resource></ItemGroup>
+</Project>

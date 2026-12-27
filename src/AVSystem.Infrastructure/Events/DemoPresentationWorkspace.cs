@@ -9,7 +9,12 @@ namespace AVSystem.Infrastructure.Events;
 
 // Projects the isolated Demo agenda into the existing event-package schema.
 // No API, device transport or scanner is substituted for a real service.
-public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorizeReview = null)
+public sealed record PresentationOperatorIdentity(string? Id, string DisplayName, string Kind);
+public sealed record PresentationReviewDecision(string Status, string? ReviewerId, string? ReviewerName,
+    string? IdentitySource, DateTime ReviewedAtUtc, string Notes);
+
+public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorizeReview = null,
+    Func<PresentationOperatorIdentity>? currentOperator = null)
 {
     private readonly PresentationLifecycleService lifecycle = new();
     private readonly PresentationImportReadinessService import = new();
@@ -18,6 +23,8 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
     public IReadOnlyDictionary<Guid, string> DeviceStatus { get; private set; } = new Dictionary<Guid, string>();
     public IReadOnlyDictionary<Guid, string> ReviewStatus { get; private set; } = new Dictionary<Guid, string>();
     public IReadOnlyDictionary<Guid, string> ReviewHistory { get; private set; } = new Dictionary<Guid, string>();
+    public IReadOnlyDictionary<Guid, PresentationReviewDecision> ReviewDecisions { get; private set; } = new Dictionary<Guid, PresentationReviewDecision>();
+    public IReadOnlyDictionary<Guid, PresentationOperatorIdentity> Uploaders { get; private set; } = new Dictionary<Guid, PresentationOperatorIdentity>();
     public IReadOnlyDictionary<Guid, string> VersionNotes { get; private set; } = new Dictionary<Guid, string>();
     public IReadOnlyDictionary<Guid, Guid> ExplicitDefaults { get; private set; } = new Dictionary<Guid, Guid>();
     private LocalDbContext Open() => new LocalDbContextFactory().CreateDbContext([layout!.DatabasePath]);
@@ -113,13 +120,19 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
         ExplicitDefaults = defaults.GroupBy(d => d.LocalPresentationId)
             .ToDictionary(g => g.Key, g => g.First().LocalPresentationVersionId);
         var audit = await db.AuditEvents.AsNoTracking().Where(a => a.LocalEventId == eventId &&
-            (a.Action == "PresentationHumanReview" || a.Action == "PresentationVersionNote")).ToListAsync();
+            (a.Action == "PresentationHumanReview" || a.Action == "PresentationVersionNote" || a.Action == "PresentationUploader")).ToListAsync();
         ReviewStatus = audit.Where(a => a.Action == "PresentationHumanReview" && Guid.TryParse(a.TargetId, out _))
             .GroupBy(a => Guid.Parse(a.TargetId!)).ToDictionary(g => g.Key,
                 g => g.OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id).First().Result!);
         ReviewHistory = audit.Where(a => a.Action == "PresentationHumanReview" && Guid.TryParse(a.TargetId, out _))
             .GroupBy(a => Guid.Parse(a.TargetId!)).ToDictionary(g => g.Key, g => string.Join("\n",
                 g.OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id).Select(ReviewSummary)));
+        ReviewDecisions = audit.Where(a => a.Action == "PresentationHumanReview" && Guid.TryParse(a.TargetId, out _))
+            .GroupBy(a => Guid.Parse(a.TargetId!)).ToDictionary(g => g.Key,
+                g => ReadDecision(g.OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id).First()));
+        Uploaders = audit.Where(a => a.Action == "PresentationUploader" && Guid.TryParse(a.TargetId, out _))
+            .GroupBy(a => Guid.Parse(a.TargetId!)).ToDictionary(g => g.Key,
+                g => JsonSerializer.Deserialize<PresentationOperatorIdentity>(g.OrderBy(a => a.OccurredAtUtc).First().AfterJson!)!);
         VersionNotes = audit.Where(a => a.Action == "PresentationVersionNote" && Guid.TryParse(a.TargetId, out _))
             .GroupBy(a => Guid.Parse(a.TargetId!)).ToDictionary(g => g.Key,
                 g => JsonSerializer.Deserialize<string>(g.First().AfterJson!) ?? "");
@@ -134,6 +147,14 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
         return $"{summary} · {payload.RootElement.GetProperty("actor").GetString()} · {payload.RootElement.GetProperty("notes").GetString()}";
     }
 
+    private static PresentationReviewDecision ReadDecision(LocalAuditEvent item)
+    {
+        using var payload = JsonDocument.Parse(item.AfterJson ?? "{}");
+        string? Value(string name) => payload.RootElement.TryGetProperty(name, out var field) && field.ValueKind == JsonValueKind.String ? field.GetString() : null;
+        return new(item.Result, Value("actorId"), Value("actorDisplayName") ?? Value("actor"), Value("identitySource"),
+            item.OccurredAtUtc, Value("notes") ?? "");
+    }
+
     public async Task<string> ImportAsync(Guid talkId, string? presentationKey, string path, string actor,
         string? notes = null, string? expectedSession = null, DateTime? expectedStart = null)
     {
@@ -142,6 +163,12 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
         if (expectedSession is not null && (talk.Session.ExternalSessionId != expectedSession || talk.ScheduledStartUtc != expectedStart))
             throw new InvalidOperationException("The selected talk moved. Reopen upload and verify its assignment.");
         if (authorizeReview is not null) EnsureReviewAuthorized();
+        var uploader = currentOperator?.Invoke();
+        if (uploader is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(uploader.Id);
+            ArgumentException.ThrowIfNullOrWhiteSpace(uploader.DisplayName);
+        }
         // Serialize registration for this package, including separate desktop processes.
         using var registrationLock = new FileStream(Path.Combine(layout!.RootPath, ".presentation-import.lock"),
             FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
@@ -149,6 +176,13 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
             throw new InvalidOperationException("The presentation does not belong to the selected talk.");
         var key = presentationKey ?? talk.ExternalTalkId + "-PRES-01";
         var result = await import.ImportAsync(db, layout!.RootPath, talkId, path, actor, presentationKey: key);
+        if (!result.Registration.AlreadyRegistered && uploader is not null)
+        {
+            db.AuditEvents.Add(new() { LocalEventId = eventId, Action = "PresentationUploader",
+                TargetType = nameof(LocalPresentationVersion), TargetId = result.Registration.Version.Id.ToString("D"),
+                Result = "Recorded", AfterJson = JsonSerializer.Serialize(uploader) });
+            await db.SaveChangesAsync();
+        }
         if (!result.Registration.AlreadyRegistered && !string.IsNullOrWhiteSpace(notes))
         {
             db.AuditEvents.Add(new() { LocalEventId = eventId, Action = "PresentationVersionNote",
@@ -167,19 +201,34 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
             throw new UnauthorizedAccessException("The operator is not authorized to review presentations.");
     }
 
-    public async Task OpenForReviewAsync(Guid presentationId, Guid versionId, string actor,
-        Action<string> openReviewCopy)
+    public async Task<string?> ReviewUnavailableReasonAsync(Guid presentationId, Guid versionId)
+    {
+        try
+        {
+            await using var db = Open();
+            await RequireReviewVersionAsync(db, presentationId, versionId);
+            return null;
+        }
+        catch (Exception error) when (error is InvalidOperationException or UnauthorizedAccessException or IOException or ArgumentException)
+        { return error.Message; }
+    }
+
+    private async Task<LocalPresentationVersion> RequireReviewVersionAsync(LocalDbContext db, Guid presentationId, Guid versionId)
     {
         EnsureReviewAuthorized();
-        ArgumentException.ThrowIfNullOrWhiteSpace(actor);
-        await using var db = Open();
         var version = await db.PresentationVersions.Include(v => v.Presentation).ThenInclude(p => p.RuntimeState)
             .SingleOrDefaultAsync(v => v.Id == versionId && v.LocalPresentationId == presentationId &&
                 v.Presentation.LocalEventId == eventId)
             ?? throw new InvalidOperationException("The selected presentation version was not found in this event.");
-        if (version.State == LocalFileState.Live ||
+        if (version.State == LocalFileState.Live || await db.PresentationVersions.AnyAsync(v => v.LocalPresentationId == presentationId && v.State == LocalFileState.Live) ||
             version.Presentation.RuntimeState is { ActiveVersionId: not null } or { OpenedVersionId: not null })
             throw new InvalidOperationException("This presentation is active or open for operation.");
+        if (version.State == LocalFileState.Failed)
+            throw new InvalidOperationException("This version is failed or quarantined and cannot be opened.");
+        var decision = await db.AuditEvents.Where(a => a.LocalEventId == eventId && a.Action == "PresentationHumanReview" &&
+            a.TargetId == versionId.ToString("D")).OrderByDescending(a => a.OccurredAtUtc).ThenByDescending(a => a.Id)
+            .Select(a => a.Result).FirstOrDefaultAsync();
+        if (decision == "Rejected") throw new InvalidOperationException("This presentation version was rejected and cannot be opened.");
 
         var rootPath = layout!.RootPath;
         var source = PresentationImportReadinessService.ResolvePackagePath(rootPath, version.InternalRelativePath ?? version.RelativePath);
@@ -197,6 +246,17 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
             throw new InvalidOperationException(failures.Count > 0 ? string.Join(" ", failures) :
                 "The registered file is not locally available or eligible.");
         }
+        return version;
+    }
+
+    public async Task OpenForReviewAsync(Guid presentationId, Guid versionId, string actor,
+        Action<string> openReviewCopy)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(actor);
+        await using var db = Open();
+        var version = await RequireReviewVersionAsync(db, presentationId, versionId);
+        var source = PresentationImportReadinessService.ResolvePackagePath(layout!.RootPath, version.InternalRelativePath ?? version.RelativePath);
+        var extension = Path.GetExtension(source).ToLowerInvariant();
 
         // Review is separate from operational playback; never point a viewer at the immutable original.
         var directory = Directory.CreateTempSubdirectory("Technite-Review-");
@@ -213,7 +273,10 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
                     throw new InvalidOperationException("The review copy does not match the registered file checksum.");
             }
             File.SetAttributes(copy, FileAttributes.ReadOnly);
-            EnsureReviewAuthorized();
+            // Re-check current authorization, rejection and operational state after
+            // copying: another operator may have changed them during the file I/O.
+            db.ChangeTracker.Clear();
+            await RequireReviewVersionAsync(db, presentationId, versionId);
             openReviewCopy(copy);
         }
         catch
@@ -238,22 +301,37 @@ public sealed class DemoPresentationWorkspace(string root, Func<bool>? authorize
         ArgumentException.ThrowIfNullOrWhiteSpace(actor);
         if (!approve && string.IsNullOrWhiteSpace(notes))
             throw new InvalidOperationException("Enter a rejection reason.");
+        var reviewer = currentOperator?.Invoke();
+        if (currentOperator is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(reviewer?.Id);
+            ArgumentException.ThrowIfNullOrWhiteSpace(reviewer?.DisplayName);
+        }
         await using var db = Open();
+        await using var transaction = await db.Database.BeginTransactionAsync();
         var version = await db.PresentationVersions.Include(v => v.Presentation).ThenInclude(p => p.RuntimeState)
-            .SingleAsync(v => v.Id == versionId && v.Presentation.LocalEventId == eventId);
-        if (version.State == LocalFileState.Live || version.Presentation.RuntimeState?.ActiveVersionId == versionId
-            || version.Presentation.RuntimeState?.OpenedVersionId == versionId)
+            .SingleOrDefaultAsync(v => v.Id == versionId && v.Presentation.LocalEventId == eventId)
+            ?? throw new InvalidOperationException("The selected presentation version is unavailable in this event.");
+        if (version.State == LocalFileState.Live || version.Presentation.RuntimeState is { ActiveVersionId: not null } or { OpenedVersionId: not null }
+            || await db.PresentationVersions.AnyAsync(v => v.LocalPresentationId == version.LocalPresentationId && v.State == LocalFileState.Live))
             throw new InvalidOperationException("An active or open version cannot be reviewed.");
         var explicitDefault = await db.DefaultVersionSelections.Where(d => d.LocalPresentationId == version.LocalPresentationId)
             .OrderByDescending(d => d.SelectedAtUtc).ThenByDescending(d => d.Id).Select(d => (Guid?)d.LocalPresentationVersionId).FirstOrDefaultAsync();
-        if (!approve && explicitDefault == versionId)
+        if (!approve && (explicitDefault == versionId || version.Presentation.DefaultVersionId == versionId))
             throw new InvalidOperationException("Select a different default before rejecting this version.");
-        if (approve && !(await import.EvaluateVersionAsync(db, layout!.RootPath, versionId)).IsReady)
+        if (approve && (version.State == LocalFileState.Failed || version.ScanStatus is not ("Passed" or "Complete") ||
+            !(await import.EvaluateVersionAsync(db, layout!.RootPath, versionId)).IsReady))
             throw new InvalidOperationException("Only an eligible, validated and scanned version can be approved.");
+        EnsureReviewAuthorized();
+        if (reviewer is not null && currentOperator!().Id != reviewer.Id)
+            throw new UnauthorizedAccessException("The reviewer changed during this operation. Please retry.");
         db.AuditEvents.Add(new() { LocalEventId = eventId, Action = "PresentationHumanReview",
             TargetType = nameof(LocalPresentationVersion), TargetId = versionId.ToString("D"),
-            Result = approve ? "Approved" : "Rejected", AfterJson = JsonSerializer.Serialize(new { actor, notes = notes.Trim() }) });
+            Result = approve ? "Approved" : "Rejected", AfterJson = JsonSerializer.Serialize(new {
+                actor = reviewer?.DisplayName ?? actor, actorId = reviewer?.Id,
+                actorDisplayName = reviewer?.DisplayName ?? actor, identitySource = reviewer?.Kind, notes = notes.Trim() }) });
         await db.SaveChangesAsync();
+        await transaction.CommitAsync();
     }
 
     public async Task<string> ValidateAsync(Guid versionId)

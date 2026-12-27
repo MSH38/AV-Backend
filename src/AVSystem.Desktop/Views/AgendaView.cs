@@ -26,8 +26,12 @@ public sealed partial class AgendaView : StackPanel
     private Dictionary<string,List<CatalogSpeaker>> additions = new();
     private readonly DemoAgendaSchedule schedule;
     private List<AgendaEdit> history = [];
+    private string? selectedTalkId;
+    private TalkLocation? navigationLocation;
 
-    public AgendaView(DemoConferenceWorkspace model, Func<bool> canShiftAgenda)
+    public AgendaView(DemoConferenceWorkspace model, Func<bool> canShiftAgenda,
+        Func<TalkNavigation?>? consumeNavigation = null, Func<string, string, bool>? authorize = null,
+        Action<TalkNavigation>? navigationCompleted = null)
     {
         this.model = model;
         this.canShiftAgenda = canShiftAgenda;
@@ -44,8 +48,42 @@ public sealed partial class AgendaView : StackPanel
         {
             if (loaded) return;
             loaded = true;
-            try { await model.LoadAsync(); additions = await assignments.ReadAsync(model.Catalog.Id); Render(); }
-            catch (Exception) { Children.Add(EventsDesign.Text("Unable to load the local Demo agenda.", 12)); }
+            var request = consumeNavigation?.Invoke();
+            try
+            {
+                if (model.Catalog is null) await model.LoadAsync();
+                if (model.Catalog is null) throw new InvalidOperationException("The requested event is unavailable.");
+                additions = await assignments.ReadAsync(model.Catalog.Id);
+                if (!IsLoaded) return; // A replacement page must retain the unacknowledged request.
+                if (request is not null)
+                {
+                    navigationLocation = SpeakersQuery.Resolve(model.Catalog, DemoAgendaSchedule.Effective(model.Catalog,
+                        additions, schedule.History(model.Catalog.Id)).Values, request, authorize ?? ((_, _) => false));
+                    selectedTalkId = navigationLocation.Talk.TalkId;
+                    search = "";
+                }
+                Render();
+                AutomationProperties.SetItemStatus(this, selectedTalkId is null ? "" : "Selected talk " + selectedTalkId);
+                if (request?.Action == TalkNavigationAction.EditAgenda && navigationLocation is { } editTarget)
+                {
+                    if (!canShiftAgenda()) throw new UnauthorizedAccessException("The operator is not authorized to edit agenda items.");
+                    await EditSchedule(editTarget.Talk, request.SpeakerId);
+                }
+                if (request is not null) navigationCompleted?.Invoke(request);
+            }
+            catch (Exception error) when (request is not null && error is InvalidOperationException or UnauthorizedAccessException)
+            {
+                if (!IsLoaded) return;
+                Children.Clear(); Children.Add(EventsDesign.Text(error.Message, 12));
+                navigationCompleted?.Invoke(request!);
+            }
+            catch (Exception error)
+            {
+                if (!IsLoaded) return;
+                System.Diagnostics.Trace.TraceError("Agenda action: {0}", error);
+                Children.Add(EventsDesign.Text("Unable to open the local agenda: " + error.Message, 12));
+                if (request is not null) navigationCompleted?.Invoke(request);
+            }
         };
     }
 
@@ -94,6 +132,12 @@ public sealed partial class AgendaView : StackPanel
 
         rowsHost = new StackPanel();
         var panel = EventsDesign.Panel("Session 01 · Opening keynotes", BuildAgendaTable(rowsHost), compact: true);
+        if (navigationLocation is { } location)
+        {
+            var header = (DockPanel)((Border)((StackPanel)panel.Child).Children[0]).Child;
+            ((TextBlock)header.Children[header.Children.Count - 1]).Text =
+                $"Day {location.Day.Number} · {location.Hall.Name} · {location.Session.Title}";
+        }
         var panelHeader = (DockPanel)((Border)((StackPanel)panel.Child).Children[0]).Child;
         panelHeader.Children.Insert(0, AgendaIcon("M10 6h11 M10 12h11 M10 18h11 M3 5l1-1v4 M3 8h2 M3 16a1 1 0 1 1 2 0l-2 3h2"));
         Children.Add(panel);
@@ -138,13 +182,23 @@ public sealed partial class AgendaView : StackPanel
             AddCell(row, index < 0 ? LiveStatus("No presentation","neutral") : LiveStatus($"{fileStatus} · {version}", fileStatus switch { "Failed" => "critical", "Queued" => "warning", _ => "success" }), 4);
             var actions = new WrapPanel();
             var edit = EventsDesign.Button("Edit", () => EditSchedule(talk), "ghost");
+            AutomationProperties.SetAutomationId(edit, "AgendaTalk:" + talk.TalkId);
+            AutomationProperties.SetItemStatus(edit, talk.TalkId == selectedTalkId ? "Selected" : "");
             var skip = EventsDesign.Button("Skip", async () => { await model.SetStatusAsync(talk.TalkId, "Skipped"); Render(); }, "outline");
             var absent = EventsDesign.Button("Absent", async () => { await model.SetStatusAsync(talk.TalkId, "Absent"); Render(); }, "outline");
             skip.IsEnabled = absent.IsEnabled = index >= 0;
             AutomationProperties.SetName(edit, "Edit agenda item " + talk.TalkId); AutomationProperties.SetName(skip, "Skip agenda item " + talk.TalkId); AutomationProperties.SetName(absent, "Mark agenda item absent " + talk.TalkId);
             edit.Margin = skip.Margin = absent.Margin = new(0, 0, 4, 0); actions.Children.Add(edit); actions.Children.Add(skip); actions.Children.Add(absent);
             AddCell(row, actions, 5);
-            rowsHost!.Children.Add(new Border { BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 0, 0, 1), Child = row });
+            var container = new Border { BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 0, 0, 1), Child = row };
+            AutomationProperties.SetAutomationId(container, "AgendaTalk:" + talk.TalkId);
+            if (talk.TalkId == selectedTalkId)
+            {
+                container.Background = EventsDesign.B(EventsDesign.Accent);
+                AutomationProperties.SetItemStatus(container, "Selected");
+                container.Loaded += (_, _) => container.Dispatcher.BeginInvoke(new Action(() => container.BringIntoView()));
+            }
+            rowsHost!.Children.Add(container);
         }
         if (talks.Length == 0) rowsHost!.Children.Add(new Border { Padding = new(20, 70, 20, 70), Child = EventsDesign.Text("No results found", 17, 700, EventsDesign.Fg), HorizontalAlignment = HorizontalAlignment.Stretch });
     }
@@ -200,7 +254,7 @@ public sealed partial class AgendaView : StackPanel
         return Task.CompletedTask;
     }
 
-    private Task EditSchedule(AgendaSlot? current)
+    private Task EditSchedule(AgendaSlot? current, string? editingSpeakerId = null)
     {
         if (model.Catalog is null) return Task.CompletedTask;
         var isNew = current is null;
@@ -211,15 +265,18 @@ public sealed partial class AgendaView : StackPanel
         var name = Input("Speaker full name");
         var professionalTitle = Input("Professional title");
         var presentation = Input("Presentation title");
-        name.Text = source.Speakers.FirstOrDefault()?.Name ?? "";
-        professionalTitle.Text = source.Speakers.FirstOrDefault()?.Title ?? "";
+        var originalSpeaker = source.Speakers.FirstOrDefault(s => s.Id == editingSpeakerId) ?? source.Speakers.FirstOrDefault();
+        name.Text = originalSpeaker?.Name ?? "";
+        professionalTitle.Text = originalSpeaker?.Title ?? "";
+        AutomationProperties.SetItemStatus(presentation, source.TalkId);
         presentation.Text = source.Title;
 
         var speakerChoices = catalog.Speakers.Concat(additions.Values.SelectMany(x => x))
             .Concat(history.AsEnumerable().Reverse().SelectMany(edit => edit.After.Speakers))
             .Concat(source.Speakers).DistinctBy(s => s.Id).ToArray();
         var existing = Picker("Existing speaker", speakerChoices.Select(s => new Option<CatalogSpeaker>(s, s.Name)));
-        existing.SelectedItem = existing.Items.Cast<Option<CatalogSpeaker>>().FirstOrDefault(s => s.Value.Id == source.Speakers.FirstOrDefault()?.Id);
+        existing.SelectedItem = existing.Items.Cast<Option<CatalogSpeaker>>().FirstOrDefault(s => s.Value.Id == originalSpeaker?.Id);
+        AutomationProperties.SetItemStatus(existing, originalSpeaker?.Id ?? "");
         var newMode = Segment("New speaker");
         var existingMode = Segment("Existing speaker");
         newMode.IsChecked = isNew;
@@ -290,7 +347,8 @@ public sealed partial class AgendaView : StackPanel
         root.Children.Add(existingField);
         root.Children.Add(Field("Full name *", name));
         root.Children.Add(Field("Professional title *", professionalTitle));
-        if (!isNew) root.Children.Add(Field("Talk title *", presentation));
+        var titleField = Field("Talk title *", presentation);
+        if (!isNew) root.Children.Add(titleField);
         root.Children.Add(new Border { Height = 1, Background = EventsDesign.B(EventsDesign.Line), Margin = new(0, 4, 0, 12) });
         root.Children.Add(EventsDesign.Gap(EventsDesign.Text("Agenda assignment", 14, 700), 0));
         root.Children.Add(Field("Event", eventField));
@@ -307,7 +365,6 @@ public sealed partial class AgendaView : StackPanel
         assigned.IsReadOnly = true;
         var assignedField = Field("Current assigned speakers", assigned);
         var emptyTalks = EventsDesign.Text("No existing talks in this session. Select New talk to create one.", 12, 400, EventsDesign.Muted);
-        var titleField = Field("Talk title *", presentation);
         var draft = (Title: presentation.Text, Start: start.Text, End: end.Text);
         var slots = DemoAgendaSchedule.Effective(catalog, additions, history);
         var insertion = Picker("Insert talk", Array.Empty<Option<AgendaPosition>>());
@@ -550,7 +607,9 @@ public sealed partial class AgendaView : StackPanel
                 if (string.IsNullOrWhiteSpace(speaker.Name) || string.IsNullOrWhiteSpace(presentation.Text) || !TimeOnly.TryParse(start.Text, out var begin) || !TimeOnly.TryParse(end.Text, out var finish))
                     throw new InvalidOperationException("Enter a speaker, talk title, session, and valid start/end times.");
                 if (finish <= begin) throw new InvalidOperationException("End time must be after start time.");
-                var speakers = new[] { speaker }.Concat(source.Speakers.Skip(1).Where(s => s.Id != speaker.Id)).ToArray();
+                var speakers = editingSpeakerId is not null
+                    ? source.Speakers.Select(s => s.Id == editingSpeakerId ? speaker : s).DistinctBy(s => s.Id).ToArray()
+                    : new[] { speaker }.Concat(source.Speakers.Skip(1).Where(s => s.Id != speaker.Id)).ToArray();
                 var slot = source with { Title = presentation.Text.Trim(), SessionId = selectedSession.Id, Start = begin, End = finish, Speakers = speakers, Notes = notes.Text.Trim() };
                 if (isNew)
                     schedule.AddSpeaker(catalog, additions, expectedSequence, selectedSession.Id, null, slot, speaker,
@@ -650,10 +709,11 @@ public sealed partial class AgendaView : StackPanel
     {
         DependencyObject? parent = this;
         while (parent is not null && parent is not LovableShell) parent = VisualTreeHelper.GetParent(parent);
-        if (parent is not LovableShell shell) return () => { };
+        var shell = parent as LovableShell ?? Application.Current.MainWindow?.Content as LovableShell
+            ?? throw new InvalidOperationException("The agenda editor has no active application shell. Reopen Agenda and try again.");
         var savedFocus = Keyboard.FocusedElement;
         var background = shell.Children.Cast<UIElement>().Where(element => element.IsEnabled).ToArray();
-        var overlay = new Grid { Background = EventsDesign.B("#991B212F"), FlowDirection = FlowDirection.LeftToRight };
+        var overlay = new Grid { Background = EventsDesign.B("#991B212F"), FlowDirection = FlowDirection.LeftToRight, Tag = "TalkWorkflowModal" };
         Grid.SetColumnSpan(overlay, Math.Max(1, shell.ColumnDefinitions.Count));
         Grid.SetRowSpan(overlay, Math.Max(1, shell.RowDefinitions.Count));
         Panel.SetZIndex(overlay, 50);
@@ -679,6 +739,7 @@ public sealed partial class AgendaView : StackPanel
             shell.SizeChanged -= Resize;
             shell.Children.Remove(overlay);
             foreach (var element in background) element.IsEnabled = true;
+            shell.ResumeTalkLayout();
             if (savedFocus is not null) Keyboard.Focus(savedFocus);
         }
         var close = EventsDesign.Button("Close", () => Task.CompletedTask, "ghost");

@@ -21,6 +21,10 @@ public sealed class SpeakersView : StackPanel
     private readonly DemoConferenceWorkspace model;
     private readonly DemoAdministrationWorkspace? admin;
     private readonly Action<string> navigate;
+    private readonly Func<string, TalkNavigation, Task>? navigateTalk;
+    private string? selectedTalkId;
+    private IReadOnlyDictionary<Guid, Guid> defaults = new Dictionary<Guid, Guid>();
+    private IReadOnlyDictionary<Guid, string> reviews = new Dictionary<Guid, string>();
     private readonly ComboBox day = new(), hall = new(), session = new();
     private readonly TextBox search = new();
     private readonly StackPanel cards = new();
@@ -30,11 +34,13 @@ public sealed class SpeakersView : StackPanel
     private List<LocalTalk> localTalks = [];
     private CatalogSpeaker? selected;
 
-    public SpeakersView(DemoConferenceWorkspace model, DemoAdministrationWorkspace? admin, Action<string> navigate)
+    public SpeakersView(DemoConferenceWorkspace model, DemoAdministrationWorkspace? admin, Action<string> navigate,
+        Func<string, TalkNavigation, Task>? navigateTalk = null)
     {
         this.model = model;
         this.admin = admin;
         this.navigate = navigate;
+        this.navigateTalk = navigateTalk;
         Margin = new(0, 0, 0, 20);
         Loaded += async (_, _) =>
         {
@@ -68,6 +74,8 @@ public sealed class SpeakersView : StackPanel
         var package = new DemoPresentationWorkspace(root);
         await package.InitializeAsync(catalog, slots.Values);
         localTalks = await package.ReadAsync();
+        defaults = package.ExplicitDefaults;
+        reviews = package.ReviewStatus;
     }
 
     private void Render()
@@ -86,7 +94,14 @@ public sealed class SpeakersView : StackPanel
         SetOptions(hall, "All halls", catalog.Halls.Select(x => new Choice(x.Id, x.Name)), null);
         SetOptions(session, "All sessions", catalog.Sessions.Select(x => new Choice(x.Id, x.Title)), null);
         toolbar.Children.Add(day); toolbar.Children.Add(hall); toolbar.Children.Add(session);
-        day.SelectionChanged += (_, _) => RefreshCards(); hall.SelectionChanged += (_, _) => RefreshCards(); session.SelectionChanged += (_, _) => RefreshCards();
+        void UpdateSessions()
+        {
+            var prior = (session.SelectedItem as Choice)?.Id;
+            SetOptions(session, "All sessions", SpeakersQuery.Sessions(catalog, (day.SelectedItem as Choice)?.Id,
+                (hall.SelectedItem as Choice)?.Id).Select(s => new Choice(s.Id, s.Title)), prior);
+            RefreshCards();
+        }
+        day.SelectionChanged += (_, _) => UpdateSessions(); hall.SelectionChanged += (_, _) => UpdateSessions(); session.SelectionChanged += (_, _) => RefreshCards();
         Children.Add(toolbar);
 
         // Lovable renders the section-grid directly on the page background. Each
@@ -119,12 +134,7 @@ public sealed class SpeakersView : StackPanel
         cards.Children.Clear();
         if (selected is not null) { RenderDetails(selected); return; }
         var selectedDay = (day.SelectedItem as Choice)?.Id; var selectedHall = (hall.SelectedItem as Choice)?.Id; var selectedSession = (session.SelectedItem as Choice)?.Id;
-        var byId = catalog.Speakers.ToDictionary(x => x.Id, StringComparer.Ordinal);
-        var speakerIds = slots.Values.SelectMany(x => x.Speakers.Select(s => s.Id)).Distinct(StringComparer.Ordinal);
-        var speakers = speakerIds.Select(id => byId.GetValueOrDefault(id)).Where(x => x is not null).Cast<CatalogSpeaker>()
-            .Where(s => $"{s.Name} {s.Title} {s.Affiliation}".Contains(search.Text, StringComparison.OrdinalIgnoreCase))
-            .Where(s => slots.Values.Any(t => t.Speakers.Any(x => x.Id == s.Id) && Matches(t, selectedDay, selectedHall, selectedSession)))
-            .OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+        var speakers = SpeakersQuery.Directory(catalog, slots.Values, search.Text, selectedDay, selectedHall, selectedSession);
         var grid = new UniformGrid { Columns = 3, HorizontalAlignment = HorizontalAlignment.Stretch };
         foreach (var speaker in speakers) grid.Children.Add(SpeakerCard(speaker));
         cards.Children.Add(grid);
@@ -139,7 +149,7 @@ public sealed class SpeakersView : StackPanel
 
     private Border SpeakerCard(CatalogSpeaker speaker)
     {
-        var talks = slots.Values.Where(t => t.Speakers.Any(x => x.Id == speaker.Id)).OrderBy(x => x.Start).ToArray();
+        var talks = SpeakersQuery.Talks(catalog, slots.Values, speaker.Id);
         var first = talks.FirstOrDefault();
         var state = Availability(speaker, talks);
         var status = StatusBadge(state); status.Margin = new(8, 0, 0, 0);
@@ -157,25 +167,106 @@ public sealed class SpeakersView : StackPanel
         ident.Children.Add(avatar); Grid.SetColumn(professional, 1); ident.Children.Add(professional);
         var talkTitle = EventsDesign.Text(first?.Title ?? "No scheduled talk", 14, 700); talkTitle.TextWrapping = TextWrapping.Wrap; talkTitle.Margin = new(0, 0, 0, 10);
         var presentation = first is null ? null : localTalks.FirstOrDefault(x => x.ExternalTalkId == first.TalkId)?.Presentations.FirstOrDefault();
-        var defaultVersion = presentation?.Versions.OrderByDescending(x => x.VersionNumber).FirstOrDefault()?.VersionNumber;
+        var defaultVersion = presentation is null ? null : SpeakersQuery.Default(presentation, defaults, reviews)?.VersionNumber;
         var schedule = first is null ? "No scheduled presentation" : $"{first.Start:HH:mm} EET · {(first.End - first.Start).TotalMinutes:0} minutes · Default {(defaultVersion is null ? "—" : "v" + defaultVersion)}";
         var scheduleText = EventsDesign.Text(schedule, 10, 400, EventsDesign.Muted); scheduleText.TextWrapping = TextWrapping.Wrap;
         if (talks.Length > 1) scheduleText.Text += $" · {talks.Length} talks";
-        var select = EventsDesign.Button("Select speaker", () => { selected = speaker; RefreshCards(); return Task.CompletedTask; }, "outline"); AutomationProperties.SetName(select, "Select speaker " + speaker.Name); select.Margin = new(0, 16, 0, 0); select.MinWidth = 112;
-        var body = new Border { Padding = new(20), Child = EventsDesign.Stack(ident, talkTitle, scheduleText, select) };
+        var actions = new WrapPanel { Margin = new(0, 16, 0, 0) };
+        var edit = EventsDesign.Button("Edit agenda", () => BeginCardAction(speaker, TalkNavigationAction.EditAgenda), "outline", "calendar");
+        var open = EventsDesign.Button("Open presentations", () => BeginCardAction(speaker, TalkNavigationAction.OpenHistory), "outline", "files");
+        edit.Margin = new(0, 0, 8, 0);
+        edit.IsEnabled = admin is { Users.Count: > 0 } && admin.Can("Manage agenda");
+        open.IsEnabled = admin is { Users.Count: > 0 } && admin.Can("View events");
+        AutomationProperties.SetAutomationId(edit, "EditSpeakerAgenda:" + speaker.Id);
+        AutomationProperties.SetAutomationId(open, "OpenSpeakerPresentations:" + speaker.Id);
+        actions.Children.Add(edit); actions.Children.Add(open);
+        var body = new Border { Padding = new(20), Child = EventsDesign.Stack(ident, talkTitle, scheduleText, actions) };
         var panel = EventsDesign.Panel(speaker.Name, body, compact: false, action: status);
+        var header = (DockPanel)((Border)((StackPanel)panel.Child).Children[0]).Child;
+        var name = (TextBlock)header.Children[header.Children.Count - 1];
+        header.Children.Remove(name);
+        var details = new Button { Content = name, Background = Brushes.Transparent, BorderThickness = new(0), Padding = new(0),
+            HorizontalContentAlignment = HorizontalAlignment.Left, Cursor = System.Windows.Input.Cursors.Hand };
+        details.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Border Background='{TemplateBinding Background}'><ContentPresenter/></Border></ControlTemplate>");
+        details.Click += (_, _) => { selected = speaker; selectedTalkId = null; RefreshCards(); };
+        AutomationProperties.SetName(details, "Speaker details " + speaker.Name);
+        AutomationProperties.SetAutomationId(details, "Speaker:" + speaker.Id);
+        header.Children.Add(details);
         panel.Margin = new(0, 0, 18, 18);
         return panel;
     }
 
+    private bool openingCardAction;
+    private async Task BeginCardAction(CatalogSpeaker speaker, TalkNavigationAction action)
+    {
+        if (openingCardAction) return;
+        openingCardAction = true;
+        try
+        {
+            if (action == TalkNavigationAction.EditAgenda && !(admin is { Users.Count: > 0 } && admin.Can("Manage agenda")))
+                throw new UnauthorizedAccessException("The operator is not authorized to edit agenda items.");
+            await ReloadData();
+            bool Authorized(string eventId, string hallId) => eventId == model.Catalog.Id && catalog.Halls.Any(h => h.Id == hallId) &&
+                admin is { Users.Count: > 0 } && admin.Can("View events");
+            var candidates = SpeakersQuery.ActionTalks(catalog, slots.Values, speaker.Id, (day.SelectedItem as Choice)?.Id,
+                (hall.SelectedItem as Choice)?.Id, (session.SelectedItem as Choice)?.Id, Authorized);
+            if (candidates.Length == 0) throw new InvalidOperationException("No authorized talks are available for this speaker in the current filters.");
+            async Task Open(AgendaSlot talk)
+            {
+                try
+                {
+                    if (navigateTalk is null) throw new InvalidOperationException("Talk navigation is unavailable.");
+                    await navigateTalk(action == TalkNavigationAction.EditAgenda ? "agenda" : "presentations",
+                        new(catalog.Id, talk.TalkId, action, speaker.Id));
+                }
+                catch (Exception error) { ShowActionError(error); }
+            }
+            if (candidates.Length == 1) { await Open(candidates[0]); return; }
+            var choices = new StackPanel();
+            Action close = () => { };
+            foreach (var group in candidates.GroupBy(t => catalog.Days.Single(d => d.Id == catalog.Sessions.Single(s => s.Id == t.SessionId).DayId)))
+            {
+                choices.Children.Add(EventsDesign.Gap(EventsDesign.Text($"Day {group.Key.Number} · {group.Key.Date:dd MMMM yyyy}", 13, 750), 8));
+                foreach (var talk in group)
+                {
+                    var location = SpeakersQuery.Resolve(catalog, slots.Values, new(catalog.Id, talk.TalkId, action, speaker.Id), Authorized);
+                    var local = localTalks.SingleOrDefault(t => t.ExternalTalkId == talk.TalkId);
+                    var availability = local is null ? "Missing" : SpeakersQuery.TalkAvailability(local, defaults, reviews);
+                    var button = EventsDesign.Button("Select talk " + talk.TalkId, async () => { close(); await Open(talk); }, "outline");
+                    button.Height = double.NaN; button.Padding = new(12, 10, 12, 10); button.Margin = new(0, 8, 0, 0);
+                    button.HorizontalAlignment = HorizontalAlignment.Stretch; button.HorizontalContentAlignment = HorizontalAlignment.Left;
+                    var title = EventsDesign.Text(talk.Title, 12, 700); title.TextWrapping = TextWrapping.Wrap;
+                    var context = EventsDesign.Text($"{location.Hall.Name} · {location.Session.Title}\n{talk.Start:HH:mm}–{talk.End:HH:mm} · Presentation: {availability}", 11, 400, EventsDesign.Muted);
+                    context.TextWrapping = TextWrapping.Wrap;
+                    button.Content = EventsDesign.Stack(title, EventsDesign.Gap(context, 4));
+                    AutomationProperties.SetAutomationId(button, "ChooseTalk:" + talk.TalkId);
+                    choices.Children.Add(button);
+                }
+            }
+            var cancel = EventsDesign.Button("Cancel", () => { close(); return Task.CompletedTask; }, "outline");
+            close = PresentationsView.ShowModal(this, "Choose a talk", speaker.Name + " · " +
+                (action == TalkNavigationAction.EditAgenda ? "Edit agenda" : "Open presentations"), choices, cancel, 512);
+        }
+        catch (Exception error)
+        {
+            ShowActionError(error);
+        }
+        finally { openingCardAction = false; }
+    }
+
+    private void ShowActionError(Exception error)
+    {
+        System.Diagnostics.Trace.TraceError("Speakers card action failed: {0}", error);
+        try { PresentationsView.ShowModal(this, "Unable to open speaker action", error.Message, new Border(), new Border(), 512); }
+        catch (InvalidOperationException)
+        {
+            MessageBox.Show(Application.Current.MainWindow, error.Message, "Unable to open speaker action", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     private string Availability(CatalogSpeaker speaker, IReadOnlyList<AgendaSlot> talks)
     {
-        var local = talks.Select(t => localTalks.FirstOrDefault(x => x.ExternalTalkId == t.TalkId)).ToArray();
-        if (local.Any(t => t is null || t.Presentations.Count == 0 || t.Presentations.All(p => p.Versions.Count == 0))) return "Missing";
-        var versions = local.SelectMany(t => t!.Presentations.SelectMany(p => p.Versions)).ToArray();
-        if (versions.Any(v => v.ScanStatus is "Rejected" or "Failed" || v.ValidationStatus is "Rejected" or "Failed")) return "Failed";
-        if (versions.Any(v => v.ScanStatus is "Pending" or "Verifying" || v.ValidationStatus is "Pending")) return "Queued";
-        return versions.All(v => v.IsEligible && v.IsLocallyAvailable && v.ScanStatus is "Passed" or "Complete" or "NotRequired") ? "Available" : "Needs review";
+        return SpeakersQuery.Availability(talks, localTalks, defaults, reviews);
     }
 
     private static string Initials(string name)
@@ -205,8 +296,15 @@ public sealed class SpeakersView : StackPanel
         var back = EventsDesign.Button("Back to speakers", () => { selected = null; RefreshCards(); return Task.CompletedTask; }, "ghost", "arrow-left");
         var heading = new DockPanel { LastChildFill = false }; DockPanel.SetDock(back, Dock.Right); heading.Children.Add(back); heading.Children.Add(EventsDesign.Stack(EventsDesign.Text(speaker.Name, 25, 800), EventsDesign.Gap(EventsDesign.Text("Speaker details and associated talks", 12, 400, EventsDesign.Muted), 5))); cards.Children.Add(heading);
         var actions = new WrapPanel { Margin = new(0, 18, 0, 18) };
-        actions.Children.Add(EventsDesign.Button("Edit agenda", () => { navigate("agenda"); return Task.CompletedTask; }, "outline"));
-        actions.Children.Add(EventsDesign.Button("Open presentations", () => { navigate("presentations"); return Task.CompletedTask; }, "outline")); cards.Children.Add(actions);
+        async Task Open(string page)
+        {
+            if (selectedTalkId is null) return;
+            if (navigateTalk is not null) await navigateTalk(page, new(catalog.Id, selectedTalkId));
+        }
+        var agenda = EventsDesign.Button("Edit agenda", () => Open("agenda"), "outline");
+        var presentations = EventsDesign.Button("Open presentations", () => Open("presentations"), "outline");
+        agenda.IsEnabled = presentations.IsEnabled = selectedTalkId is not null;
+        actions.Children.Add(agenda); actions.Children.Add(presentations); cards.Children.Add(actions);
         foreach (var group in slots.Values.Where(t => t.Speakers.Any(x => x.Id == speaker.Id)).GroupBy(t => catalog.Days.Single(d => d.Id == catalog.Sessions.Single(s => s.Id == t.SessionId).DayId)).OrderBy(g => g.Key.Date))
         {
             var rows = new StackPanel(); rows.Children.Add(EventsDesign.Text($"Day {group.Key.Number} · {group.Key.Date:dd MMMM}", 14, 750));
@@ -214,8 +312,19 @@ public sealed class SpeakersView : StackPanel
             {
                 var sessionInfo = catalog.Sessions.Single(s => s.Id == talk.SessionId); var hallInfo = catalog.Halls.Single(h => h.Id == sessionInfo.HallId);
                 var local = localTalks.FirstOrDefault(x => x.ExternalTalkId == talk.TalkId); var presentation = local?.Presentations.FirstOrDefault();
-                var status = presentation is null ? "No presentation" : $"{presentation.Versions.Count} version{(presentation.Versions.Count == 1 ? "" : "s")} · {(presentation.Versions.Any(v => v.IsLocallyAvailable && v.ScanStatus is "Passed" or "Complete") ? "Ready" : "Pending checks")}";
-                rows.Children.Add(new Border { Padding = new(0, 12, 0, 12), BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 0, 0, 1), Child = EventsDesign.Stack(EventsDesign.Text($"{talk.Start:HH:mm}–{talk.End:HH:mm} · {talk.Title}", 12, 700), EventsDesign.Text($"{sessionInfo.Title} · {hallInfo.Name} · Co-speakers: {string.Join(", ", talk.Speakers.Where(x => x.Id != speaker.Id).Select(x => x.Name).DefaultIfEmpty("None"))}", 10, 400, EventsDesign.Muted), EventsDesign.Text($"Presentation: {status}", 10, 400, EventsDesign.Muted)) });
+                var status = local is null ? "Missing" : SpeakersQuery.TalkAvailability(local, defaults, reviews);
+                if (presentation is not null)
+                    status += " · " + string.Join("; ", local!.Presentations.SelectMany(p => p.Versions).Select(v =>
+                        $"v{v.VersionNumber}: approval {reviews.GetValueOrDefault(v.Id, "Not reviewed")}, validation {v.ValidationStatus}, scan {v.ScanStatus}"));
+                var item = new Border { Padding = new(0, 12, 0, 12), BorderBrush = EventsDesign.B(EventsDesign.Line), BorderThickness = new(0, 0, 0, 1), Child = EventsDesign.Stack(EventsDesign.Text($"{talk.Start:HH:mm}–{talk.End:HH:mm} · {talk.Title}", 12, 700), EventsDesign.Text($"{sessionInfo.Title} · {hallInfo.Name} · Co-speakers: {string.Join(", ", talk.Speakers.Where(x => x.Id != speaker.Id).Select(x => x.Name).DefaultIfEmpty("None"))}", 10, 400, EventsDesign.Muted), EventsDesign.Text($"Presentation: {status}", 10, 400, EventsDesign.Muted)) };
+                var selection = new Button { Content = item, Background = selectedTalkId == talk.TalkId ? EventsDesign.B(EventsDesign.Accent) : Brushes.Transparent,
+                    BorderThickness = new(0), Padding = new(0), HorizontalContentAlignment = HorizontalAlignment.Stretch };
+                selection.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'><Border Background='{TemplateBinding Background}'><ContentPresenter/></Border></ControlTemplate>");
+                AutomationProperties.SetAutomationId(selection, "SpeakerTalk:" + talk.TalkId);
+                AutomationProperties.SetName(selection, "Select talk " + talk.TalkId);
+                AutomationProperties.SetItemStatus(selection, selectedTalkId == talk.TalkId ? "Selected" : "");
+                selection.Click += (_, _) => { selectedTalkId = talk.TalkId; RefreshCards(); };
+                rows.Children.Add(selection);
             }
             cards.Children.Add(EventsDesign.Panel("", rows, compact: true));
         }
