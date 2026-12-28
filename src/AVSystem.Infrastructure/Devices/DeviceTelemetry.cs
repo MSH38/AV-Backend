@@ -7,10 +7,12 @@ public sealed record DeviceDisplayTelemetry(string Name, int Width, int Height, 
 /// <summary>Read-only OS observations, sent only on the existing trusted heartbeat. Null means unavailable, never zero.</summary>
 public sealed record DeviceTelemetry(Guid Session, long Sequence, DateTimeOffset SampledUtc, string Hostname, string ApplicationVersion,
     double? CpuPercent, long? RamUsedBytes, long? RamTotalBytes, bool? PowerPointRunning,
-    DateTimeOffset? InventoryUtc, DeviceDiskTelemetry[]? Disks, DeviceDisplayTelemetry[]? Displays, string Notes)
+    DateTimeOffset? InventoryUtc, DeviceDiskTelemetry[]? Disks, DeviceDisplayTelemetry[]? Displays, string Notes,
+    DeviceConnectivity? Connectivity = null)
 {
     public void Validate()
     {
+        Connectivity?.Validate();
         if (Session == Guid.Empty || Sequence < 1 || string.IsNullOrWhiteSpace(Hostname) || Hostname.Length > 255 ||
             string.IsNullOrWhiteSpace(ApplicationVersion) || ApplicationVersion.Length > 128 || Notes == null || Notes.Length > 512 ||
             CpuPercent is { } cpu && (!double.IsFinite(cpu) || cpu is < 0 or > 100) ||

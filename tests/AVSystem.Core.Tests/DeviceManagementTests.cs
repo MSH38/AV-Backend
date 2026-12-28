@@ -77,6 +77,19 @@ public sealed class DeviceManagementTests
         Assert.False(DeviceDiscovery.Compatible(new("TECHNITE_AV_D1", 2, "reply", Guid.NewGuid().ToString("N"), descriptor)));
         Assert.False(DeviceDiscovery.SameSubnet(IPAddress.Parse("192.168.1.2"), IPAddress.Parse("192.168.2.3"), IPAddress.Parse("255.255.255.0")));
     }
+
+    [Fact]
+    public async Task Discovery_on_silent_loopback_is_bounded_and_can_be_canceled()
+    {
+        using var silent = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        int port = ((IPEndPoint)silent.Client.LocalEndPoint!).Port;
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(150));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            DeviceDiscovery.ScanAsync(IPAddress.Loopback, cancellation.Token, port));
+        Assert.Empty(await DeviceDiscovery.ScanAsync(IPAddress.Loopback, port: port).WaitAsync(TimeSpan.FromSeconds(5)));
+        silent.Dispose();
+        Assert.Empty(await DeviceDiscovery.ScanAsync(IPAddress.Loopback, port: port).WaitAsync(TimeSpan.FromSeconds(5)));
+    }
     [Theory]
     [InlineData("http://192.168.1.1:7445")]
     [InlineData("https://example.com")]

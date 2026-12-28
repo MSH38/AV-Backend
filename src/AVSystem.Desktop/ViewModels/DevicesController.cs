@@ -11,6 +11,7 @@ public sealed class DevicesController : IDisposable
     private DeviceDiscovery? discovery;
     private DeviceManagement? management;
     private WindowsDeviceTelemetry? telemetry;
+    public DeviceTelemetry? ReadLocalTelemetry() => telemetry?.Read();
     private readonly DeviceRole role;
     private readonly ScreenPermission screenPermission = new();
     private readonly ControlPermission controlPermission = new();

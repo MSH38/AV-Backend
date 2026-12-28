@@ -29,3 +29,6 @@ The final Media Server Devices page and Podium device window were left running o
 ## D1 finalization
 
 The owner authorized D1 finalization before D2. Full regression: **230 .NET passed, four pre-existing transfer-workflow skips, zero failures; five JavaScript passed, zero failures**. Existing native evidence was reused; cross-PC/network/presentation/display acceptance remains pending. The source-only D1 commit excludes runtime registries, private certificates/keys, pairing tickets, credentials, diagnostics, captures and generated binaries. No push is authorized.
+### Custom assignments are not pairing roles
+
+The catalog assignment role `Other` can have a local Demo label and monitoring-display preferences. The existing D1 descriptor and trust registry still recognize only Media Server and Podium. Supporting additional authenticated peers would require an approved protocol/version compatibility plan, provisioning a distinct certificate-bound device identity, explicit trust and revocation behavior, and server-side event, hall, actor and per-operation authorization backed by a delegation policy. An unknown role must not inherit either existing peer role. No custom label or local configuration flag grants pairing, timer authority, transfer access, or remote control.

@@ -72,7 +72,14 @@ public sealed class DeviceDiscovery : IAsyncDisposable
         {
             while (!timeout.IsCancellationRequested && found.Count < 64)
             {
-                var response = await udp.ReceiveAsync(timeout.Token);
+                UdpReceiveResult response;
+                try { response = await udp.ReceiveAsync(timeout.Token); }
+                catch (SocketException error) when (error.SocketErrorCode is SocketError.ConnectionReset or SocketError.ConnectionRefused)
+                {
+                    // A UDP port-unreachable response (notably on Windows loopback)
+                    // means no listener answered this probe, not adapter failure.
+                    continue;
+                }
                 if (response.Buffer.Length > 2048 || !SameSubnet(local, response.RemoteEndPoint.Address, mask)) continue;
                 try
                 {

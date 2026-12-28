@@ -963,7 +963,7 @@ public sealed class PresentationsView : StackPanel
         value.Replace("SHA-256", "File integrity", StringComparison.OrdinalIgnoreCase)
             .Replace("SHA256", "File integrity", StringComparison.OrdinalIgnoreCase);
 
-    private static Button HistoryButton(string label, Func<Task> action, string variant, string icon)
+    internal static Button HistoryButton(string label, Func<Task> action, string variant, string icon)
     {
         // sRGB values measured from the original Lovable CSS tokens in Chromium:
         // --primary, --secondary, --destructive, --primary-foreground.

@@ -127,6 +127,24 @@ These exceptions apply only to the Events listing and do not authorize changes t
 
 ## CURRENT UI WORK RULE
 
+### OWNER-AUTHORIZED DEVICES MANAGEMENT EXTENSIONS
+
+Media Server removal supersedes the Demo Media Server exclusion below. Authorized fictional assignments use a warning and a separate final dialog with acknowledgement and exact DELETE entry, danger Close/actions, 12 DIP action gaps and the existing 16 DIP footer spacing. Use separate permission, revalidation and audited removal without promoting another device. Live or unverifiable authority and trust remain fail-closed.
+
+Authorized Demo device cards may show an icon-only danger Delete device action and a danger-close confirmation with 12 DIP action spacing. Removal is event-scoped and audited, preserves historical records, and cannot remove a Media Server or live trusted peer. Discovery may expose bounded D1 hints; isolated Demo discovery is loopback-only, and authorization and TLS identity verification remain separate from advertisements.
+
+Devices registration and settings saves may show non-blocking upper-right success and error notifications. Success requires persisted local configuration and audit; registration does not imply pairing. Failed saves leave the editor open. Acceptance runs must use a separate Demo settings override and owner review must use the preserved owner store.
+
+Pair device may open an isolated Demo registration form, and Other device Settings may show a custom role name, description, and monitoring checkboxes. Configuration does not pair a device or grant operational capabilities. Only local Demo monitoring display preferences are supported; all other capability delegation stays unavailable pending an authenticated policy and compatible pairing protocol.
+
+Device Management Settings may use the existing text field and dropdown templates for display name, canonical device role, and event hall. Confirm role or hall changes in the existing danger-close modal. Local Demo settings and audit records are isolated from trusted devices; existing Manage devices controls rename, and role/hall changes require separate permissions with no new role grants. Production remains read-only until authenticated authorization and supported mutation services exist.
+
+Devices resource fills use the owner-approved bright green, amber, red and slate palette on 8 DIP tracks. Devices cards and Manage Device Overview may show separate semantic LAN and Internet indicators. Only gated Demo may display labeled fictional connectivity; adapter link does not prove peer reachability, and Internet results do not control LAN operations. The optional per-workstation TECHNITE_CONNECTIVITY_PROBE setting points to a trusted external HTTPS endpoint that returns 204; it does not check the Technite API or grant authorization.
+
+Devices may show CPU/RAM/disk utilization bars, structured monitoring and operational sections, and teal active management tabs. Resource severity uses centralized thresholds and does not imply connectivity, trust, or presentation readiness. Deterministic example measurements are permitted only as explicitly labeled simulated telemetry in gated Demo.
+
+Preserve the Lovable Devices cards, diagnostics, typography and responsive layout. Devices may add a header Pair device action, a Hall filter beside search and Refresh health, and an adjacent Manage device action. Use the existing in-app modal and danger Close for Device Management with Overview, Remote access, Files and Settings tabs. Pairing, remote access, transfers and device changes require existing identity and scope authorization; missing services must remain unavailable, and Demo records must not authorize live device operations.
+
 ### OWNER-AUTHORIZED SPEAKERS DIRECT ACTIONS
 
 Speaker cards replace Select speaker with side-by-side Edit agenda and Open presentations secondary actions inside the existing padded body. Use existing 32px Lovable buttons and 16px calendar/files icons, with an 8px gap and wrapping only when needed. Preserve card geometry, typography, badges, and all other approved styling. The speaker name opens existing Speaker Details. A single applicable authorized talk opens the existing Agenda editor or talk-specific presentation history directly; multiple talks use a compact existing-style modal grouped by day and sorted chronologically. This exception is limited to these Speakers interactions and does not authorize any other redesign.

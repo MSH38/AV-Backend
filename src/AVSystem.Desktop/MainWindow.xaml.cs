@@ -42,12 +42,16 @@ public partial class MainWindow : Window
         }
         DataContext = new AVSystem.Desktop.ViewModels.ShellViewModel(
             new AVSystem.Desktop.ViewModels.AvOperatorViewModel(services), catalog, demo, administration);
+        var deviceWorkspace = AVSystem.Infrastructure.Devices.DemoDeviceWorkspace.Resolve(demo is not null,
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Environment.GetEnvironmentVariable(AVSystem.Infrastructure.Devices.DemoDeviceWorkspace.OverrideVariable));
         // Nonvisual diagnostics for native acceptance against the actual process.
         System.Windows.Automation.AutomationProperties.SetItemStatus(this,
             $"Mode={(demo is null ? "Production" : "Gated Static Demo")}; StaticBuild={eventsTestBuild}; " +
             $"Provider={Environment.GetEnvironmentVariable("TECHNITE_EVENTS_PROVIDER")}; Shell=LovableShell; " +
             $"Agenda={Environment.GetEnvironmentVariable("TECHNITE_DEMO_AGENDA_DB")}; " +
-            $"Packages={Environment.GetEnvironmentVariable("TECHNITE_DEMO_PRESENTATION_ROOT")}");
+            $"Packages={Environment.GetEnvironmentVariable("TECHNITE_DEMO_PRESENTATION_ROOT")}; " +
+            $"DeviceWorkspace={(deviceWorkspace is null ? "Unavailable" : deviceWorkspace.IsIsolated ? "Explicit override" : "Owner default")}");
         if (administration != null) _ = administration.LoadAsync();
     }
 }

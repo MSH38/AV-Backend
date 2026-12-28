@@ -19,8 +19,25 @@ public sealed class WindowsDeviceTelemetry : IAsyncDisposable
     public WindowsDeviceTelemetry(string applicationVersion, Func<DeviceDisplayTelemetry[]?> displaysProvider)
     {
         sampling = Task.Run(async () => {
+            using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+            var internet = new DeviceConnection(Detail: "HTTPS probe not configured");
+            Task<DeviceConnection>? pendingProbe = null;
+            long probeStarted = 0;
+            var configured = Uri.TryCreate(Environment.GetEnvironmentVariable("TECHNITE_CONNECTIVITY_PROBE"), UriKind.Absolute, out var endpoint);
+            try
+            {
             while (!stopping.IsCancellationRequested)
             {
+                if (pendingProbe is { IsCompleted: true })
+                {
+                    internet = await pendingProbe.ConfigureAwait(false);
+                    pendingProbe = null;
+                }
+                if (configured && pendingProbe is null && (probeStarted == 0 || Stopwatch.GetElapsedTime(probeStarted) >= TimeSpan.FromSeconds(30)))
+                {
+                    probeStarted = Stopwatch.GetTimestamp();
+                    pendingProbe = DeviceConnectivity.ProbeInternetAsync(client, endpoint!, stopping.Token);
+                }
                 var notes = new List<string>(); double? cpu = null; long? used = null, total = null; bool? powerpoint = null;
                 if (OperatingSystem.IsWindows())
                 {
@@ -67,8 +84,15 @@ public sealed class WindowsDeviceTelemetry : IAsyncDisposable
                 }
                 if (disks == null) notes.Add("Disk inventory unavailable");
                 if (displays == null) notes.Add("Display inventory unavailable");
-                Volatile.Write(ref latest, new(session, ++sequence, now, Environment.MachineName, applicationVersion, cpu, used, total, powerpoint, inventoryUtc, disks, displays, string.Join("; ", notes)));
+                Volatile.Write(ref latest, new(session, ++sequence, now, Environment.MachineName, applicationVersion, cpu, used, total, powerpoint, inventoryUtc, disks, displays, string.Join("; ", notes),
+                    new(DeviceConnectivity.LocalLink(), internet)));
                 try { await Task.Delay(TimeSpan.FromSeconds(2), stopping.Token); } catch (OperationCanceledException) { }
+            }
+            }
+            finally
+            {
+                if (pendingProbe != null)
+                    try { await pendingProbe.ConfigureAwait(false); } catch (OperationCanceledException) when (stopping.IsCancellationRequested) { }
             }
         });
     }
